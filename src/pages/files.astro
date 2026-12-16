@@ -1,4 +1,5 @@
 ---
+import AnswerBox from '../components/AnswerBox.astro';
 import Base from '../layouts/Base.astro';
 import LogoWall from '../components/LogoWall.astro';
 import Hero from '../components/Hero.astro';
@@ -45,6 +46,11 @@ const schema = [
       <FilesHero intro />
     </Stage>
   </Hero>
+  <AnswerBox items={[
+    'Hypergate Files is a file manager for Android and iOS that opens your on-premise Windows, Samba and NetApp shares.',
+    'Employees open and edit files in Word, Excel and other native apps, with the same access rights as on their computer.',
+    'Hypergate Files signs in with Kerberos and connects over SMB2 and SMB3, with no gateway, proxy or cloud copy.',
+  ]} />
 
   <Section labelledby="features-title">
     <div class="container stack">

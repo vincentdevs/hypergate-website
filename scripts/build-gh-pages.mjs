@@ -3,7 +3,8 @@
 // 1. Runs the Astro build into dist/ with PUBLIC_FORM_PREVIEW=1 (preview-only form).
 // 2. Copies dist/ to dist-gh/.
 // 3. Prefixes every root-absolute URL ("/x", not "//x") in HTML, CSS, JS, XML and manifests with the sub-path.
-// 4. Marks every page noindex, writes a disallow-all robots.txt and an empty .nojekyll (so _astro/ is served).
+// 4. Writes an allow-all robots.txt and an empty .nojekyll (so _astro/ is served). Pages stay indexable;
+//    their canonical links point to hypergate.com, so search engines credit the real domain.
 // Usage: npm run build:gh   (set GH_PAGES_BASE to change the sub-path)
 import { execSync } from 'node:child_process';
 import { cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -45,12 +46,9 @@ for (const f of files(OUT)) {
   }
   s = s.replace(cssUrl, `$1${BASE}/`);
   if (ext === '.js' || ext === '.mjs' || ext === '.html') s = s.replace(jsStr, `$1${BASE}/`);
-  if (ext === '.html' && !s.includes('name="robots"')) {
-    s = s.replace(/<head([^>]*)>/i, `<head$1><meta name="robots" content="noindex, nofollow">`);
-  }
   if (s !== before) { writeFileSync(f, s); changed++; }
 }
 
-writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\n');
 writeFileSync(join(OUT, '.nojekyll'), '');
 console.log(`dist-gh ready: ${changed} files rewritten for base ${BASE}/`);

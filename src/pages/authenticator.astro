@@ -1,4 +1,5 @@
 ---
+import AnswerBox from '../components/AnswerBox.astro';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import AuthHero from "../components/art/AuthHero.astro";
@@ -49,6 +50,11 @@ const schema = [
       <AuthHero intro tone="night" />
     </Stage>
   </Hero>
+  <AnswerBox items={[
+    'Hypergate Authenticator is a managed app that gives Android Enterprise and iOS phones Kerberos single sign-on to your Active Directory.',
+    'Employees sign in once with the certificate from your EMM, and every intranet site and business app then opens without a password.',
+    'It needs no new servers, works in multi-forest and air-gapped domains, and lets users reset an expired AD password on the phone.',
+  ]} />
 
   <Section labelledby="features-title">
     <div class="container stack">

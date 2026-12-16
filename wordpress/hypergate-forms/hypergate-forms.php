@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Hypergate Forms
  * Description: Receives the demo request form of the Hypergate theme and passes it to Ninja Forms (form 3 by default), so Ninja Forms stores it and runs the form's emails and CRM steps exactly as for the old form. A copy is kept under Demo requests. If Ninja Forms is missing or refuses the request, the plugin emails it to the sales inbox instead.
- * Version: 0.9.23
+ * Version: 0.9.24
  * Requires at least: 6.4
  * Requires PHP: 8.0
  * Author: Papers AG

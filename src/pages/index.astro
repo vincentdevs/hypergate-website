@@ -16,8 +16,19 @@ import Button from '../components/Button.astro';
 import CtaBig from '../components/CtaBig.astro';
 import BlogPreview from '../components/BlogPreview.astro';
 import Outcomes from '../components/Outcomes.astro';
+import AnswerBox from '../components/AnswerBox.astro';
+import Faq from '../components/Faq.astro';
 import Title from '../components/Title.astro';
 import { CUSTOMER_LOGOS, EMM_LOGOS, CASE_STUDY } from '../data/site';
+const faq = [
+  { q: 'What is Hypergate?', a: 'Hypergate is Kerberos single sign-on for managed Android and iOS phones. It signs employees in to intranet sites, business apps and file shares with their Active Directory identity.' },
+  { q: 'Who makes Hypergate?', a: 'Hypergate is made by Papers AG in Zug, Switzerland. Its clients include government entities, banks, insurers, law firms and police forces.' },
+  { q: 'How does Hypergate sign users in?', a: 'Hypergate Authenticator signs in to Active Directory with the certificate from your EMM. After that, Kerberos signs the user in to every app and website in the background.' },
+  { q: 'Does Hypergate need new servers or a cloud service?', a: 'No. Hypergate talks directly to your existing domain controllers. There are no new servers, no middleware and no cloud broker.' },
+  { q: 'Which devices and EMMs does Hypergate support?', a: 'Android 7.0 or later with Android Enterprise, and iOS 13 or later. It works with all major EMMs, including Microsoft Intune, Ivanti, Workspace ONE, BlackBerry UEM, SOTI and 42Gears.' },
+  { q: 'What is the difference between Hypergate Authenticator and Hypergate Files?', a: 'Hypergate Authenticator gives single sign-on to apps and intranet sites. Hypergate Files opens on-premise SMB and NetApp file shares on the phone, with the same access rights.' },
+];
+const schema = [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 const FACTS = [
     { value: '0', label: 'New servers to install' },
     { value: '7.0', suffix: '+', label: 'Android versions' },
@@ -27,9 +38,15 @@ const FACTS = [
 ---
 <Base
   title="Hypergate: Kerberos single sign‑on for Android and iOS"
+  schema={schema}
   description="Hypergate signs employees in to intranet sites, apps and file shares on managed Android and iOS devices with the Kerberos identity they already have, straight from your own domain controllers."
 >
   <HomeHero />
+  <AnswerBox items={[
+    'Hypergate is Kerberos single sign-on for managed Android and iOS phones, made by Papers AG in Switzerland.',
+    'With Hypergate, employees open intranet sites, business apps and file shares on the phone without typing a password.',
+    'Hypergate connects directly to your own Active Directory, so there are no new servers, no middleware and no cloud broker.',
+  ]} />
 
   <Section tone="mint" labelledby="customers-title" class="customers">
     <div class="container cust">
@@ -125,11 +142,19 @@ const FACTS = [
     </div>
   </Section>
 
+  <Section tone="lilac" labelledby="faq-title">
+    <div class="container faqs">
+      <Title id="faq-title" size="h1">Hypergate in <em>six questions</em></Title>
+      <Faq items={faq} />
+    </div>
+  </Section>
   <BlogPreview variant="grid" />
   <CtaBig />
 </Base>
 
 <style>
+  .faqs { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: start; }
+  @media (max-width: 960px) { .faqs { grid-template-columns: 1fr; } }
   .cust { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: stretch; }
   .cust__side { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); }
   /* Google case study: its own section, one dark rounded card with a soft teal glow. */

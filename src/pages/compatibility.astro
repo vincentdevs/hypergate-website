@@ -1,4 +1,5 @@
 ---
+import AnswerBox from '../components/AnswerBox.astro';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import EmmFlow from '../components/art/EmmFlow.astro';
@@ -26,6 +27,11 @@ import AppLogos from '../components/AppLogos.astro';
       <EmmFlow intro />
     </Stage>
   </Hero>
+  <AnswerBox items={[
+    'Hypergate works with all major EMMs, including Microsoft Intune, Ivanti Neurons, Omnissa Workspace ONE, SOTI MobiControl, BlackBerry UEM and 42Gears.',
+    'It runs on Android 7.0 or later with Android Enterprise and on iOS 13 or later, and is guaranteed on Android Enterprise Recommended and Samsung Galaxy devices.',
+    'Hypergate is built on open standards: Kerberos, SPNEGO, Windows Integrated Authentication, SMB2 and SMB3.',
+  ]} />
 
   <Section labelledby="emm-title">
     <div class="container split">

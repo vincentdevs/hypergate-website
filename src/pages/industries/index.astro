@@ -4,11 +4,17 @@ import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
 import CtaBig from '../../components/CtaBig.astro';
 import Arrow from '../../components/Arrow.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
 import IconTile from '../../components/IconTile.astro';
 import { INDUSTRIES } from '../../data/industries';
 ---
 <Base title="Industries" description="Hypergate in government, police, banking and insurance: mobile single sign-on and file access on your own infrastructure.">
   <Hero tone="night" eyebrow="Industries" title="Built for organisations|<em>that keep control</em>" lead="Government bodies, police forces, banks and insurers use Hypergate to give staff secure mobile access on their own infrastructure." />
+  <AnswerBox items={[
+    'Hypergate is used by government bodies, police forces, banks, insurers and law firms that run their own Active Directory.',
+    'It gives their staff single sign-on and file access on managed Android and iOS phones, without passwords on the phone.',
+    'Identity and data stay on the organisation’s own infrastructure, on-premise or hybrid.',
+  ]} />
   <Section labelledby="ind-title">
     <h2 id="ind-title" class="sr-only">All industries</h2>
     <ul class="container inds" role="list">

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
 import Section from '../../components/Section.astro';
 import Title from '../../components/Title.astro';
 import FeatureCards from '../../components/FeatureCards.astro';
@@ -19,6 +20,7 @@ const others = INDUSTRIES.filter((o) => o.slug !== i.slug);
   <Hero tone={i.tone} eyebrow={i.name} title={i.title} lead={i.lead} secondary={{ label: 'All industries', href: '/industries/' }}>
     <IndustryArt short={i.short} needs={i.needs.map((n) => n.title)} tone={i.tone === 'night' ? 'night' : 'brand'} />
   </Hero>
+  {i.answer && <AnswerBox items={i.answer} />}
 
   <Section labelledby="needs-title">
     <div class="container ind">

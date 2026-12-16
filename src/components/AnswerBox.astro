@@ -1,0 +1,23 @@
+---
+/* "In short": the page's answer in three plain sentences, right under the hero. Each sentence names Hypergate
+   and stands on its own, so search engines and AI assistants can quote it as is. The deeper sections follow. */
+interface Props { items: string[]; label?: string }
+const { items, label = 'In short' } = Astro.props;
+---
+<section class="panel tone-paper ab" aria-label={label}>
+  <div class="container ab__in">
+    <p class="ab__label">{label}</p>
+    <ul class="ab__list" role="list">
+      {items.map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .ab.panel { padding: clamp(40px, 5vw, 72px) 0; }
+  .ab__in { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: clamp(16px, 3vw, 48px); align-items: start; }
+  .ab__label { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-brand); padding-top: 6px; }
+  .ab__list { display: grid; gap: 14px; max-width: 62ch; }
+  .ab__list li { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.45; color: var(--p-head); padding-left: 22px; position: relative; }
+  .ab__list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  @media (max-width: 760px) { .ab__in { grid-template-columns: 1fr; } }
+</style>
