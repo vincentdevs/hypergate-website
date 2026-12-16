@@ -1,0 +1,54 @@
+// Builds a preview copy of the site for GitHub Pages, which serves it under a sub-path
+// (https://vincentdevs.github.io/hypergate-website/).
+// 1. Runs the normal Astro build into dist/.
+// 2. Copies dist/ to dist-gh/.
+// 3. Prefixes every root-absolute URL ("/x", not "//x") in HTML, CSS, JS, XML and manifests with the sub-path.
+// 4. Marks every page noindex, writes a disallow-all robots.txt and an empty .nojekyll (so _astro/ is served).
+// Usage: npm run build:gh   (set GH_PAGES_BASE to change the sub-path)
+import { execSync } from 'node:child_process';
+import { cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
+
+const BASE = (process.env.GH_PAGES_BASE ?? '/hypergate-website').replace(/\/$/, '');
+const OUT = 'dist-gh';
+
+execSync('npx astro build', { stdio: 'inherit' });
+rmSync(OUT, { recursive: true, force: true });
+cpSync('dist', OUT, { recursive: true });
+rmSync(join(OUT, '_headers'), { force: true });
+
+const files = (dir) =>
+  readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? files(p) : [p];
+  });
+
+// "/x" but not "//x" and not already prefixed.
+const abs = `/(?!/)(?!${BASE.slice(1)}(?:/|$))`;
+const attr = new RegExp(`(\\s(?:href|src|action|content|poster|xlink:href|data-[\\w-]+)=["'])${abs}`, 'g');
+const srcset = /(\s(?:srcset|imagesrcset)=["'])([^"']*)(["'])/g;
+const cssUrl = new RegExp(`(url\\(\\s*["']?)${abs}`, 'g');
+const jsStr = new RegExp('([`"\'])' + abs + '(?=(?:_astro|logos|covers|banners|favicon|wp-json|blog|contact)\\b)', 'g');
+
+let changed = 0;
+for (const f of files(OUT)) {
+  const ext = extname(f);
+  if (!['.html', '.css', '.js', '.mjs', '.xml', '.webmanifest', '.json', '.svg'].includes(ext)) continue;
+  let s = readFileSync(f, 'utf8');
+  const before = s;
+  if (ext === '.html' || ext === '.svg' || ext === '.xml') {
+    s = s.replace(attr, `$1${BASE}/`);
+    s = s.replace(srcset, (_, a, v, b) =>
+      a + v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`) + b);
+  }
+  s = s.replace(cssUrl, `$1${BASE}/`);
+  if (ext === '.js' || ext === '.mjs' || ext === '.html') s = s.replace(jsStr, `$1${BASE}/`);
+  if (ext === '.html' && !s.includes('name="robots"')) {
+    s = s.replace(/<head([^>]*)>/i, `<head$1><meta name="robots" content="noindex, nofollow">`);
+  }
+  if (s !== before) { writeFileSync(f, s); changed++; }
+}
+
+writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+writeFileSync(join(OUT, '.nojekyll'), '');
+console.log(`dist-gh ready: ${changed} files rewritten for base ${BASE}/`);

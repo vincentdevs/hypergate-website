@@ -10,3 +10,4 @@ wordpress/local/data/
 wordpress/local/.env
 wordpress-dist/*.zip
 wordpress/*.zip
+dist-gh/

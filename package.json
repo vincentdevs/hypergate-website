@@ -12,7 +12,8 @@
     "check": "astro check",
     "astro": "astro",
     "check:copy": "node scripts/check-copy.mjs",
-    "build:wp": "node scripts/build-wp.mjs"
+    "build:wp": "node scripts/build-wp.mjs",
+    "build:gh": "node scripts/build-gh-pages.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
