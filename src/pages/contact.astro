@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Title from '../components/Title.astro';
+import DemoForm from '../components/DemoForm.astro';
+import SlatGlyph from '../components/art/SlatGlyph.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Request a demo" description="Talk to a Hypergate engineer. 30 minutes, on your own EMM and domain setup. Email hi@hypergate.com or call +41 44 500 88 95.">
+  <section class="contact panel tone-night" aria-labelledby="page-title">
+    <div class="contact__grid">
+      <div class="contact__text">
+        <p class="eyebrow">Contact</p>
+        <h1 id="page-title" class="contact__title"><span class="rise"><span>See Hypergate</span></span><span class="rise" style="--r:1"><span><em>on your own setup</em></span></span></h1>
+        <p class="contact__lead">Thirty minutes with one of our engineers. We show sign-in and file access working with your EMM and your domain.</p>
+        <dl class="contact__card">
+        <div><dt class="label">Sales and demos</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+        <div><dt class="label">Phone</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd></div>
+        <div><dt class="label">Partners</dt><dd><a href={SITE.partnerPortal}>Partner portal</a></dd></div>
+        <div><dt class="label">Address</dt><dd>{SITE.company}<br />{SITE.street}<br />{SITE.zip} {SITE.city}, Switzerland</dd></div>
+        </dl>
+      </div>
+      <DemoForm id="demo" title="Request your demo" />
+    </div>
+  </section>
+  <Section labelledby="expect-title">
+    <div class="container stack">
+      <Title id="expect-title" size="display">What happens <em>next</em></Title>
+      <ol class="expect" role="list">
+        <li class="reveal"><h3>We reply</h3><p>And book a call that suits you.</p></li>
+        <li class="reveal"><h3>Live demo</h3><p>On a managed phone, with your setup.</p></li>
+        <li class="reveal"><h3>Pilot</h3><p>Trial licences and help with your EMM.</p></li>
+      </ol>
+    </div>
+  </Section>
+</Base>
+<style>
+  .contact { margin-top: 4px; padding: clamp(3rem, 1.5rem + 5vw, 6.5rem) var(--panel-pad-x); }
+  .contact__grid { max-width: 1320px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: start; }
+  .contact__text { display: grid; gap: var(--s-5); justify-items: start; }
+  .contact__title { display: grid; font-size: clamp(2.5rem, 1rem + 3.4vw, 4.5rem); line-height: 1.1; letter-spacing: -0.028em; }
+  .contact__lead { font-size: var(--fs-lg); color: var(--p-text); max-width: 36rem; }
+  .contact__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: var(--s-3); }
+  .contact__card { margin: var(--s-4) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-6); width: 100%; }
+  .contact__card > div { padding: 18px 0; border-top: 1px solid var(--p-line); }
+  .contact__card dt { color: var(--p-em); margin-bottom: 6px; }
+  .contact__card dd { margin: 0; color: #fff; font-weight: 500; }
+  .contact__card a:hover { color: var(--accent); }
+  .stack { display: grid; gap: var(--s-7); }
+  .expect { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); margin: 0; }
+  .expect li { display: grid; gap: var(--s-3); align-content: start; padding-top: var(--s-5); border-top: 2px solid var(--p-line); }
+  .expect li:first-child { border-top-color: var(--teal-500); }
+  .expect h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); letter-spacing: -0.022em; line-height: 1.1; }
+  .expect p { color: var(--p-text); }
+  @media (max-width: 1100px) { .contact__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .contact__grid, .expect { grid-template-columns: 1fr; } }
+</style>

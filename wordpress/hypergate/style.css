@@ -1,0 +1,13 @@
+/*
+Theme Name: Hypergate
+Theme URI: https://hypergate.com/
+Author: Papers AG
+Author URI: https://papers.ch/
+Description: The Hypergate website. Product and industry pages come built in, in the site's own design. Blog posts and every other WordPress page are shown in the same design. Use it with the Hypergate Forms plugin for the demo form.
+Version: 0.9.21
+Requires at least: 6.4
+Requires PHP: 8.0
+License: Proprietary
+Text Domain: hypergate
+*/
+/* The site's styles live in assets/_astro/ and are loaded by each page. */

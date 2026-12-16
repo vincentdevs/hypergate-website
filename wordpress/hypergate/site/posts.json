@@ -1,0 +1,46 @@
+{
+  "intune-app-protection-policy-smb-file-shares": {
+    "topic": "Announcement",
+    "shape": "check"
+  },
+  "maximise-scurity-the-importance-of-on-premise-file-sharing-solutions": {
+    "topic": "Files",
+    "shape": "lock"
+  },
+  "cloud-kerberos-trust-explained": {
+    "topic": "Authenticator",
+    "shape": "cloud"
+  },
+  "kerberos-rc4-removal-mobile-sso": {
+    "topic": "Authenticator",
+    "shape": "key"
+  },
+  "acronis-cyber-files-is-end-of-life-a-migration-guide-for-mobile-access-to-on-prem-file-servers": {
+    "topic": "Files",
+    "shape": "arrow"
+  },
+  "disable-ntlm-mobile-devices": {
+    "topic": "Authenticator",
+    "shape": "cross"
+  },
+  "android-kerberos-sso-ntlm-sdk": {
+    "topic": "SDK",
+    "shape": "code"
+  },
+  "samsung-mdm-knox-sso": {
+    "topic": "Authenticator",
+    "shape": "phone"
+  },
+  "digital-sovereignty-authentication": {
+    "topic": "Authenticator",
+    "shape": "shield"
+  },
+  "mobile-file-access-acronis-cyber-files": {
+    "topic": "Files",
+    "shape": "folder"
+  },
+  "simplify-intune-migration-with-hypergate-files-for-on-prem-access": {
+    "topic": "Announcement",
+    "shape": "server"
+  }
+}

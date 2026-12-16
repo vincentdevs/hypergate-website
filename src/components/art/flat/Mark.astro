@@ -1,0 +1,6 @@
+---
+import { HEX, BARS } from '../../../lib/flat';
+interface Props { x: number; y: number; s?: number; hex?: string; bars?: string }
+const { x, y, s = 1, hex = 'var(--green)', bars = '#fff' } = Astro.props;
+---
+<g transform={`translate(${x} ${y}) scale(${s})`}><polygon points={HEX} fill={hex} /><g fill={bars}>{BARS.map((p) => <polygon points={p} />)}</g></g>

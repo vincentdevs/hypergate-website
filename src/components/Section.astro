@@ -1,0 +1,10 @@
+---
+/* Every section is a rounded panel on the dark page ground. Tones: paper, mint, night, brand.
+   The old names still work: white maps to paper, canvas to mint. */
+type Tone = 'paper' | 'mint' | 'night' | 'brand' | 'white' | 'canvas' | 'lilac';
+interface Props { tone?: Tone; id?: string; labelledby?: string; class?: string }
+const { tone = 'paper', id, labelledby, class: cls } = Astro.props;
+const map: Record<Tone, string> = { paper: 'paper', white: 'paper', mint: 'mint', canvas: 'mint', night: 'night', brand: 'brand', lilac: 'lilac' };
+const t = map[tone];
+---
+<section id={id} class:list={['sec', 'panel', `tone-${t}`, `sec--${t}`, cls]} aria-labelledby={labelledby}><slot /></section>

@@ -1,0 +1,7 @@
+---
+/* An app on the intranet: a flat tile. A lit tile is the app the sign-in opens. */
+import Block from './Block.astro';
+interface Props { x: number; y: number; s?: number; lit?: boolean }
+const { x, y, s = 0.95, lit = false } = Astro.props;
+---
+<g class:list={['iso-tile', { 'iso-tile--lit': lit }]}><Block x={x} y={y} w={s} d={s} h={lit ? 0.6 : 0.28} tone={lit ? 'teal' : 'paper'} /></g>

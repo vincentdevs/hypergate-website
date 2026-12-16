@@ -1,0 +1,54 @@
+---
+import Logo from './Logo.astro';
+import { SITE } from '../data/site';
+const year = new Date().getFullYear();
+const L = 'https://hypergate.com';
+const cols = [
+  { title: 'Products', links: [['Authenticator', '/authenticator/'], ['Files', '/files/'], ['Hypergate SDK', '/authenticator/#sdk'], ['Industries', '/industries/'], ['Request a demo', '/contact/']] },
+  { title: 'Resources', links: [['Compatibility', '/compatibility/'], ['Supported apps', '/compatibility/#apps-title'], ['Supported EMMs', '/compatibility/#emm-title'], ['Blog', '/blog/'], ['Webinars', `${L}/webinars/`], ['FAQ', `${L}/faq/`], ['Partner portal', SITE.partnerPortal]] },
+  { title: 'Company', links: [['About us', `${L}/about-us/`], ['Events', `${L}/events/`], ['Contact', '/contact/'], ['Imprint', '/imprint/'], ['Privacy', SITE.privacy]] },
+  { title: 'Get in touch', links: [[SITE.email, `mailto:${SITE.email}`], ['support@hypergate.com', 'mailto:support@hypergate.com'], [SITE.phone, SITE.phoneHref]] },
+];
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="/" class="footer__logo" aria-label="Hypergate home"><Logo mark="brand" /></a>
+      <p>Kerberos single sign-on and file access for managed Android and iOS phones. A product of <a href="https://papers.ch/" rel="noopener">{SITE.company}</a>, {SITE.city}, Switzerland.</p>
+      <a class="footer__sms" href="https://www.swissmadesoftware.org/" rel="noopener"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#e30613" /><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff" /></svg>Swiss made software</a>
+    </div>
+    {cols.map((col) => (
+      <nav class="footer__col" aria-label={col.title}>
+        <p class="label">{col.title}</p>
+        <ul role="list">{col.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </nav>
+    ))}
+  </div>
+  <div class="container footer__base">
+    <p>© {year} {SITE.company}, {SITE.city}. Hypergate is a registered trademark of {SITE.company}.</p>
+    <ul role="list" class="footer__social">
+      <li><a href={SITE.linkedin} rel="noopener">LinkedIn</a></li>
+      <li><a href={SITE.youtube} rel="noopener">YouTube</a></li>
+      <li><a href={SITE.x} rel="noopener">X</a></li>
+    </ul>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--ground); color: rgba(255, 255, 255, 0.62); padding: var(--s-8) clamp(1.25rem, 0.5rem + 2.5vw, 3rem) var(--s-6); font-size: var(--fs-small); }
+  .footer .container { width: auto; max-width: none; }
+  .footer__grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: var(--s-6); padding-bottom: var(--s-8); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .footer__brand { color: #fff; display: grid; gap: var(--s-4); align-content: start; max-width: 34ch; }
+  .footer__brand :global(.logo) { height: 30px; width: auto; }
+  .footer__logo { justify-self: start; }
+  .footer__brand p { color: rgba(255, 255, 255, 0.62); }
+  .footer__col .label { color: rgba(255, 255, 255, 0.42); margin-bottom: var(--s-4); }
+  .footer__col ul { display: grid; gap: var(--s-3); }
+  .footer a { color: rgba(255, 255, 255, 0.82); transition: color var(--dur) var(--ease); }
+  .footer a:hover { color: var(--accent); }
+  .footer__base { display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; padding-top: var(--s-5); }
+  .footer__social { display: flex; gap: var(--s-5); }
+  .footer__sms { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-weight: 500; }
+  .footer__brand p a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1100px) { .footer__grid { grid-template-columns: repeat(4, 1fr); } .footer__brand { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } }
+</style>

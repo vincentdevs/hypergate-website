@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import AuthFlow from '../../components/art/AuthFlow.astro';
+import BrandArt from '../../components/art/BrandArt.astro';
+import ManyApps from '../../components/art/ManyApps.astro';
+import AuthHero from '../../components/art/AuthHero.astro';
+import FilesFlow from '../../components/art/FilesFlow.astro';
+import FilesHero from '../../components/art/FilesHero.astro';
+import NtlmShift from '../../components/art/NtlmShift.astro';
+import EmmFlow from '../../components/art/EmmFlow.astro';
+import IndustryArt from '../../components/art/IndustryArt.astro';
+---
+<Base title="Scenes" description="study">
+  <div class="g">
+    <div class="c n"><AuthFlow tone="night" /><p>Home hero</p></div>
+    <div class="c n"><BrandArt /><p>Police band</p></div>
+    <div class="c n"><ManyApps tone="night" /><p>Authenticator panel</p></div>
+    <div class="c n"><AuthHero tone="night" /><p>Authenticator hero</p></div>
+    <div class="c m"><FilesFlow /><p>Files panel</p></div>
+    <div class="c m"><FilesHero /><p>Files hero</p></div>
+    <div class="c p"><NtlmShift /><p>SDK</p></div>
+    <div class="c p"><EmmFlow /><p>Compatibility</p></div>
+    <div class="c n"><IndustryArt short="Government" tone="night" /><p>Government</p></div>
+    <div class="c n"><IndustryArt short="Police" tone="night" /><p>Police</p></div>
+    <div class="c m"><IndustryArt short="Finance" tone="brand" /><p>Finance</p></div>
+    <div class="c m"><IndustryArt short="Insurance" tone="brand" /><p>Insurance</p></div>
+  </div>
+</Base>
+<style>
+  .g { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 12px; }
+  .c { padding: 16px; border-radius: 12px; } .c p { font: 600 14px sans-serif; margin-top: 6px; }
+  .n { background: #111; color: #fff; } .m { background: #2fc4b2; } .p { background: #f1f4f3; }
+</style>

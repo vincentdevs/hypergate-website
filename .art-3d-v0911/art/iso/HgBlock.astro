@@ -1,0 +1,19 @@
+---
+/* The Hypergate block: a teal box carrying the mark's slats on its right face, in white.
+   Two columns of three slanted slats plus the middle bridge, as in the logo. */
+import Block from './Block.astro';
+import { slatR, U } from '../../../lib/iso';
+interface Props { x: number; y: number; z?: number; w?: number; d?: number; h?: number }
+const { x, y, z = 0, w = 2.6, d = 2.6, h = 2.2 } = Astro.props;
+const X = x + w, cw = d * 0.22, t = h * 0.12;
+const c0 = y + (d - 3 * cw) / 2;
+const mid = z + h / 2 - t / 2;
+const rows = [mid + 2 * t, mid, mid - 2 * t];
+const slats = [
+  ...[c0, c0 + 2 * cw].flatMap((c) => rows.map((r) => slatR(X, c, c + cw, r, t, U))),
+  slatR(X, c0 + cw, c0 + 2 * cw, mid, t, U),
+];
+---
+<Block x={x} y={y} z={z} w={w} d={d} h={h} tone="teal" />
+{slats.map((p) => <polygon points={p} class="iso-hg" />)}
+<style is:global>.iso-hg { fill: #fff; stroke: none; }</style>

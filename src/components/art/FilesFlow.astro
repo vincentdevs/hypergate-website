@@ -1,0 +1,7 @@
+---
+/* Hypergate Files: the file share and its rights, open on the phone. */
+import Flow2D from './Flow2D.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string; label?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="Files from your Windows, Samba or NetApp share open on the phone, with the rights you already set" left={{ icon: "folder", label: "File share", sub: "Windows or NetApp" }} linkL="Files" title="Files" rows={[{ icon: "folder" }, { icon: "file", on: true }, { icon: "file" }, { icon: "folder" }]} badge="Opened" right={{ icon: "lock", label: "Your rights", sub: "Set on the server" }} linkR="Same" />

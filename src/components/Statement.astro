@@ -1,0 +1,24 @@
+---
+/* One big statement on a full color field. Each word darkens as it scrolls into the middle of the screen
+   (CSS scroll timelines); without support the text is simply shown in full. */
+interface Props { text: string; tone?: 'brand' | 'night'; id?: string }
+const { text, tone = 'brand', id } = Astro.props;
+const words = text.split(' ');
+---
+<section class:list={['statement', `statement--${tone}`]} id={id} aria-label="About Hypergate">
+  <div class="container">
+    <p class="statement__text">{words.map((w) => <span>{w} </span>)}</p>
+  </div>
+</section>
+<style>
+  .statement { padding-block: clamp(5rem, 3rem + 8vw, 11rem); }
+  .statement--brand { background: var(--bg-brand); color: var(--ink-950); }
+  .statement--night { background: var(--bg-night); color: #fff; }
+  .statement__text { font-size: var(--fs-display); line-height: 1.1; letter-spacing: var(--ls-display); font-weight: 500; max-width: 18ch; text-wrap: balance; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .statement__text span { animation-name: word; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 80% cover 50%; }
+      @keyframes word { from { opacity: 0.18; } to { opacity: 1; } }
+    }
+  }
+</style>

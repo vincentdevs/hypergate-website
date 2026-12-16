@@ -1,0 +1,30 @@
+---
+/* An endless strip of names. CSS only: the list is rendered twice and slides by half its width.
+   Hover pauses it; reduced motion turns it into a wrapped static list. */
+interface Props { items: readonly string[]; reverse?: boolean; tone?: 'light' | 'dark'; size?: 'lg' | 'md'; label: string }
+const { items, reverse = false, tone = 'light', size = 'lg', label } = Astro.props;
+---
+<div class:list={['marquee', `marquee--${tone}`, `marquee--${size}`, { 'marquee--reverse': reverse }]} role="region" aria-label={label}>
+  <ul class="marquee__track" role="list">
+    {items.map((it) => <li>{it}</li>)}
+    {items.map((it) => <li aria-hidden="true">{it}</li>)}
+  </ul>
+</div>
+<style>
+  .marquee { overflow: hidden; padding-block: var(--s-6); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee--light { color: var(--p-head, var(--ink-900)); }
+  .marquee--dark { color: #fff; }
+  .marquee__track { display: flex; width: max-content; gap: clamp(2.5rem, 1.5rem + 3vw, 5rem); animation: marquee 48s linear infinite; }
+  .marquee--reverse .marquee__track { animation-direction: reverse; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee li { white-space: nowrap; font-weight: 500; letter-spacing: var(--ls-heading); display: flex; align-items: center; gap: clamp(2.5rem, 1.5rem + 3vw, 5rem); }
+  .marquee--lg li { font-size: var(--fs-h1); }
+  .marquee--md li { font-size: var(--fs-h2); }
+  .marquee li::after { content: ''; width: 0.42em; height: 0.48em; background: var(--teal-500); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { mask-image: none; }
+    .marquee__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: var(--s-4); padding-inline: var(--gutter); }
+    .marquee__track li[aria-hidden] { display: none; }
+  }
+</style>

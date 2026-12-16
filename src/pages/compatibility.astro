@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import EmmFlow from '../components/art/EmmFlow.astro';
+import Stage from '../components/art/Stage.astro';
+import Section from '../components/Section.astro';
+import Title from '../components/Title.astro';
+import CtaBig from '../components/CtaBig.astro';
+import LogoWall from '../components/LogoWall.astro';
+import { EMM_LOGOS, APPS } from '../data/site';
+const platforms = [
+  { name: 'Android Enterprise', note: '7.0 and later' },
+  { name: 'iOS', note: 'Managed' },
+];
+const standards = ['Kerberos', 'SPNEGO / Negotiate', 'Windows Integrated Authentication', 'SMB2', 'SMB3', 'Active Directory multi-forest'];
+import PlatformsArt from '../components/art/PlatformsArt.astro';
+import StandardsArt from '../components/art/StandardsArt.astro';
+import AppLogos from '../components/AppLogos.astro';
+---
+<Base title="Compatibility: EMMs, apps and platforms" description="Hypergate works with Microsoft Intune, Ivanti Neurons, Omnissa Workspace ONE, SOTI MobiControl, BlackBerry UEM and 42Gears, on Android Enterprise and iOS.">
+  <Hero eyebrow="Compatibility" title="Hypergate is built|<em>to fit your stack</em>" lead="It runs on open standards, so you keep the EMM, the domain and the apps you already have" secondary={{ label: 'See the EMMs', href: '#emm-title' }}>
+    <Stage>
+      <EmmFlow intro />
+    </Stage>
+  </Hero>
+
+  <Section labelledby="emm-title">
+    <div class="container split">
+      <div class="side"><Title id="emm-title" size="h1">Works with your EMM</Title><p>Any EMM with managed app configuration</p></div>
+      <LogoWall logos={EMM_LOGOS} columns={2} captions area={4200} label="Supported EMMs" />
+    </div>
+  </Section>
+
+  <Section tone="night" labelledby="apps-title">
+    <div class="container split">
+      <div class="side"><Title id="apps-title" size="h1">Works with your apps</Title><p>Every app built on Chrome Custom Tabs</p></div>
+      <AppLogos cols={3} />
+    </div>
+  </Section>
+
+  <Section labelledby="platforms-title">
+    <div class="container split">
+      <div class="side"><Title id="platforms-title" size="h1">Runs on managed phones</Title><p>Managed devices only</p><PlatformsArt /></div>
+      <ul class="rows" role="list">
+        {platforms.map((p) => <li class="reveal"><span class="rows__name">{p.name}</span><span class="rows__note">{p.note}</span></li>)}
+      </ul>
+    </div>
+  </Section>
+
+  <Section tone="lilac" labelledby="std-title">
+    <div class="container split">
+      <div class="side"><Title id="std-title" size="h1">Built on open standards</Title><p>Nothing proprietary</p><StandardsArt /></div>
+      <ul class="list list--2" role="list">{standards.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </Section>
+
+  <CtaBig title="Check your setup with us before the pilot" lead="We confirm what works before your pilot." />
+</Base>
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
+  .side { display: grid; gap: var(--s-4); position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+  .side p { font-size: var(--fs-lg); color: var(--p-text); max-width: 26rem; }
+  .rows { display: grid; gap: 8px; }
+  .rows li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); padding: 22px 28px; border-radius: var(--r-item); background: var(--p-card); box-shadow: var(--ring); }
+  .rows__name { position: relative; font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; color: var(--p-head); }
+  .rows__note { color: var(--p-em); font-size: var(--fs-small); }
+  .list { display: grid; border-top: 1px solid var(--p-line); }
+  .list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .list li { display: flex; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid var(--p-line); font-size: var(--fs-lg); font-weight: 500; color: var(--p-head); }
+  @media (max-width: 960px) { .split { grid-template-columns: 1fr; } .side { position: static; } .list--3 { grid-template-columns: 1fr 1fr; } }
+</style>

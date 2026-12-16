@@ -1,0 +1,7 @@
+---
+/* Rising bars: the last one teal. */
+import Block from './Block.astro';
+interface Props { x: number; y: number; hs?: number[]; s?: number }
+const { x, y, hs = [1, 1.6, 2.2, 3], s = 0.7 } = Astro.props;
+---
+{hs.map((h, i) => <Block x={x} y={y + (hs.length - 1 - i) * (s + 0.2)} w={s} d={s} h={h} tone={i === hs.length - 1 ? 'teal' : 'paper'} />).reverse()}

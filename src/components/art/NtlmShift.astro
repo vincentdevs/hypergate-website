@@ -1,0 +1,7 @@
+---
+/* Hypergate SDK: NTLMv1 goes away; the app gets Kerberos tokens from the SDK. */
+import Flow2D from './Flow2D.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string; label?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="The old NTLM sign-in goes away; the phone app signs in with Kerberos tokens from the Hypergate SDK" left={{ icon: "key", label: "NTLMv1", sub: "Being blocked", muted: true }} mutedL title="Your app" rows={[{ icon: "code" }, { icon: "ticket", on: true }, { icon: "file" }, { icon: "apps" }]} badge="Token" right={{ icon: "hg", label: "Hypergate SDK", sub: "For Android apps", hl: true }} linkR="Tokens" />

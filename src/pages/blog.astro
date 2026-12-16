@@ -1,0 +1,85 @@
+---
+/* Blog index in the site's own design. Every card carries a Gatework cover and opens the full article on the
+   live blog (hypergate.com/blog), so nothing is duplicated or out of date. */
+import Base from '../layouts/Base.astro';
+import Cover from '../components/brand/Cover.astro';
+import CtaBig from '../components/CtaBig.astro';
+import Arrow from '../components/Arrow.astro';
+import { POSTS } from '../data/posts';
+const tone = (t: string) => (t === 'Files' ? 'mint' : t === 'Authenticator' ? 'night' : 'brand') as 'mint' | 'night' | 'brand';
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const [lead, ...rest] = POSTS;
+/* WordPress build: the page keeps its design but holds tokens and one card between markers; the theme fills them
+   with the newest post (lead), the rest of the page's posts, and page links. */
+const WP = import.meta.env.PUBLIC_WP === '1';
+---
+<Base title="Blog" description="Kerberos, NTLM, file access and mobile SSO on Android and iOS: articles from the Hypergate team.">
+  <section class="panel tone-night blog-top" aria-labelledby="page-title">
+    <div class="container blog-top__grid">
+      <div class="blog-top__copy">
+        <h1 id="page-title" class="h-display">Blog</h1>
+        <p class="lead">Kerberos, NTLM and file access on managed phones, from the team that builds Hypergate.</p>
+      </div>
+      {WP ? (
+        <Fragment set:html="<!--HG:LEAD-->" /><a class="feat" href="%%HREF%%">
+          <Fragment set:html="%%COVER%%" />
+          <span class="feat__meta">
+            <span class="feat__k">Latest · <time datetime="%%DATE_ISO%%">%%DATE%%</time></span>
+            <span class="feat__go">Read the article<Arrow /></span>
+          </span>
+        </a><Fragment set:html="<!--/HG:LEAD-->" />
+      ) : (
+      <a class="feat" href={lead.href}>
+        <Cover title={lead.title} topic={lead.topic} tone="brand" shape={lead.shape} />
+        <span class="feat__meta">
+          <span class="feat__k">Latest · <time datetime={lead.date}>{fmt(lead.date)}</time></span>
+          <span class="feat__go">Read the article<Arrow /></span>
+        </span>
+      </a>
+      )}
+    </div>
+  </section>
+  <section class="panel tone-paper" aria-label="All articles">
+    <ul class="container posts" role="list">
+      {WP ? (
+        <Fragment set:html="<!--HG:CARDS:list-->" /><li>
+          <a class="post" href="%%HREF%%">
+            <Fragment set:html="%%COVER%%" />
+            <span class="post__meta"><time datetime="%%DATE_ISO%%">%%DATE%%</time><Arrow /></span>
+          </a>
+        </li><Fragment set:html="<!--/HG:CARDS-->" />
+      ) : rest.map((p) => (
+        <li>
+          <a class="post" href={p.href}>
+            <Cover title={p.title} topic={p.topic} tone={tone(p.topic)} shape={p.shape} />
+            <span class="post__meta"><time datetime={p.date}>{fmt(p.date)}</time><Arrow /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    {WP && <Fragment set:html="%%PAGINATION%%" />}
+  </section>
+  <CtaBig />
+</Base>
+<style>
+  .blog-top { margin-top: 4px; }
+  .blog-top__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s-7); align-items: center; }
+  .blog-top__copy { display: grid; gap: var(--s-4); }
+  .blog-top__copy .lead { max-width: 26rem; }
+  .feat { display: grid; gap: var(--s-4); width: min(100%, calc((100svh - var(--header-h) - 220px) * 1.905)); justify-self: end; color: #fff; }
+  .feat__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
+  .feat :global(.cv) { width: 100%; }
+  .feat__k { font-size: var(--fs-small); color: var(--p-text); }
+  .post__meta { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-small); color: var(--p-text); }
+  .feat__go { display: inline-flex; gap: 8px; align-items: center; color: var(--accent); font-weight: 500; }
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-7) var(--s-5); }
+  .post { display: grid; gap: var(--s-3); }
+  .post :global(.cv), .feat :global(.cv) { transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .post:hover :global(.cv), .feat:hover :global(.cv) { transform: translateY(-4px); }
+  @media (max-width: 1000px) { .posts { grid-template-columns: 1fr 1fr; } .blog-top__grid { grid-template-columns: 1fr; } .feat { width: 100%; justify-self: stretch; } }
+  @media (max-width: 620px) { .posts { grid-template-columns: 1fr; } }
+  /* Page links under the list (WordPress build). */
+  :global(.pager) { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: var(--s-8, 4rem); }
+  :global(.pager a), :global(.pager span) { display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; font-weight: 500; box-shadow: var(--ring); background: #fff; }
+  :global(.pager .current) { background: var(--ink-950); color: #fff; box-shadow: none; }
+</style>

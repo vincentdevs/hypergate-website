@@ -1,0 +1,43 @@
+# Local WordPress for testing the Hypergate 2026 plugin and the Ninja Forms demo form.
+# WordPress: http://localhost:8091  (admin / see .env)   Mail catcher: http://localhost:8026
+name: hypergate-wp
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wp
+      MARIADB_USER: wp
+      MARIADB_PASSWORD: wp
+      MARIADB_ROOT_PASSWORD: root
+    volumes: [db:/var/lib/mysql]
+  wp:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports: ["127.0.0.1:8091:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wp:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ../hypergate-2026:/var/www/html/wp-content/plugins/hypergate-2026
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [db, wp]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+    volumes:
+      - wp:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins
+      - ../hypergate-2026:/var/www/html/wp-content/plugins/hypergate-2026
+    entrypoint: ["sleep", "infinity"]
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8026:8025"]
+volumes: { db: {}, wp: {} }

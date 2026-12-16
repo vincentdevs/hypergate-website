@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Imprint" description="Legal information for hypergate.com, operated by Papers AG in Zug, Switzerland.">
+  <section class="legal panel tone-paper" aria-labelledby="page-title">
+    <div class="container--narrow">
+      <h1 id="page-title">Imprint</h1>
+      <dl>
+        <div><dt>Operator</dt><dd>{SITE.company}<br />{SITE.street}<br />{SITE.zip} {SITE.city}, Switzerland</dd></div>
+        <div><dt>Email</dt><dd><a class="prose-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+        <div><dt>Phone</dt><dd><a class="prose-link" href={SITE.phoneHref}>{SITE.phone}</a></dd></div>
+        <div><dt>Trademark</dt><dd>Hypergate is a registered trademark of {SITE.company}.</dd></div>
+        <div><dt>Privacy</dt><dd><a class="prose-link" href={SITE.privacy}>Privacy policy</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
+<style>
+  .legal { margin-top: 4px; padding: var(--s-9) 0 var(--s-10); }
+  h1 { font-size: var(--fs-h1); letter-spacing: var(--ls-display); line-height: 1.1; margin-bottom: var(--s-7); }
+  dl { margin: 0; border-top: 1px solid var(--line-strong); }
+  dl div { display: grid; grid-template-columns: 10rem 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--line-strong); }
+  dt { font: 400 var(--fs-label) / 1.9 var(--font-sans); letter-spacing: var(--ls-label); color: var(--text-muted); }
+  dd { margin: 0; color: var(--text-strong); }
+</style>

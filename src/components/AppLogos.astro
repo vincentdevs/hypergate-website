@@ -1,0 +1,33 @@
+---
+/* Supported apps: each app's real logo, drawn in one colour at one size in equal tiles, with its name under it.
+   The logo files act as masks, so every mark takes the same ink colour whatever its original colours. */
+const APPS = [
+  { name: 'Google Chrome', file: 'googlechrome.svg' }, { name: 'Microsoft Edge', file: 'edge.png' }, { name: 'Brave', file: 'brave.svg' },
+  { name: 'SAP Fiori', file: 'sap.svg', wide: true }, { name: 'Salesforce', file: 'salesforce.png', wide: true }, { name: 'ServiceNow', file: 'servicenow.png', wide: true },
+  { name: 'Workday', file: 'workday.png' }, { name: 'Jira', file: 'jira.svg' }, { name: 'Confluence', file: 'confluence.svg' },
+  { name: 'Slack', file: 'slack.png' }, { name: 'Zoom', file: 'zoom.svg' }, { name: 'Box', file: 'box.svg', wide: true },
+  { name: 'Evernote', file: 'evernote.svg' }, { name: 'myCWT', file: 'mycwt.png', wide: true }, { name: 'iSEC7 MED', file: 'isec7.png' },
+];
+interface Props { cols?: number }
+const { cols = 5 } = Astro.props;
+---
+<ul class="al" style={`--cols:${cols}`} role="list" aria-label="Supported apps">
+  {APPS.map((a) => (
+    <li class="al__tile">
+      <span class:list={['al__mark', { 'al__mark--wide': a.wide }]} style={`--m:url(/logos/apps/${a.file})`} role="img" aria-label={a.name}></span>
+    </li>
+  ))}
+</ul>
+<style>
+  .al { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; }
+  .al__tile { display: grid; justify-items: center; align-content: center; gap: 14px; min-height: 128px; padding: 20px 12px; border-radius: var(--r-card); background: var(--p-card, #fff); box-shadow: var(--ring); }
+  .al__mark { display: block; width: 56px; height: 56px; background: var(--p-head, var(--ink-950)); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  .al__mark--wide { width: 112px; }
+  @media (max-width: 900px) { .al { grid-template-columns: repeat(min(var(--cols), 3), minmax(0, 1fr)); } }
+  @media (max-width: 520px) {
+    .al { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .al__tile { min-height: 84px; gap: 10px; padding: 16px 6px; }
+    .al__mark { width: 40px; height: 40px; }
+    .al__mark--wide { width: 76px; }
+  }
+</style>

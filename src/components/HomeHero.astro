@@ -1,0 +1,62 @@
+---
+/* Home hero: one deep teal field, inset from the page edge with 32px corners. Headline and the main action on
+   the left; the sign-in drawing large on the right, bleeding off the field, with the real UI at each step over it.
+   The facts row closes the field. */
+import { CTA } from '../data/site';
+import SlatGlyph from './art/SlatGlyph.astro';
+import Stage from './art/Stage.astro';
+import AuthFlow from './art/AuthFlow.astro';
+import Button from './Button.astro';
+interface Props { stats?: { value: string; suffix?: string; label: string }[] }
+const { stats = [] } = Astro.props;
+---
+<section class="hh panel tone-night" aria-labelledby="page-title">
+  <div class="hh__field">
+    <div class="hh__grid">
+      <div class="hh__copy">
+        <p class="eyebrow hh__badge">Kerberos SSO for Android and iOS</p>
+        <h1 id="page-title" class="hh__title"><span class="rise"><span>Your intranet,</span></span><span class="rise" style="--r:1"><span><em>one tap away</em></span></span></h1>
+        <p class="hh__lead">Managed Android and iOS phones sign in to your own Active Directory, without a password prompt</p>
+        <div class="hh__actions">
+          <Button href={CTA.href} variant="accent" size="lg" arrow>{CTA.label}</Button>
+          <Button href="#how" variant="ghost" size="lg">How it works</Button>
+        </div>
+      </div>
+      <Stage class="hh__stage">
+        <AuthFlow tone="night" />
+      </Stage>
+    </div>
+    {stats.length > 0 && <ul class="hh__stats" role="list">
+      {stats.map((s) => <li><span class="hh__v">{s.value}{s.suffix && <span>{s.suffix}</span>}</span><span class="hh__l">{s.label}</span></li>)}
+    </ul>}
+  </div>
+</section>
+<style>
+  .hh { margin-top: 4px; padding: 0; }
+  /* The hero fills the first screen; headline and drawing sit on its vertical middle, the facts close it. */
+  .hh__field { min-height: calc(100svh - var(--header-h) - 16px); display: flex; flex-direction: column; }
+  .hh__grid { flex: 1; width: 100%; }
+  .hh__field { position: relative; padding: clamp(1.5rem, 1rem + 2vw, 3rem) var(--panel-pad-x); }
+  .hh__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; max-width: 1320px; margin-inline: auto; }
+  .hh__copy { display: grid; gap: var(--s-5); justify-items: start; position: relative; z-index: 3; }
+  .hh__title { display: grid; font-size: clamp(2.9rem, 1rem + 4.2vw, 5.5rem); line-height: 1.1; letter-spacing: -0.028em; }
+  .hh__badge { color: var(--p-text); }
+  .hh__lead { font-size: var(--fs-lg); max-width: 27rem; color: var(--p-text); }
+  .hh__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: var(--s-3); }
+  .hh__stage { display: grid; align-items: center; justify-items: center; }
+  .hh__stage :global(.iso) { max-height: calc(100svh - var(--header-h) - 180px); }
+  .hh__stats { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1320px; margin: clamp(1.5rem, 1rem + 2vw, 3rem) auto 0; width: 100%; }
+  .hh__stats li { display: grid; gap: 6px; padding: var(--s-6) var(--s-5) var(--s-7) 0; }
+  .hh__stats li:first-child { border-left: 0; padding-left: 0; }
+  .hh__v { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); line-height: 1; font-weight: 700; letter-spacing: -0.028em; color: #fff; font-variant-numeric: tabular-nums; }
+  .hh__v span { color: inherit; }
+  .hh__l { font-size: var(--fs-small); color: var(--p-em); }
+  @media (max-width: 960px) {
+    .hh__grid { grid-template-columns: 1fr; }
+    .hh__stage { min-height: 0; }
+    .hh__stage :global(.iso) { max-height: 30svh; }
+    .hh__stats { grid-template-columns: 1fr 1fr; }
+    .hh__stats li:nth-child(3) { border-left: 0; padding-left: 0; }
+    .hh__stats li { padding-bottom: var(--s-5); }
+  }
+</style>

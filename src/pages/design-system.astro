@@ -1,0 +1,248 @@
+---
+/* Gatework, the Hypergate design system, v7: every token and component the site uses, on every ground. Not indexed. */
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import IconTile, { type IconName } from '../components/IconTile.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import Requirements from '../components/Requirements.astro';
+import SlatGlyph from '../components/art/SlatGlyph.astro';
+import SlatField from '../components/brand/SlatField.astro';
+import Logo from '../components/Logo.astro';
+import AuthFlow from '../components/art/AuthFlow.astro';
+import LogoWall from '../components/LogoWall.astro';
+import { CUSTOMER_LOGOS, EMM_LOGOS } from '../data/site';
+const grounds = [
+  { name: 'Ground', v: '#0a0a0a', note: 'Page, header, footer' },
+  { name: 'Night', v: '#141414', note: 'Dark panels' },
+  { name: 'Green', v: '#2ec4b1', note: 'Brand panels' },
+  { name: 'White', v: '#ffffff', note: 'Neutral panels' },
+  { name: 'Lilac', v: '#dcd6ff', note: 'Complementary, one section per page' },
+  { name: 'Teal 500', v: '#00b29f', note: 'Logo and illustrations' },
+  { name: 'Accent', v: '#74e0d0', note: 'Main action on dark' },
+];
+const PALETTE = [
+  { id: 'lilac', name: 'Lilac', v: '#dcd6ff', pick: true, why: 'Cool and calm next to the green. Feels technical and modern, and gives the page a second voice without a second brand colour.' },
+  { id: 'sand', name: 'Sand', v: '#f1ebe1', pick: false, why: 'Warm and quiet. Softens the dark sections, but reads more corporate and close to white.' },
+  { id: 'citron', name: 'Citron', v: '#e9f57a', pick: false, why: 'Loud and energetic. Works for small highlights, too strong for a whole section.' },
+];
+const teal = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+const icons: IconName[] = ['lock', 'key', 'cert', 'ticket', 'file', 'folder', 'phone', 'server', 'shield', 'check', 'apps', 'reset', 'forest', 'offline', 'code', 'settings', 'users', 'network', 'clock', 'chat'];
+const tones = ['night', 'mint', 'paper', 'brand'] as const;
+---
+<Base title="Design system" description="Gatework, the Hypergate design system: the mark, the Gate field, illustration, colour, type and components." noindex>
+  <section class="panel tone-night ds-hero" aria-labelledby="page-title">
+    <div class="container">
+      <p class="eyebrow">Design system v7</p>
+      <h1 id="page-title" class="h-display">Gatework</h1>
+      <p class="lead">Hypergate's own visual language. Everything is drawn from the mark: its hexagon, its slats and its angle.</p>
+    </div>
+  </section>
+
+  <section class="panel tone-mint" aria-labelledby="m-title">
+    <div class="container ds">
+      <h2 id="m-title" class="h-1">One mark, three parts</h2>
+      <div class="parts">
+        <figure class="part">
+          <div class="part__art part__art--logo"><Logo /></div>
+          <figcaption><strong>Hexagon</strong>The outline of the mark. Used whole, never cropped or outlined.</figcaption>
+        </figure>
+        <figure class="part">
+          <div class="part__art"><svg viewBox="0 0 100 70" class="part__slat" aria-hidden="true"><polygon points="10,40 73,5 73,30 10,65" /></svg></div>
+          <figcaption><strong>Slat</strong>6.3 wide, 3.5 rise, 3.5 thick. It replaces dots, bullets and dividers.</figcaption>
+        </figure>
+        <figure class="part">
+          <div class="part__art"><svg viewBox="0 0 100 70" class="part__angle" aria-hidden="true"><path d="M10 60 H90" /><path d="M10 60 L80 20" /><text x="56" y="54">29°</text></svg></div>
+          <figcaption><strong>Angle</strong>The slat rises at about 30°, the same as the isometric grid of every drawing.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel tone-night ds-field" aria-labelledby="f-title">
+    <div class="container ds ds-field__grid">
+      <div class="ds">
+        <h2 id="f-title" class="h-1">The mark, assembled</h2>
+        <p class="ds__note">Slats slide in along their own angle and lock into the mark. One big brand moment per page, never wallpaper.</p>
+      </div>
+      <div class="ds-field__art"><SlatField crop assemble s={4.2} w={640} h={680} cx={320} cy={340} r={300} /></div>
+    </div>
+  </section>
+
+  <section class="panel tone-paper" aria-labelledby="ill-title">
+    <div class="container ds">
+      <h2 id="ill-title" class="h-1">Illustration</h2>
+      <div class="split">
+        <div class="ill"><AuthFlow intro={false} /></div>
+        <ul class="rules" role="list">
+          <li><strong>Grid</strong> isometric, 30°, one unit of 44px for every object</li>
+          <li><strong>Faces</strong> three paper tones; teal only where the sign-in happens</li>
+          <li><strong>One cube</strong> the Hypergate cube is the only solid teal object</li>
+          <li><strong>Routes</strong> dotted teal lines on the floor, drawn once</li>
+          <li><strong>UI cards</strong> real product strings, in a row beside the drawing, never on it</li>
+          <li><strong>Fit</strong> every drawing whole inside its panel, at every width</li>
+          <li><strong>Never</strong> outlines on labels, stock photos, AI images or gradient text</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel tone-paper" aria-labelledby="c-title">
+    <div class="container ds">
+      <h2 id="c-title" class="h-1">Colour</h2>
+      <ul class="sw" role="list">{grounds.map((g) => <li><span class="sw__chip" style={`background:${g.v}`}></span><strong>{g.name}</strong><span>{g.v}</span><span>{g.note}</span></li>)}</ul>
+      <ul class="scale" role="list">{teal.map((t) => <li style={`background:var(--teal-${t});color:${+t >= 500 ? '#fff' : 'var(--ink-950)'}`}>{t}</li>)}</ul>
+    </div>
+  </section>
+
+
+  <section class="panel tone-paper" aria-labelledby="pal-title">
+    <div class="container ds">
+      <h2 id="pal-title" class="h-1">The complementary colour</h2>
+      <p class="ds__note">Black, the brand green and white carry the site. One extra ground adds rhythm. Three options, shown on a real section</p>
+      <ul class="pal" role="list">
+        {PALETTE.map((c) => (
+          <li class="pal__item">
+            <div class="pal__demo" style={`--c:${c.v}`}>
+              <span class="pal__kicker">{c.pick ? 'Recommended' : 'Option'}</span>
+              <strong class="pal__h">Answers to common questions</strong>
+              <span class="pal__row"><span class="pal__dot pal__dot--g"></span><span class="pal__dot pal__dot--k"></span><span class="pal__dot pal__dot--w"></span></span>
+            </div>
+            <p><strong>{c.name}</strong> {c.v}</p>
+            <p class="ds__note">{c.why}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="panel tone-paper" aria-labelledby="r-title">
+    <div class="container ds">
+      <h2 id="r-title" class="h-1">Corners and outlines</h2>
+      <div class="radii">
+        <div class="radii__panel"><span>Panel 32</span>
+          <div class="radii__card"><span>Card 24</span>
+            <div class="radii__item"><span>Item 16</span><span class="radii__tile">12</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="ds__note">Corners step down one level per nesting. Every outline is one 1px ring. Only buttons and the nav tray are pills.</p>
+    </div>
+  </section>
+
+  <section class="panel tone-paper" aria-labelledby="t-title">
+    <div class="container ds">
+      <h2 id="t-title" class="h-1">Type</h2>
+      <div class="type">
+        <div><span class="ds__k">Display · Inter Tight 700 · −0.022em</span><p class="h-display" style="color:var(--ink-950)">Active Directory<br />on every phone</p></div>
+        <div><span class="ds__k">H1 · Inter Tight 700</span><p class="h-1" style="color:var(--ink-950)">Built on what you already run</p></div>
+        <div><span class="ds__k">H2 · Inter Tight 700</span><p class="h-2" style="color:var(--ink-950)">One sign-in, every app</p></div>
+        <div><span class="ds__k">Lead · Inter 400 · 18px</span><p class="lead">Single sign-on for every intranet app, straight from your own domain controllers</p></div>
+        <div><span class="ds__k">Eyebrow · caps · 13px</span><p class="eyebrow">How it works</p></div>
+        <div><span class="ds__k">Mono · UI meta</span><p style="font-family:var(--font-mono);font-size:13px">j.meier@CORP.LOCAL</p></div>
+      </div>
+      <p class="ds__note">Inter Tight 700 for headings, Inter for text. Headings in one solid colour, with no full stops.</p>
+    </div>
+  </section>
+
+  {tones.map((t) => (
+    <section class:list={['panel', `tone-${t}`]} aria-label={`Components on ${t}`}>
+      <div class="container ds">
+        <p class="eyebrow">Tone · {t}</p>
+        <h2 class="h-1">Components <em>on {t}</em></h2>
+        <div class="row">
+          <Button href="#" variant={t === 'night' ? 'accent' : 'ink'} size="lg" arrow>Request a demo</Button>
+          <Button href="#" variant="ghost" size="lg">How it works</Button>
+          <Button href="#" variant="text">Full compatibility list</Button>
+        </div>
+        <div class="row">{icons.slice(0, 10).map((i) => <IconTile name={i} />)}</div>
+        <FeatureCards columns={3} items={[
+          { icon: 'cert', title: 'Certificate sign-in', text: 'One sign-in with the certificate from your EMM.', href: '#', link: 'Learn more' },
+          { icon: 'forest', title: 'Multi-forest', text: 'Several forests and trusts, as configured today.' },
+          { icon: 'offline', title: 'Air-gapped', text: 'No internet needed. Traffic stays inside your network.' },
+        ]} />
+      </div>
+    </section>
+  ))}
+
+  <section class="panel tone-mint" aria-labelledby="l-title">
+    <div class="container ds">
+      <h2 id="l-title" class="h-1">Logo walls</h2>
+      <LogoWall logos={CUSTOMER_LOGOS} columns={3} label="Customers" />
+      <LogoWall logos={EMM_LOGOS} columns={6} captions area={3600} label="Supported EMMs" />
+      <p class="ds__note">Real logos from hypergate.com only, balanced to the same optical size, grey until hover.</p>
+    </div>
+  </section>
+
+  <section class="panel tone-mint" aria-labelledby="i-title">
+    <div class="container ds">
+      <h2 id="i-title" class="h-1">Icons and cards</h2>
+      <div class="row">{icons.map((i) => <IconTile name={i} size="lg" />)}</div>
+      <div class="split">
+        <Requirements title="Requirements" badge="5 items" items={[
+          ['Devices', 'Android Enterprise from Android 7.0, managed iOS'],
+          ['Directory', 'Active Directory, single or multi-forest'],
+          ['Certificates', 'User certificates from your PKI'],
+          ['Management', 'Any EMM with managed app configuration'],
+          ['Network', 'On-premise, hybrid or air-gapped'],
+        ]} />
+        <ul class="rules" role="list">
+          <li><strong>Panels</strong> radius 32, inset 12px, 12px apart</li>
+          <li><strong>Cards</strong> radius 24, one 1px ring, no shadow</li>
+          <li><strong>Items</strong> radius 16: logo cells, questions, UI cards</li>
+          <li><strong>Buttons</strong> pills, 44px or 56px</li>
+          <li><strong>Icon tiles</strong> radius 12 or 10, 1.5px line icons</li>
+          <li><strong>Motion</strong> one-shot rises and scroll reveals, all off with reduced motion</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ds-hero { margin-top: 4px; }
+  .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .part { margin: 0; display: grid; gap: 16px; padding: var(--card-pad); border-radius: var(--r-card); background: var(--p-card); box-shadow: var(--ring); }
+  .part__art { display: grid; place-items: center; height: 180px; }
+  .part__art--logo :global(.logo) { height: 64px; color: var(--p-head); }
+  .part__slat { width: 140px; fill: var(--p-brand); }
+  .part__angle { width: 160px; fill: none; stroke: var(--p-brand); stroke-width: 2; }
+  .part__angle text { fill: var(--p-text); stroke: none; font: 500 11px var(--font-mono); }
+  .part figcaption { color: var(--p-text); font-size: var(--fs-small); }
+  .part strong { display: block; margin-bottom: 4px; color: var(--p-head); font: 700 var(--fs-h3) / 1.2 var(--font-display); }
+  .ds-field__grid { grid-template-columns: 1fr 1fr; align-items: center; }
+  .ds-field__art { width: 100%; max-width: 480px; max-height: calc(100svh - var(--header-h) - 160px); justify-self: center; aspect-ratio: 640 / 680; }
+  @media (max-width: 860px) { .ds-field__grid { grid-template-columns: 1fr; } }
+  .ill { position: relative; }
+  @media (max-width: 900px) { .parts { grid-template-columns: 1fr; } }
+  .ds-hero .container { display: grid; gap: var(--s-5); justify-items: start; }
+  .ds { display: grid; gap: var(--s-6); }
+  .ds__k { display: block; margin-bottom: 8px; font: 400 12px / 1 var(--font-mono); color: var(--p-em); }
+  .ds__note { color: var(--p-text); max-width: 40rem; }
+  .sw { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .sw li { display: grid; gap: 4px; font-size: var(--fs-small); }
+  .sw strong { color: var(--p-head); font-weight: 500; }
+  .sw__chip { height: 120px; border-radius: var(--r-item); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); margin-bottom: 8px; }
+  .scale { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: var(--r-item); overflow: hidden; }
+  .scale li { height: 64px; display: grid; place-items: end start; padding: 8px 10px; font: 400 12px / 1 var(--font-mono); }
+  .radii__panel, .radii__card, .radii__item { position: relative; box-shadow: var(--ring); }
+  .radii__panel { padding: 24px; border-radius: var(--r-panel); background: var(--mint); }
+  .radii__card { padding: 24px; border-radius: var(--r-card); background: var(--mint-card); }
+  .radii__item { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-radius: var(--r-item); background: #fff; }
+  .radii span { font: 400 12px / 1 var(--font-mono); color: var(--ink-500); }
+  .radii__panel > span, .radii__card > span { display: block; margin-bottom: 16px; }
+  .radii__tile { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-tile); background: var(--mint); }
+  .type { display: grid; gap: var(--s-6); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-7); align-items: start; }
+  .rules { display: grid; gap: 12px; }
+  .rules li { padding: 18px 22px; border-radius: var(--r-item); background: var(--p-card); box-shadow: var(--ring); color: var(--p-text); }
+  .rules strong { color: var(--p-head); font-weight: 500; margin-right: 6px; }
+  @media (max-width: 900px) { .sw { grid-template-columns: repeat(3, 1fr); } .split { grid-template-columns: 1fr; } .scale { grid-template-columns: repeat(6, 1fr); } }
+  .pal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pal__item { display: grid; gap: 8px; align-content: start; }
+  .pal__demo { display: grid; gap: 16px; align-content: end; min-height: 220px; padding: 28px; border-radius: var(--r-card); background: var(--c); color: var(--ink-950); }
+  .pal__kicker { font-size: 0.875rem; font-weight: 500; }
+  .pal__h { font: 700 1.75rem / 1.1 var(--font-display); letter-spacing: -0.02em; max-width: 14ch; }
+  .pal__row { display: flex; gap: 8px; }
+  .pal__dot { width: 28px; height: 28px; border-radius: 50%; }
+  .pal__dot--g { background: var(--green); } .pal__dot--k { background: var(--night); } .pal__dot--w { background: #fff; }
+  @media (max-width: 900px) { .pal { grid-template-columns: 1fr; } }
+</style>

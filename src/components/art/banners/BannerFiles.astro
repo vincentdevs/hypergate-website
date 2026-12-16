@@ -1,0 +1,15 @@
+---
+/* Banner scene, close-up: the file share and the phone, with the document between them. */
+import Scene from '../iso/Scene.astro';
+import Cabinet from '../iso/Cabinet.astro';
+import Phone from '../iso/Phone.astro';
+import Arc from '../iso/Arc.astro';
+import Label from '../iso/Label.astro';
+---
+<Scene grid={[0, 7.5, 0, 3.8]} zMax={3.8} pad={14} label="A document leaves the file share and opens on the phone" still>
+  <Cabinet x={0.4} y={0.4} w={2.2} d={2.2} h={3} open={0} />
+  <Arc from={[3.3, 1.5, 2.85]} to={[6.02, 1.6, 2.75]} lift={70} carry />
+  <Phone x={5.7} y={1.1} d={1.7} h={3.1} rows={4} lit={0} />
+  <Label x={1.2} y={1.2} z={3.35} text="File share" />
+  <Label x={7.2} y={3.3} text="Phone" />
+</Scene>

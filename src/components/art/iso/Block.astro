@@ -1,0 +1,8 @@
+---
+/* A box on the grid: the base shape of every object. Tones: paper (neutral) and teal (what a sign-in touches). */
+import { box, U } from '../../../lib/iso';
+interface Props { x: number; y: number; z?: number; w: number; d: number; h: number; tone?: 'paper' | 'teal' }
+const { x, y, z = 0, w, d, h, tone = 'paper' } = Astro.props;
+const f = box(x, y, z, w, d, h, U);
+---
+<polygon points={f.left} class={`iso-${tone} l`} /><polygon points={f.right} class={`iso-${tone} r`} /><polygon points={f.top} class={`iso-${tone} t`} />

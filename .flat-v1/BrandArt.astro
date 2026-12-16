@@ -1,0 +1,14 @@
+---
+/* Brand moment: the Hypergate mark, large, on three slats in the site colours. */
+import Frame from './flat/Frame.astro';
+import Mark from './flat/Mark.astro';
+import { slat } from '../../lib/flat';
+interface Props { tone?: 'paper' | 'night'; label?: string }
+const { tone = 'night', label = 'The Hypergate mark on three slats in the brand colours' } = Astro.props;
+---
+<Frame w={640} h={620} tone={tone} label={label}>
+  <polygon class="in grow c-lilac" style="--d:0" points={slat(40, 40, 560, 110)} />
+  <polygon class="in grow c-green" style="--d:1" points={slat(40, 190, 560, 110)} />
+  <polygon class="in grow c-white" style="--d:2" points={slat(40, 340, 560, 110)} />
+  <g class="in lift" style="--d:3"><Mark x={212} y={170} s={6.4} hex="#fff" bars="var(--green)" /></g>
+</Frame>

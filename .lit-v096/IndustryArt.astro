@@ -1,0 +1,7 @@
+---
+/* Industry hero: the same sign-in flow as the home page, on the industry's own ground. */
+import AuthFlow from './AuthFlow.astro';
+interface Props { short: string; needs?: string[]; tone?: 'paper' | 'night' | 'brand' }
+const { tone = 'night' } = Astro.props;
+---
+<AuthFlow intro={false} tone={tone === 'night' ? 'night' : 'paper'} />

@@ -1,0 +1,7 @@
+---
+/* Authenticator hero: Hypergate Authenticator on the phone, the intranet apps it opens. */
+import Flow2D from './Flow2D.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string; label?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="Hypergate Authenticator signs the phone in, and the intranet apps open" left={{ icon: "hg", label: "Authenticator", sub: "Managed app", hl: true }} linkL="Kerberos" title="Intranet" rows={[{ icon: "apps" }, { icon: "file", on: true }, { icon: "users" }, { icon: "chat" }]} right={{ icon: "network", label: "Intranet sites", sub: "And business apps" }} linkR="Opens" />

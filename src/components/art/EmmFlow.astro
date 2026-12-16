@@ -1,0 +1,7 @@
+---
+/* Compatibility: your EMM rolls Hypergate out; the phone talks to your domain controllers. */
+import Flow2D from './Flow2D.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string; label?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="Your EMM rolls out Hypergate to the phone, and the phone talks to your domain controllers directly" left={{ icon: "emm", label: "Your EMM", sub: "Intune, Ivanti and more" }} linkL="Rolls out" title="Hypergate" rows={[{ icon: "settings", on: true }, { icon: "cert" }, { icon: "apps" }, { icon: "file" }]} badge="Configured" right={{ icon: "server", label: "Domain controllers", sub: "Your own" }} linkR="Kerberos" />

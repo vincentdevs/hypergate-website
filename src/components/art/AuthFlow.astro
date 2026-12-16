@@ -1,0 +1,7 @@
+---
+/* Home hero: your domain controllers, the phone, and the business apps it opens. */
+import Flow2D from './Flow2D.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string; label?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="The phone signs in to your own Active Directory with Kerberos and opens your business apps" left={{ icon: "server", label: "Active Directory", sub: "Your domain" }} linkL="Kerberos" title="Intranet" rows={[{ icon: "network" }, { icon: "apps", on: true }, { icon: "file" }, { icon: "chat" }]} right={{ icon: "apps", label: "Business apps", sub: "Single sign-on" }} linkR="Opens" />

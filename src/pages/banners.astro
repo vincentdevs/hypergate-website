@@ -1,0 +1,20 @@
+---
+/* Blog banners at Open Graph size (1200 x 630), drawn with the same isometric kit as the site.
+   Not linked and not indexed: open it, screenshot a banner at 1200px wide, and use it as the post image. */
+import Base from '../layouts/Base.astro';
+import BlogBanner from '../components/art/BlogBanner.astro';
+const banners = [
+  { kicker: 'Authenticator', title: 'How Kerberos single sign-on reaches Android', scene: 'auth' },
+  { kicker: 'Files', title: 'Open Windows and NetApp shares on iOS', scene: 'files' },
+  { kicker: 'SDK', title: 'Moving mobile apps off NTLM', scene: 'ntlm' },
+] as const;
+---
+<Base title="Blog banners" description="Hypergate blog banners" noindex>
+  <section class="bn">
+    <div class="bn__list">{banners.map((b) => <BlogBanner {...b} />)}</div>
+  </section>
+</Base>
+<style>
+  .bn { padding: calc(var(--header-h) + var(--s-7)) var(--gutter) var(--band); background: var(--ink-100); }
+  .bn__list { display: grid; gap: var(--s-6); max-width: 1200px; margin-inline: auto; }
+</style>

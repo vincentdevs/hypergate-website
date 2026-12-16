@@ -1,0 +1,7 @@
+---
+/* Files FAQ: a file from the share opens in the native app, and saves back. */
+import Flow2D from './Flow2D.astro';
+interface Props { tone?: 'paper' | 'night'; class?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="A file from your share opens in Word, Excel or your PDF app on the phone, and saves back to the share" left={{ icon: "folder", label: "Your share", sub: "Stays on premises" }} linkL="SMB" title="Report.docx" rows={[{ icon: "file", text: "Open in Word", on: true }, { icon: "file", text: "Open in Excel" }, { icon: "file", text: "Open as PDF" }, { icon: "folder", text: "Save to share" }]} badge="Saved to share" right={{ icon: "file", label: "Native apps", sub: "Word, Excel, PDF" }} linkR="Opens" />

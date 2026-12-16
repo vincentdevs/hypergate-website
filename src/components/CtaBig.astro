@@ -1,0 +1,39 @@
+---
+/* End frame: the closing band as one inset field in deep teal on white, a giant line, the call to action,
+   and one brand element (the gate mark) cropped in the corner. Same on every page. */
+import DemoForm from './DemoForm.astro';
+import { SITE } from '../data/site';
+interface Props { title?: string; lead?: string }
+const { title = 'See Hypergate on\u00A0your\u00A0own\u00A0phones', lead = 'Book thirty minutes with one of our engineers. We show Hypergate working with your EMM and your domain.' } = Astro.props;
+---
+<section class="end panel tone-brand" aria-labelledby="cta-title">
+  <div class="end__field">
+    <div class="end__inner">
+      <h2 id="cta-title" class="end__title">{title}</h2>
+      <p class="end__lead">{lead}</p>
+      <p class="end__mail">Prefer email? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+    <div class="end__form"><DemoForm id="demo-end" title="Request your demo" /></div>
+    <svg class="end__mark" viewBox="0 0 34 40" aria-hidden="true">
+      <polygon class="h" points="0,10.3 0,29.7 16.9,39.5 33.7,29.7 33.7,10.3 16.9,0.5" />
+      <g class="b"><polygon points="7.4,13 13.7,9.5 13.7,13 7.4,16.5" /><polygon points="7.4,20 13.7,16.5 13.7,20 7.4,23.5" /><polygon points="7.4,27 13.7,23.5 13.7,27 7.4,30.5" /><polygon points="20,13 26.3,9.5 26.3,13 20,16.5" /><polygon points="20,20 26.3,16.5 26.3,20 20,23.5" /><polygon points="20,27 26.3,23.5 26.3,27 20,30.5" /><polygon points="13.7,20 20,16.5 20,20 13.7,23.5" /></g>
+    </svg>
+  </div>
+</section>
+<style>
+  .end { padding: 0; position: relative; overflow: hidden; }
+  .end__field { padding: clamp(64px, 9vw, 144px) var(--panel-pad-x); }
+  .end__field > .end__inner, .end__form { position: relative; z-index: 1; }
+  .end__field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: start; max-width: calc(1320px + 2 * var(--panel-pad-x)); margin-inline: auto; }
+  .end__inner { display: grid; gap: var(--s-5); justify-items: start; }
+  .end__mail { color: var(--teal-950); }
+  .end__mail a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1100px) { .end__field { grid-template-columns: 1fr; } }
+  .end__title { font-size: clamp(2.5rem, 1rem + 3.4vw, 4.5rem); line-height: 1.1; letter-spacing: -0.022em; max-width: 100%; text-wrap: balance; }
+  .end__lead { font-size: var(--fs-lead); line-height: 1.45; color: var(--teal-950); max-width: 34rem; }
+  .end__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: var(--s-3); }
+  .end__mark { position: absolute; z-index: 0; width: min(22%, 320px); left: -5%; bottom: -26%; opacity: 0.6; }
+  .end__mark .h { fill: rgba(255, 255, 255, 0.16); }
+  .end__mark .b { fill: var(--green); }
+  @media (max-width: 1099px) { .end__mark { opacity: 0.5; width: 70%; right: -30%; } }
+</style>

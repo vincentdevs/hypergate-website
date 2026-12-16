@@ -1,0 +1,36 @@
+---
+/* Blog banner, 1200 x 630 (Open Graph size): the topic and title on the left, a close-up drawing that explains
+   the post on the right. Close-ups use three objects at most, so they stay legible at thumbnail size. */
+import BannerAuth from './banners/BannerAuth.astro';
+import BannerFiles from './banners/BannerFiles.astro';
+import BannerNtlm from './banners/BannerNtlm.astro';
+import SlatGlyph from './SlatGlyph.astro';
+interface Props { kicker: string; title: string; scene: 'auth' | 'files' | 'ntlm' }
+const { kicker, title, scene } = Astro.props;
+---
+<figure class="bb">
+  <div class="bb__copy">
+    <p class="bb__kicker"><SlatGlyph />{kicker}</p>
+    <p class="bb__title">{title}</p>
+    <p class="bb__brand"><svg viewBox="0 0 34 40" aria-hidden="true"><polygon points="0,10.3 0,29.7 16.9,39.5 33.7,29.7 33.7,10.3 16.9,0.5" fill="var(--teal-500)" /></svg>Hypergate</p>
+  </div>
+  <div class="bb__art">
+    {scene === 'auth' && <BannerAuth />}
+    {scene === 'files' && <BannerFiles />}
+    {scene === 'ntlm' && <BannerNtlm />}
+  </div>
+</figure>
+<style>
+  .bb { container-type: inline-size; display: grid; grid-template-columns: 0.8fr 1.2fr; align-items: stretch; aspect-ratio: 1200 / 630; padding: 5cqi 5cqi 5cqi 6cqi; gap: 3cqi; border-radius: var(--radius-media); background: var(--bg-canvas); overflow: hidden; margin: 0; }
+  .bb__copy { display: grid; grid-template-rows: auto auto 1fr; gap: 2.2cqi; align-content: start; padding-top: 3cqi; min-height: 0; }
+  .bb__kicker { display: inline-flex; align-items: center; gap: 1cqi; font-size: 1.7cqi; letter-spacing: var(--ls-label); color: var(--text-brand); }
+  .bb__kicker :global(.slat) { color: var(--teal-500); }
+  .bb__title { font-size: 4.4cqi; line-height: 1.05; letter-spacing: var(--ls-heading); font-weight: 500; color: var(--ink-950); }
+  .bb__brand { align-self: end; display: inline-flex; align-items: center; gap: 1cqi; font-size: 1.9cqi; font-weight: 500; color: var(--ink-950); }
+  .bb__brand svg { width: 2.6cqi; }
+  .bb__art { min-width: 0; align-self: center; }
+  .bb__art :global(.iso-dots use) { transform: scale(1.4); transform-box: fill-box; transform-origin: center; }
+  .bb__art :global(.iso polygon) { stroke-width: 1.4; }
+  .bb__art :global(.iso-dash) { stroke-width: 2.4; }
+  .bb__art :global(.iso-label) { display: block; font-size: 17px; }
+</style>

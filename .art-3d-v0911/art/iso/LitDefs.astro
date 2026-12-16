@@ -1,0 +1,18 @@
+---
+/* Shared light for every drawing: soft gradients on each face, so the objects read as lit, not outlined. */
+const g = (id: string, a: string, b: string, x2 = 0, y2 = 1) => ({ id, a, b, x2, y2 });
+const grads = [
+  g('lt-t', '#a8efe5', '#5fd6c6', 1, 1), g('lt-l', '#14a291', '#075a50'), g('lt-r', '#2fd0bc', '#139383'),
+  g('dk-t', '#4a4a4a', '#363636', 1, 0), g('dk-l', '#2c2c2c', '#141414'), g('dk-r', '#3a3a3a', '#202020'),
+  g('lg-t', '#ffffff', '#f3f3f3', 1, 1), g('lg-l', '#e4e4e4', '#cfcfcf'), g('lg-r', '#f6f6f6', '#e2e2e2'),
+  g('scr', '#10302c', '#0b0b0b', 1, 1),
+];
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    {grads.map((d) => <linearGradient id={d.id} x1="0" y1="0" x2={d.x2} y2={d.y2}><stop offset="0" stop-color={d.a} /><stop offset="1" stop-color={d.b} /></linearGradient>)}
+    <radialGradient id="lt-pool"><stop offset="0" stop-color="#2ec4b1" stop-opacity="0.5" /><stop offset="1" stop-color="#2ec4b1" stop-opacity="0" /></radialGradient>
+    <linearGradient id="lt-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2ec4b1" stop-opacity="0.08" /><stop offset="1" stop-color="#2ec4b1" stop-opacity="0.55" /></linearGradient>
+    <filter id="lt-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+  </defs>
+</svg>

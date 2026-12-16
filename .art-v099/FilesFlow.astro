@@ -1,0 +1,29 @@
+---
+/* Hypergate Files: documents leave the file server and open on the phone. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Glass from './iso/Glass.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+import Window from './iso/Window.astro';
+import Ticket from './iso/Ticket.astro';
+import Sheet from './iso/Sheet.astro';
+import Lock from './iso/Lock.astro';
+import Panel from './iso/Panel.astro';
+import Tile from './iso/Tile.astro';
+import Coins from './iso/Coins.astro';
+import Building from './iso/Building.astro';
+import Chart from './iso/Chart.astro';
+import { onR, arc, rrect, slatR, iso, line, U } from '../../lib/iso';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string }
+const { intro = false, tone = 'paper', class: cls } = Astro.props;
+---
+<Scene center={[-68, 98]} grid={[0, 10, 0, 10]} zMax={7.6} pad={24} label="Files from your Windows, Samba or NetApp share open on the phone, with the rights you already set" intro={intro} tone={tone} class={cls}>
+  <Glass x0={0} x1={7.4} y0={1.8} y1={9.2} />
+  <g class="iso-in" style="--d:1"><Cabinet x={0.4} y={6.2} w={2.6} d={2.6} h={3.2} drawers={3} open={1} /></g>
+  <g class="iso-in" style="--d:2"><Sheet x={2.6} y={4.6} z={3.8} d={1.4} h={1.8} /></g>
+  <g class="iso-in" style="--d:3"><Sheet x={3.6} y={3.2} z={5.4} d={1.4} h={1.8} tone="teal" lines={3} /></g>
+  <g class="iso-in" style="--d:0"><Phone x={5.6} y={2.4} d={3.4} h={6.6} rows={4} lit={1} /></g>
+</Scene>

@@ -1,0 +1,7 @@
+---
+/* Requirements: your EMM sets the phone up; the phone signs in to your Active Directory. */
+import Flow2D from './Flow2D.astro';
+interface Props { tone?: 'paper' | 'night'; class?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="Your EMM configures Hypergate on the managed phone, and the phone signs in to your Active Directory" left={{ icon: "emm", label: "Any EMM", sub: "Managed config" }} linkL="Sets up" title="Setup" rows={[{ icon: "phone", text: "Managed device", on: true }, { icon: "cert", text: "User certificate", on: true }, { icon: "settings", text: "Configuration", on: true }, { icon: "server", text: "Domain", on: true }]} badge="Ready" right={{ icon: "server", label: "Active Directory", sub: "Single or multi-forest" }} linkR="Kerberos" />

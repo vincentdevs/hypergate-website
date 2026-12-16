@@ -1,0 +1,29 @@
+---
+/* Authenticator hero: the Kerberos ticket lands on the phone; the intranet apps light up. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Glass from './iso/Glass.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+import Window from './iso/Window.astro';
+import Ticket from './iso/Ticket.astro';
+import Sheet from './iso/Sheet.astro';
+import Lock from './iso/Lock.astro';
+import Panel from './iso/Panel.astro';
+import Tile from './iso/Tile.astro';
+import Coins from './iso/Coins.astro';
+import Building from './iso/Building.astro';
+import Chart from './iso/Chart.astro';
+import { onR, arc, rrect, slatR, iso, line, U } from '../../lib/iso';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string }
+const { intro = false, tone = 'paper', class: cls } = Astro.props;
+---
+<Scene center={[24, 132]} grid={[0, 10, 0, 10]} zMax={7.6} pad={24} label="Hypergate Authenticator gets a Kerberos ticket for the phone, and the intranet apps open" intro={intro} tone={tone} class={cls}>
+  <Glass x0={0} x1={10.2} y0={-0.2} y1={9.2} />
+  <g class="iso-in" style="--d:1"><Server x={0.4} y={6.4} w={2.4} d={2.4} units={2} uh={0.9} /></g>
+  <g class="iso-in" style="--d:3"><Ticket x={1.6} y={3.6} z={6.2} w={1.8} d={1.2} /></g>
+  {[[6.4, 0.2], [7.6, 0.2], [8.8, 0.2], [6.4, 1.4], [7.6, 1.4], [8.8, 1.4], [6.4, 2.6], [7.6, 2.6], [8.8, 2.6]].map(([x, y], i) => <g class="iso-in" style={`--d:${2 + i * 0.3}`}><Tile x={x} y={y} s={1} lit={i === 4} /></g>)}
+  <g class="iso-in" style="--d:0"><Phone x={4.4} y={3.6} d={3.4} h={6.6} rows={4} lit={1} /></g>
+</Scene>

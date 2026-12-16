@@ -1,0 +1,30 @@
+---
+/* Your EMM rolls out Hypergate Authenticator as a managed app; the phone then talks to your domain controllers directly. */
+import Frame from './flat/Frame.astro';
+import Phone from './flat/Phone.astro';
+import Card from './flat/Card.astro';
+import Mark from './flat/Mark.astro';
+import { slat } from '../../lib/flat';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night' }
+const { intro = false, tone = 'paper' } = Astro.props;
+const icons = ['c-lilac', 'c-mist', 'c-ink', 'c-mist', 'c-lilac', 'c-mist', 'c-mist', 'c-green'];
+---
+<Frame w={720} h={560} tone={tone} intro={intro} label="Your EMM installs Hypergate Authenticator on the phone; the phone then signs in directly to your domain controller">
+  <polygon class="in grow c-green" style="--d:0" points={slat(20, 80, 680, 170)} />
+  <g class="in lift" style="--d:1"><Card x={10} y={150} w={200} h={160} title="Your EMM" sub="Rolls out the app" c="c-ink" rows={[120, 90, 104]} dots dark /></g>
+  <g class="in lift" style="--d:2">
+    <Phone x={250} y={40} w={230} h={480}>
+      <text x={18} y={70} class="h c-text" font-size="22">Work apps</text>
+      {icons.map((c, i) => {
+        const x = 18 + (i % 3) * 60, y = 96 + Math.floor(i / 3) * 72;
+        return i === 7
+          ? <g><rect x={x} y={y} width={50} height={50} class="c-green" /><Mark x={x + 12} y={y + 9} s={0.78} hex="#fff" bars="var(--green)" /></g>
+          : <rect x={x} y={y} width={50} height={50} class={c} />;
+      })}
+      <text x={78} y={306} class="m c-text" font-size="11">Hypergate</text>
+      <rect x={18} y={380} width={174} height={46} class="c-ink" />
+      <text x={105} y={408} text-anchor="middle" class="m c-text-l" font-size="13">Managed app</text>
+    </Phone>
+  </g>
+  <g class="in lift" style="--d:3"><Card x={520} y={220} w={200} h={170} title="Domain controllers" sub="Talked to directly" c="c-lilac" rows={[120, 90, 104]} /></g>
+</Frame>

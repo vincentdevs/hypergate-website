@@ -1,0 +1,106 @@
+---
+/* Demo request form. Same fields as the Ninja Forms form on hypergate.com (form 3), so the request carries the
+   same details sales already works with. It always posts to the Hypergate Forms WordPress plugin
+   (/wp-json/hypergate/v1/demo), which passes it to Ninja Forms. It never opens an email app.
+   In `astro dev`, /wp-json is proxied to the local test WordPress (see astro.config.mjs). */
+import { SITE } from '../data/site';
+interface Props { id?: string; title?: string; tone?: 'light' | 'dark' }
+const { id = 'demo', title = 'Request a demo', tone = 'light' } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/wp-json/hypergate/v1/demo';
+const f = (n: string) => `${id}-${n}`;
+---
+<form id={id} class:list={['df', `df--${tone}`]} method="post" novalidate data-demo-form data-endpoint={endpoint}
+  action={endpoint} aria-labelledby={f('title')}>
+  <h2 class="df__title" id={f('title')}>{title}</h2>
+  <p class="df__hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="df__field df__field--full">
+    <label for={f('product')}>Product</label>
+    <select id={f('product')} name="product" required>
+      <option>Hypergate Authenticator</option><option>Hypergate Files</option><option>Both</option>
+    </select>
+  </div>
+  <div class="df__field df__field--full">
+    <label for={f('company')}>Company</label>
+    <input id={f('company')} name="company" type="text" autocomplete="organization" required />
+  </div>
+  <div class="df__field">
+    <label for={f('first')}>First name</label>
+    <input id={f('first')} name="first_name" type="text" autocomplete="given-name" required />
+  </div>
+  <div class="df__field">
+    <label for={f('last')}>Last name</label>
+    <input id={f('last')} name="last_name" type="text" autocomplete="family-name" required />
+  </div>
+  <div class="df__field">
+    <label for={f('email')}>Work email</label>
+    <input id={f('email')} name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="df__field">
+    <label for={f('phone')}>Phone</label>
+    <input id={f('phone')} name="phone" type="tel" autocomplete="tel" required />
+  </div>
+  <div class="df__field df__field--full">
+    <label for={f('msg')}>How can we help <span class="df__opt">Optional</span></label>
+    <textarea id={f('msg')} name="message" rows="3"></textarea>
+  </div>
+  <div class="df__foot">
+    <button class="df__btn" type="submit">Request a demo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+    <p class="df__note">All fields are required unless marked optional.</p>
+  </div>
+  <p class="df__status" data-state="ok" role="status" hidden>Thank you. We will reply within one working day.</p>
+  <p class="df__status" data-state="error" role="alert" hidden>That did not go through. Please email {SITE.email}.</p>
+</form>
+<style>
+  .df { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; padding: clamp(24px, 3vw, 40px); border-radius: 20px; background: #fff; color: var(--ink-950); }
+  .df--dark { background: #1f1f1f; color: #fff; }
+  .df .df__title { color: inherit; }
+  .df__title { grid-column: 1 / -1; font-size: var(--fs-h3); line-height: 1.15; margin-bottom: 4px; }
+  .df__field { display: grid; gap: 6px; }
+  .df__field--full, .df__foot, .df__status { grid-column: 1 / -1; }
+  .df label { font-size: 0.875rem; font-weight: 500; }
+  .df__opt { font-weight: 400; color: var(--ink-500); margin-left: 4px; }
+  .df input, .df select, .df textarea { width: 100%; font: inherit; font-size: 1rem; color: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid #d6dedc; background: #fff; outline: 2px solid transparent; outline-offset: 1px; transition: outline-color 150ms, border-color 150ms; }
+  .df--dark input, .df--dark select, .df--dark textarea { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+  .df select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23384a47' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+  .df textarea { resize: vertical; min-height: 84px; }
+  .df input:focus-visible, .df select:focus-visible, .df textarea:focus-visible { outline-color: var(--teal-500, #14b8a6); }
+  .df [aria-invalid='true'] { outline-color: #d9534f; }
+  .df__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px; }
+  .df__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink-950, #071a18); color: #fff; font: 500 1rem var(--font-sans); cursor: pointer; }
+  .df--dark .df__btn { background: var(--accent); color: var(--ink-950, #071a18); }
+  .df__btn:hover { filter: brightness(1.15); }
+  .df__btn[disabled] { opacity: 0.6; cursor: progress; }
+  .df__note { font-size: 0.8125rem; color: var(--ink-500); }
+  .df--dark .df__note, .df--dark .df__opt { color: rgba(255,255,255,0.6); }
+  .df__status { font-size: 0.9375rem; padding: 12px 14px; border-radius: 12px; background: var(--mint-card, #eef8f6); }
+  .df--dark .df__status { background: rgba(255,255,255,0.07); }
+  .df__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  @media (max-width: 560px) { .df { grid-template-columns: 1fr; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) => {
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const show = (s: string | null) => form.querySelectorAll<HTMLElement>('.df__status').forEach((el) => (el.hidden = el.dataset.state !== s));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      show(null);
+      let first: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
+        const ok = el.checkValidity() && el.value.trim() !== '';
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok && !first) first = el;
+      });
+      if (first) { (first as HTMLElement).focus(); return; }
+      const data = new FormData(form);
+      if ((data.get('website') || '').toString()) { show('ok'); form.reset(); return; }
+      data.delete('website');
+      const endpoint = form.dataset.endpoint || '/wp-json/hypergate/v1/demo';
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        if (!res.ok) throw new Error(String(res.status));
+        show('ok'); form.reset();
+      } catch { show('error'); } finally { if (btn) btn.disabled = false; }
+    });
+  });
+</script>

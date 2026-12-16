@@ -1,0 +1,18 @@
+---
+/* A light, see-through base under a scene: a thin rounded slab of frosted glass, so the pieces stand on something. */
+import { onT, rrect, U } from '../../../lib/iso';
+interface Props { x0: number; x1: number; y0: number; y1: number; h?: number; r?: number }
+const { x0, x1, y0, y1, h = 0.28, r = 0.9 } = Astro.props;
+const shape = rrect(x0, y0, x1, y1, r);
+const steps = 6;
+const sides = Array.from({ length: steps }, (_, i) => onT(-h + (h * i) / steps, shape, U));
+---
+<g class="iso-glass">{sides.map((p) => <polygon points={p} class="s" />)}<polygon points={onT(0, shape, U)} class="t" /></g>
+<style is:global>
+  .iso.iso .iso-glass .s { fill: rgba(10, 40, 36, 0.018); }
+  .iso.iso .iso-glass .t { fill: rgba(10, 40, 36, 0.035); stroke: rgba(255, 255, 255, 0.95); stroke-width: 1.2; }
+  :is(.tone-mint, .tone-brand, .m) .iso.iso .iso-glass .s { fill: rgba(255, 255, 255, 0.07); }
+  :is(.tone-mint, .tone-brand, .m) .iso.iso .iso-glass .t { fill: rgba(255, 255, 255, 0.42); stroke: rgba(255, 255, 255, 0.9); }
+  .iso--night.iso--night .iso-glass .s { fill: rgba(255, 255, 255, 0.008); }
+  .iso--night.iso--night .iso-glass .t { fill: rgba(255, 255, 255, 0.035); stroke: rgba(255, 255, 255, 0.14); }
+</style>

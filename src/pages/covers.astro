@@ -1,0 +1,17 @@
+---
+/* Blog cover template and one cover per post, at 1200 x 630. Not linked and not indexed: each is exported to PNG. */
+import Base from '../layouts/Base.astro';
+import Cover from '../components/brand/Cover.astro';
+import { POSTS } from '../data/posts';
+const tone = (t: string) => (t === 'Files' ? 'mint' : t === 'Authenticator' ? 'night' : 'brand') as 'mint' | 'night' | 'brand';
+const slug = (h: string) => h.replace(/\/$/, '').split('/').pop();
+const templates = (['night', 'mint', 'brand'] as const).map((t) => ({ id: `template-${t}`, title: 'Your post title, up to three lines, set in Inter Tight bold', topic: 'Topic', tone: t, shape: 'mark' as const }));
+const covers = [...templates, ...POSTS.map((p) => ({ id: `post-${slug(p.href)}`, title: p.title, topic: p.topic, tone: tone(p.topic), shape: p.shape }))];
+---
+<Base title="Blog covers" description="Hypergate blog cover template" noindex>
+  <section class="cvs">{covers.map((c) => <div class="cvs__item" id={c.id}><Cover title={c.title} topic={c.topic} tone={c.tone} shape={c.shape} /></div>)}</section>
+</Base>
+<style>
+  .cvs { display: grid; gap: 40px; padding: 40px 0; width: 1200px; margin-inline: auto; }
+  .cvs__item :global(.cv) { border-radius: var(--r-card); }
+</style>

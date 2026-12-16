@@ -1,0 +1,10 @@
+---
+/* Domain controller or file server: stacked units with vents. */
+import Block from './Block.astro';
+import { slatR, U } from '../../../lib/iso';
+interface Props { x: number; y: number; w?: number; d?: number; units?: number; uh?: number }
+const { x, y, w = 2.2, d = 2.2, units = 3, uh = 0.6 } = Astro.props;
+const gap = 0.16;
+const list = Array.from({ length: units }, (_, i) => i * (uh + gap));
+---
+{list.map((z) => <><Block x={x} y={y} z={z} w={w} d={d} h={uh} /><polygon points={slatR(x + w, y + 0.35, y + 1.25, z + 0.24, 0.12, U)} class="iso-mark" /><polygon points={slatR(x + w, y + d - 0.5, y + d - 0.3, z + 0.24, 0.12, U)} class="iso-row-icon on" /></>)}

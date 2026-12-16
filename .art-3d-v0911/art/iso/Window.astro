@@ -1,0 +1,51 @@
+---
+/* An app window standing upright, screen facing right: a title bar and content.
+   kind: list (rows), grid (tiles), code (indented lines), files (folder rows). `lit` colours the title bar teal. */
+import Block from './Block.astro';
+import { onR, slatR, U } from '../../../lib/iso';
+interface Props { x: number; y: number; z?: number; d?: number; h?: number; kind?: 'list' | 'grid' | 'code' | 'files'; lit?: boolean; hl?: number }
+const { x, y, z = 0, d = 3.2, h = 2.4, kind = 'list', lit = false, hl = 0 } = Astro.props;
+const t = 0.22, X = x + t, m = 0.18;
+const top = z + h, bar = 0.36;
+const screen = onR(X, [[y + m, z + m], [y + d - m, z + m], [y + d - m, top - bar - 0.08], [y + m, top - bar - 0.08]], U);
+const dots = [0, 1, 2].map((i) => slatR(X, y + 0.25 + i * 0.22, y + 0.37 + i * 0.22, top - bar + 0.1, 0.12, U));
+const inner = { y0: y + m + 0.2, y1: y + d - m - 0.2, z0: z + m + 0.2, z1: top - bar - 0.28 };
+const H = inner.z1 - inner.z0, W = inner.y1 - inner.y0;
+let rows: { p: string; on: boolean }[] = [];
+if (kind === 'list' || kind === 'files') {
+  const n = 3, s = H / n;
+  rows = Array.from({ length: n }).flatMap((_, i) => {
+    const zz = inner.z1 - (i + 1) * s + s * 0.25;
+    const ic = kind === 'files'
+      ? onR(X, [[inner.y0, zz], [inner.y0 + 0.42, zz], [inner.y0 + 0.42, zz + s * 0.42], [inner.y0 + 0.2, zz + s * 0.42], [inner.y0 + 0.16, zz + s * 0.55], [inner.y0, zz + s * 0.55]], U)
+      : slatR(X, inner.y0, inner.y0 + 0.36, zz, s * 0.5, U);
+    return [{ p: ic, on: i === hl }, { p: slatR(X, inner.y0 + 0.55, inner.y1 - (i % 2) * W * 0.25, zz + s * 0.14, s * 0.22, U), on: false }];
+  });
+}
+if (kind === 'grid') {
+  const c = 3, r = 2, gy = W / c, gz = H / r;
+  rows = Array.from({ length: c * r }, (_, i) => {
+    const cy = inner.y0 + (i % c) * gy, cz = inner.z1 - (Math.floor(i / c) + 1) * gz;
+    return { p: slatR(X, cy + 0.08, cy + gy - 0.08, cz + 0.08, gz - 0.16, U), on: i === hl };
+  });
+}
+if (kind === 'code') {
+  const n = 5, s = H / n, ind = [0, 0.4, 0.8, 0.4, 0];
+  const len = [0.55, 0.7, 0.5, 0.62, 0.35];
+  rows = Array.from({ length: n }, (_, i) => {
+    const zz = inner.z1 - (i + 1) * s + s * 0.3;
+    return { p: slatR(X, inner.y0 + ind[i], inner.y0 + ind[i] + W * len[i], zz, s * 0.38, U), on: i === hl };
+  });
+}
+---
+<Block x={x} y={y} z={z} w={t} d={d} h={h} />
+<polygon points={slatR(X, y + 0.02, y + d - 0.02, top - bar, bar - 0.02, U)} class={lit ? 'iso-win-bar on' : 'iso-win-bar'} />
+{dots.map((p) => <polygon points={p} class="iso-win-dot" />)}
+<polygon points={screen} class="iso-screen" />
+{rows.map((r) => <polygon points={r.p} class:list={['iso-row', { 'iso-row--on': r.on }]} />)}
+<style is:global>
+  .iso.iso .iso-win-bar { fill: #3a3a3a; } .iso.iso .iso-win-bar.on { fill: var(--teal-400); }
+  .iso:not(.iso--night) .iso-win-bar { fill: #d8d8d8; }
+  .iso.iso .iso-win-dot { fill: rgba(255, 255, 255, 0.55); }
+  .iso.iso .iso-row--on { fill: var(--teal-400); }
+</style>

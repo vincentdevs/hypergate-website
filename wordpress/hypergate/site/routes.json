@@ -1,0 +1,13 @@
+{
+  "": "home.html",
+  "authenticator-sso": "authenticator-sso.html",
+  "files": "files.html",
+  "compatibility": "compatibility.html",
+  "get-in-touch": "get-in-touch.html",
+  "imprint": "imprint.html",
+  "industries": "industries.html",
+  "industries/finance": "industries-finance.html",
+  "industries/government": "industries-government.html",
+  "industries/insurance": "industries-insurance.html",
+  "industries/police": "industries-police.html"
+}

@@ -1,0 +1,19 @@
+---
+/* Banner scene, close-up: phone, Hypergate, the app it opens. Three objects, one route. */
+import Scene from '../iso/Scene.astro';
+import Phone from '../iso/Phone.astro';
+import Gate from '../iso/Gate.astro';
+import Tile from '../iso/Tile.astro';
+import Route from '../iso/Route.astro';
+import Label from '../iso/Label.astro';
+---
+<Scene grid={[0, 8, 0, 4.6]} zMax={3.6} pad={14} still label="The phone signs in through Hypergate and the Kerberos ticket opens the app">
+  <Route points={[[0.82, 2], [2.8, 2]]} />
+  <Route points={[[5.2, 2], [6.2, 2], [6.2, 2.9], [6.6, 2.9]]} order={1} />
+  <Phone x={0.5} y={1} d={2} h={3.4} rows={4} lit={3} />
+  <Gate x={2.8} y={0.8} s={2.4} />
+  <Tile x={6.6} y={2.3} s={1.2} lit />
+  <Label x={0} y={4.4} text="Phone" />
+  <Label x={3.4} y={4.6} text="Hypergate" teal />
+  <Label x={8.6} y={4.2} text="App" />
+</Scene>

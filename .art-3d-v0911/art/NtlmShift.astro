@@ -1,0 +1,29 @@
+---
+/* Hypergate SDK: the old NTLM token fades; the app gets Kerberos tokens from the SDK. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Glass from './iso/Glass.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+import Window from './iso/Window.astro';
+import Ticket from './iso/Ticket.astro';
+import Sheet from './iso/Sheet.astro';
+import Lock from './iso/Lock.astro';
+import Panel from './iso/Panel.astro';
+import Tile from './iso/Tile.astro';
+import Coins from './iso/Coins.astro';
+import Building from './iso/Building.astro';
+import Chart from './iso/Chart.astro';
+import { onR, arc, rrect, slatR, iso, line, U } from '../../lib/iso';
+interface Props { labels?: boolean; tone?: 'paper' | 'night' }
+const { tone = 'paper' } = Astro.props;
+---
+<Scene grid={[0, 11, 0, 11]} zMax={6.9} pad={20} label="The old NTLM sign-in fades out; the phone app signs in with Kerberos tokens from the Hypergate SDK" tone={tone}>
+  <Glass x0={0} x1={11} y0={0} y1={11} r={1.2} />
+  <g class="iso-in iso-old" style="--d:1"><Ticket x={1.6} y={7.4} z={0} w={1.8} d={1.2} tone="paper" /></g>
+  <g class="iso-in" style="--d:2"><HgBlock x={7.6} y={1.2} w={2.4} d={2.4} h={2.4} /><Ticket x={8.0} y={1.8} z={2.4} w={1.6} d={1.1} /></g>
+  <g class="iso-in" style="--d:0"><Window x={4.6} y={3.6} d={3.8} h={3.6} kind="code" lit hl={2} /></g>
+</Scene>
+<style is:global>.iso-old { opacity: 0.55; } .iso:not(.iso--night) .iso-old .iso-paper.t { fill: #cfd6d4; } .iso:not(.iso--night) .iso-old .iso-paper.l { fill: #aab4b2; } .iso:not(.iso--night) .iso-old .iso-paper.r { fill: #bcc5c3; }</style>

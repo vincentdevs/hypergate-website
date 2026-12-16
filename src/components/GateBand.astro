@@ -1,0 +1,36 @@
+---
+/* A night panel with one brand moment: copy on the left, and on the right the Hypergate mark, large, which
+   assembles from its slats as it scrolls into view. Whole at every width, nothing laid over it. */
+import BrandArt from './art/BrandArt.astro';
+import IconTile, { type IconName } from './IconTile.astro';
+interface Props { id: string; title: string; text: string; points?: { icon: IconName; title: string; text: string }[] }
+const { id, title, text, points = [] } = Astro.props;
+---
+<section class="panel tone-night gb" aria-labelledby={id}>
+  <div class="container gb__grid">
+    <div class="gb__copy">
+      <h2 id={id} class="gb__title reveal" set:html={title} />
+      <p class="gb__text">{text}</p>
+      {points.length > 0 && <ul class="gb__points" role="list">{points.map((p) => <li><IconTile name={p.icon} size="sm" /><span><strong>{p.title}</strong>{p.text}</span></li>)}</ul>}
+      {Astro.slots.has('default') && <div class="gb__ui"><slot /></div>}
+    </div>
+    <div class="gb__art">
+      <BrandArt />
+    </div>
+  </div>
+</section>
+<style>
+  .gb__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
+  .gb__copy { display: grid; gap: var(--s-5); justify-items: start; }
+  .gb__title { font-size: clamp(2.5rem, 1.2rem + 3.6vw, 4.5rem); line-height: 1.1; color: #fff; max-width: 17ch; text-wrap: balance; }
+  .gb__text { font-size: var(--fs-lg); color: var(--night-text); max-width: 32rem; }
+  .gb__points { display: grid; gap: var(--s-4); margin-top: var(--s-3); }
+  .gb__points li { display: flex; gap: 14px; align-items: flex-start; color: var(--night-text); }
+  .gb__points strong { display: block; color: #fff; font-weight: 600; }
+  .gb__ui { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-3); }
+  .gb__ui :global(.ui) { position: static; max-width: none; }
+  .gb__art { width: 100%; max-width: 560px; max-height: calc(100svh - var(--header-h) - 160px); justify-self: center; aspect-ratio: 640 / 680; }
+  @media (max-width: 860px) { .gb__grid { grid-template-columns: 1fr; } .gb__art { order: -1; max-width: 360px; } }
+  @media (min-width: 861px) and (max-height: 780px) { .gb__copy { gap: var(--s-4); } .gb__title { font-size: clamp(2.25rem, 1rem + 3vw, 3.5rem); } .gb__points { gap: var(--s-3); margin-top: 0; } }
+  @media (min-width: 861px) and (max-height: 680px) { .gb__points span { font-size: 0.875rem; } }
+</style>

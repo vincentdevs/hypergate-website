@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-wp/
+.astro/
+.DS_Store
+.env
+.env.*
+*.log
+wordpress/local/data/
+wordpress/local/.env
+wordpress-dist/*.zip
+wordpress/*.zip

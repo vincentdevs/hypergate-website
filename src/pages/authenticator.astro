@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import AuthHero from "../components/art/AuthHero.astro";
+import ManyApps from '../components/art/ManyApps.astro';
+import Stage from '../components/art/Stage.astro';
+import Section from '../components/Section.astro';
+import Title from '../components/Title.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import StickySteps from '../components/StickySteps.astro';
+import ReqArt from '../components/art/ReqArt.astro';
+import ResetArt from '../components/art/ResetArt.astro';
+import AppLogos from '../components/AppLogos.astro';
+import Requirements from '../components/Requirements.astro';
+import Button from '../components/Button.astro';
+import Faq from '../components/Faq.astro';
+import CtaBig from '../components/CtaBig.astro';
+import { APPS, SITE } from '../data/site';
+
+const faq = [
+  { q: 'Do we need new servers or a cloud service?', a: 'No. Hypergate Authenticator talks directly to the Key Distribution Center on your existing domain controllers. There is no proxy, no middleware and no Hypergate cloud in the path.' },
+  { q: 'Which devices are supported?', a: 'All Android Enterprise devices from Android 7.0, and managed iOS devices. The app is deployed and configured through your EMM.' },
+  { q: 'Which apps get single sign-on?', a: 'Any app that authenticates with Kerberos or Windows Integrated Authentication, including Chrome, Edge and every app built on Chrome Custom Tabs. Your own Android apps can use the Hypergate SDK.' },
+  { q: 'Does it work in multi-forest or air-gapped environments?', a: 'Yes. Hypergate supports Active Directory multi-forest setups and networks without internet access, using the configuration you already have.' },
+  { q: 'Can users reset their password on the phone?', a: 'Yes. Users change or reset their Active Directory password directly on the device, without calling the service desk.' },
+];
+const schema = [
+  { '@type': 'SoftwareApplication', name: 'Hypergate Authenticator', applicationCategory: 'SecurityApplication', operatingSystem: 'Android 7.0 or later (Android Enterprise), iOS', publisher: { '@id': `${SITE.url}/#organization` }, description: 'Kerberos single sign-on for managed Android and iOS devices, integrated with Active Directory.' },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base
+  title="Hypergate Authenticator: Kerberos SSO for Android Enterprise and iOS"
+  description="Hypergate Authenticator brings Kerberos single sign-on to managed Android and iOS devices. It connects to your domain controllers directly, supports multi-forest and air-gapped domains, and lets users reset their AD password on the phone."
+  schema={schema}
+>
+  <Hero
+    tone="night"
+    eyebrow="Hypergate Authenticator"
+    title="Sign in once,|<em>open every app</em>"
+    lead="Kerberos single sign-on for Android Enterprise and iOS, against your own Active Directory"
+    secondary={{ label: 'See the requirements', href: '#requirements' }}
+  >
+    <Stage>
+      <AuthHero intro tone="night" />
+    </Stage>
+  </Hero>
+
+  <Section labelledby="features-title">
+    <div class="container stack">
+      <Title id="features-title" size="display">Built to work with <em>your existing domain</em></Title>
+      <FeatureCards items={[
+        { icon: 'cert', title: 'Certificate sign-in', text: 'One sign-in with the certificate from your EMM. Kerberos does the rest.' },
+        { icon: 'reset', title: 'Password reset', text: 'Users reset their AD password on the phone.' },
+        { icon: 'forest', title: 'Multi-forest', text: 'Several forests and trusts, as configured today.' },
+        { icon: 'offline', title: 'Air-gapped', text: 'No internet needed. Traffic stays inside your network.' },
+        { icon: 'server', title: 'No backend changes', text: 'Intranet, SharePoint and SAP Fiori keep their Kerberos setup.' },
+        { icon: 'settings', title: 'Managed by your EMM', text: 'Rolled out and configured like any managed app.' },
+      ]} />
+    </div>
+  </Section>
+
+  <StickySteps
+    id="rollout"
+    tone="night"
+    title="Live in <em>three steps</em>, with the tools you have"
+    steps={[
+      { title: 'Publish', text: 'Add the app to your EMM from managed Google Play or the App Store.', proto: 'EMM', icon: 'apps' },
+      { title: 'Configure', text: 'Enter your domain and assign the certificate profile.', proto: 'Managed configuration', icon: 'settings' },
+      { title: 'Assign', text: 'Phones install the app and sign in on their own.', proto: 'Nothing for users to do', icon: 'phone' },
+    ]}
+  />
+
+  <Section labelledby="apps-title" class="apps">
+    <div class="container apps__head">
+      <Title id="apps-title" size="h1">Works with <em>the apps you already use</em></Title>
+      <p class="apps__lead">Every app built on Chrome Custom Tabs</p>
+    </div>
+    <div class="container"><AppLogos /></div>
+  </Section>
+
+  <Section tone="night" id="sdk" labelledby="sdk-title">
+    <div class="container sdk">
+      <div class="sdk__text">
+        <Title id="sdk-title" size="h1">Move your apps off NTLM <em>before it is switched off</em></Title>
+        <p class="sdk__lead">The Hypergate SDK gives your Android apps Kerberos tokens instead.</p>
+        <ul class="sdk__list" role="list">
+          <li>WebView sign-in without code</li>
+          <li>Native token requests</li>
+          <li>Server allowlist set by IT</li>
+          <li>Cordova plugin</li>
+        </ul>
+      </div>
+      <figure class="sdk__code reveal">
+        <figcaption class="label">build.gradle.kts</figcaption>
+        <pre><code>dependencies {'{'}
+    implementation(<span class="s">"com.hypergate:sdk:&lt;version&gt;"</span>)
+{'}'}</code></pre>
+        <p class="sdk__note">Published on Maven Central</p>
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="requirements" labelledby="req-title">
+    <div class="container split">
+      <div class="side-art"><Title id="req-title" size="h1">What you need <em>to get started</em></Title><ReqArt /></div>
+      <Requirements items={[
+        ['Devices', 'Android Enterprise from Android 7.0, managed iOS'],
+        ['Directory', 'Active Directory, single or multi-forest'],
+        ['Certificates', 'User certificates from your PKI'],
+        ['Management', 'Any EMM with managed app configuration'],
+        ['Network', 'On-premise, hybrid or air-gapped'],
+      ]} />
+    </div>
+  </Section>
+
+  <Section tone="lilac" labelledby="faq-title">
+    <div class="container split">
+      <div class="side-art"><Title id="faq-title" size="h1">Answers to <em>common questions</em></Title><ResetArt /></div>
+      <Faq items={faq} />
+    </div>
+  </Section>
+
+  <CtaBig />
+</Base>
+
+<style>
+  .stack { display: grid; gap: var(--s-7); }
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
+  .apps { padding-bottom: calc(var(--band) * 0.6); }
+  .apps__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-5); margin-bottom: var(--s-7); }
+  .apps__lead { max-width: 28rem; font-size: var(--fs-lg); color: var(--p-text); }
+  .sdk { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
+  .sdk__text { display: grid; gap: var(--s-6); }
+  .sdk__lead { font-size: var(--fs-lg); color: var(--p-text); max-width: 36rem; }
+  .sdk__list { display: grid; border-top: 1px solid var(--p-line); }
+  .sdk__list li { padding: 16px 0; border-bottom: 1px solid var(--p-line); color: #fff; font-size: var(--fs-lg); font-weight: 500; }
+  .sdk__list strong { color: #fff; font-weight: 500; }
+  .sdk__code { margin: 0; padding: var(--s-6); border-radius: var(--r-card); background: #0a0a0a; box-shadow: var(--ring); display: grid; gap: var(--s-4); }
+  .sdk__code .label { color: var(--teal-300); }
+  .sdk__code pre { margin: 0; font: 400 var(--fs-body) / 1.75 var(--font-mono); color: #fff; overflow-x: auto; }
+  .sdk__code .s { color: var(--teal-300); }
+  .sdk__note { font-size: var(--fs-small); color: var(--p-em); }
+  @media (max-width: 960px) { .split, .sdk { grid-template-columns: 1fr; } }
+</style>

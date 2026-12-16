@@ -1,0 +1,18 @@
+---
+/* Small 2D icons for the "How a phone signs in" diagram, one per card. */
+import { ICONS } from '../../lib/icons';
+interface Props { kind: 'emm' | 'app' | 'dc' | 'apps' }
+const { kind } = Astro.props;
+const label = { emm: 'Your EMM', app: 'The phone with Hypergate', dc: 'Your domain controller', apps: 'Your business apps' }[kind];
+const icon = { emm: ICONS.emm, dc: ICONS.server, apps: ICONS.apps, app: '' }[kind];
+const slats = ['7.4,13 13.7,9.5 13.7,13 7.4,16.5', '7.4,20 13.7,16.5 13.7,20 7.4,23.5', '7.4,27 13.7,23.5 13.7,27 7.4,30.5', '20,13 26.3,9.5 26.3,13 20,16.5', '20,20 26.3,16.5 26.3,20 20,23.5', '20,27 26.3,23.5 26.3,27 20,30.5', '13.7,20 20,16.5 20,20 13.7,23.5'];
+---
+<svg class="iso hw" viewBox="0 0 80 80" role="img" aria-label={label}>
+  {kind === 'app'
+    ? <g transform="translate(18 16) scale(1.32)"><polygon points="0,10.3 0,29.7 16.9,39.5 33.7,29.7 33.7,10.3 16.9,0.5" class="hw-hex" />{slats.map((p) => <polygon points={p} class="hw-slat" />)}</g>
+    : <path d={icon} transform="translate(10 10) scale(3)" class="hw-ic" />}
+</svg>
+<style is:global>
+  .hw .hw-ic { fill: none; stroke: var(--teal-300); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .hw .hw-hex { fill: #fff; } .hw .hw-slat { fill: var(--teal-600, #139383); }
+</style>

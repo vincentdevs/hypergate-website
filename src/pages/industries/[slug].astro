@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Title from '../../components/Title.astro';
+import FeatureCards from '../../components/FeatureCards.astro';
+import LogoWall from '../../components/LogoWall.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import Arrow from '../../components/Arrow.astro';
+import IndustryArt from '../../components/art/IndustryArt.astro';
+import { INDUSTRIES, type Industry } from '../../data/industries';
+import { CUSTOMER_LOGOS } from '../../data/site';
+export function getStaticPaths() { return INDUSTRIES.map((i) => ({ params: { slug: i.slug }, props: { i } })); }
+const { i } = Astro.props as { i: Industry };
+const logos = CUSTOMER_LOGOS.filter((l) => i.logos.includes(l.name));
+const others = INDUSTRIES.filter((o) => o.slug !== i.slug);
+---
+<Base title={`Hypergate for ${i.name.toLowerCase()}`} description={i.lead}>
+  <Hero tone={i.tone} eyebrow={i.name} title={i.title} lead={i.lead} secondary={{ label: 'All industries', href: '/industries/' }}>
+    <IndustryArt short={i.short} needs={i.needs.map((n) => n.title)} tone={i.tone === 'night' ? 'night' : 'brand'} />
+  </Hero>
+
+  <Section labelledby="needs-title">
+    <div class="container ind">
+      <div class="ind__needs">
+        <Title id="needs-title" size="h1">What matters in {i.short.toLowerCase()}</Title>
+        <ul class="needs" role="list">
+          {i.needs.map((n) => <li><h3>{n.title}</h3><p>{n.text}</p></li>)}
+        </ul>
+      </div>
+      <FeatureCards columns={2} items={i.points} />
+    </div>
+  </Section>
+
+  <Section tone="lilac" labelledby="cust-title">
+    <div class="container cust">
+      <div class="cust__head">
+        <Title id="cust-title" size="h1">Already in use</Title>
+        {i.story && <a class="cust__link" href={i.story.href} rel="noopener">{i.story.link}<Arrow /></a>}
+      </div>
+      <div class="ind-logos"><LogoWall logos={logos} columns={logos.length} label={`${i.short} customers`} /></div>
+      {i.story && (
+        <div class="story">
+          {i.story.quote && <blockquote><p>{i.story.quote}</p><footer>{i.story.by}</footer></blockquote>}
+          <ul class="story__facts" role="list">{i.story.facts.map((f) => <li>{f}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  </Section>
+
+  <Section labelledby="more-title">
+    <div class="container more">
+      <Title id="more-title" size="h1">Other industries</Title>
+      <ul class="more__list" role="list">
+        {others.map((o) => <li><a href={`/industries/${o.slug}/`}><strong>{o.name}</strong><span>{o.card}</span><Arrow /></a></li>)}
+      </ul>
+    </div>
+  </Section>
+
+  <CtaBig />
+</Base>
+<style>
+  .ind { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: start; }
+  .ind__needs { display: grid; gap: var(--s-6); }
+  .needs { display: grid; gap: var(--s-5); }
+  .needs li { display: grid; gap: 6px; }
+  .needs h3 { font-size: 1.25rem; line-height: 1.2; }
+  .needs p { color: var(--p-text); }
+  .cust { display: grid; gap: var(--s-6); }
+  .cust__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4); }
+  .cust__link, .more a :global(svg) { color: var(--teal-700); }
+  .cust__link { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
+  .story { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-6); align-items: center; }
+  .story blockquote { margin: 0; display: grid; gap: var(--s-4); }
+  .story blockquote p { font: 700 clamp(1.5rem, 1rem + 1.4vw, 2.25rem) / 1.2 var(--font-display); letter-spacing: -0.02em; color: var(--p-head); }
+  .story blockquote footer { color: var(--p-text); }
+  .story__facts { display: grid; gap: 0; grid-column: -2 / -1; }
+  .story__facts li { padding: 10px 0 10px 28px; position: relative; font-weight: 600; color: var(--p-head); }
+  .story__facts li::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; height: 2px; background: var(--teal-500); }
+  .ind-logos :global(.lw) { display: flex; flex-wrap: wrap; gap: 16px 56px; justify-content: flex-start; }
+  .ind-logos :global(.lw__cell) { min-height: 104px; padding: 0; }
+  .more { display: grid; gap: var(--s-6); }
+  .more__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .more a { display: grid; gap: 8px; height: 100%; padding: var(--card-pad); border-radius: var(--r-card); background: var(--p-card); }
+  .more strong { font: 700 1.25rem / 1.2 var(--font-display); color: var(--p-head); }
+  .more span { color: var(--p-text); }
+  @media (max-width: 960px) { .ind, .story, .more__list { grid-template-columns: 1fr; } .story__facts { grid-column: auto; } }
+</style>

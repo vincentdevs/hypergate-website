@@ -1,0 +1,26 @@
+---
+/* Banner scene, close-up: the NTLM route is cut, the Kerberos route runs through Hypergate. */
+import Scene from '../iso/Scene.astro';
+import Phone from '../iso/Phone.astro';
+import Gate from '../iso/Gate.astro';
+import Tile from '../iso/Tile.astro';
+import Route from '../iso/Route.astro';
+import Label from '../iso/Label.astro';
+import { iso, U } from '../../../lib/iso';
+const [cx, cy] = iso(4.6, 0.75, 0, U);
+---
+<Scene grid={[0, 8, 0, 5]} zMax={3.4} pad={14} still label="The NTLM route from phone to app is cut; the Kerberos route runs through Hypergate">
+  <Route points={[[0.82, 2.6], [2.4, 2.6], [2.4, 0.75], [6.6, 0.75]]} muted />
+  <Route points={[[0.82, 2.6], [3.2, 2.6]]} />
+  <Route points={[[5.2, 2.6], [6.2, 2.6], [6.2, 3.45], [6.6, 3.45]]} order={1} />
+  <Phone x={0.5} y={1.6} d={2} h={3.2} rows={4} lit={3} />
+  <g class="iso-x" transform={`translate(${cx.toFixed(1)} ${cy.toFixed(1)})`}><path d="M-9 -9L9 9M9 -9L-9 9" /></g>
+  <Tile x={6.6} y={0.2} s={1.1} />
+  <Gate x={3.2} y={1.6} s={2} />
+  <Tile x={6.6} y={2.9} s={1.1} lit />
+  <Label x={5.2} y={-0.6} text="NTLM" />
+  <Label x={5.4} y={5.2} text="Kerberos" teal />
+</Scene>
+<style>
+  .iso-x path { stroke: var(--ink-500); stroke-width: 2.4; stroke-linecap: round; }
+</style>

@@ -1,0 +1,44 @@
+---
+/* Industry heroes: one scene per industry, each with the phone that signs in. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Glass from './iso/Glass.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+import Window from './iso/Window.astro';
+import Ticket from './iso/Ticket.astro';
+import Sheet from './iso/Sheet.astro';
+import Lock from './iso/Lock.astro';
+import Panel from './iso/Panel.astro';
+import Tile from './iso/Tile.astro';
+import Coins from './iso/Coins.astro';
+import Building from './iso/Building.astro';
+import Chart from './iso/Chart.astro';
+import { onR, arc, rrect, slatR, iso, line, U } from '../../lib/iso';
+interface Props { short: string; needs?: string[]; tone?: 'paper' | 'night' | 'brand' }
+const { short, tone: t = 'night' } = Astro.props;
+const tone = t === 'night' ? 'night' : 'paper';
+const k = short.toLowerCase();
+const shieldPts: [number, number][] = [[5.0, 5.6], [6.3, 6.0], [7.6, 5.6], [7.6, 3.8], [6.3, 1.6], [5.0, 3.8]];
+const check = line([[7.0, 4.1], [6.45, 3.4], [5.5, 4.8]].map(([y, z]) => iso(2.42, y, z, U)));
+const card = rrect(4.6, 2.4, 8.6, 5.0, 0.28);
+const photo = onR(1.82, [[7.0, 2.9], [8.2, 2.9], [8.2, 4.5], [7.0, 4.5]], U);
+const crow = [0, 1, 2].map((i) => slatR(1.82, 5.0, 6.5 - (i % 2) * 0.5, 4.2 - i * 0.5, 0.16, U));
+const centers: Record<string, [number, number]> = { government: [10, 156], police: [12, 156], finance: [12, 156], insurance: [12, 156] };
+const label = { government: 'A civil servant’s phone signs in to the agency’s own systems', police: 'The officer’s phone signs in with their existing identity', finance: 'The banker’s phone opens in-house apps, with data kept on premises', insurance: 'The agent’s phone opens policy files from the insurer’s own share' }[k] ?? 'The phone signs in through Hypergate';
+---
+<Scene center={centers[k]} grid={[0, 10, 0, 10]} zMax={7.6} pad={24} label={label} tone={tone}>
+  <Glass x0={0} x1={10} y0={0.2} y1={9.2} />
+  {k === 'government' && <g class="iso-in" style="--d:1"><Building x={0.4} y={5.0} w={2.4} d={3.8} h={2.6} /></g>}
+  {k === 'police' && <g class="iso-in" style="--d:1"><Panel X={1.8} shape={card} t={0.16} /><polygon points={photo} class="iso-row--on iso-row" />{crow.map((p) => <polygon points={p} class="iso-row" />)}</g>}
+  {k === 'finance' && <g class="iso-in" style="--d:1"><Chart x={0.6} y={5.2} hs={[1.2, 1.9, 2.6, 3.4]} s={0.75} /></g>}
+  {k === 'insurance' && <g class="iso-in" style="--d:1"><Panel X={2.4} shape={shieldPts} t={0.3} tone="teal" /><path d={check} class="iso-check" /></g>}
+  {k === 'finance' && <g class="iso-in" style="--d:2"><Lock x={7.4} y={0.6} z={1.2} s={2} /></g>}
+  {k === 'insurance' && <g class="iso-in" style="--d:2"><Sheet x={7.8} y={0.6} z={1} d={2.2} h={2.8} /></g>}
+  {k === 'government' && <g class="iso-in" style="--d:2"><Ticket x={7.2} y={1.0} z={2.6} w={1.8} d={1.2} /></g>}
+  {k === 'police' && <g class="iso-in" style="--d:2"><HgBlock x={7.2} y={0.6} w={2.2} d={2.2} h={2.2} /></g>}
+  <g class="iso-in" style="--d:0"><Phone x={4.8} y={3.3} d={3.4} h={6.6} rows={4} lit={1} /></g>
+</Scene>
+<style is:global>.iso .iso-check { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }</style>

@@ -1,0 +1,28 @@
+---
+/* Files hero: the share, the rights it keeps, and the file list on the phone. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Glass from './iso/Glass.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+import Window from './iso/Window.astro';
+import Ticket from './iso/Ticket.astro';
+import Sheet from './iso/Sheet.astro';
+import Lock from './iso/Lock.astro';
+import Panel from './iso/Panel.astro';
+import Tile from './iso/Tile.astro';
+import Coins from './iso/Coins.astro';
+import Building from './iso/Building.astro';
+import Chart from './iso/Chart.astro';
+import { onR, arc, rrect, slatR, iso, line, U } from '../../lib/iso';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string }
+const { intro = false, tone = 'paper', class: cls } = Astro.props;
+---
+<Scene grid={[0, 11, 0, 11]} zMax={6.9} pad={20} label="Files from your Windows, Samba or NetApp share open on the phone, with the rights you already set" intro={intro} tone={tone} class={cls}>
+  <Glass x0={0} x1={11} y0={0} y1={11} r={1.2} />
+  <g class="iso-in" style="--d:1"><Server x={1.2} y={7.2} w={2.6} d={2.6} units={4} uh={0.62} /></g>
+  <g class="iso-in" style="--d:2"><Lock x={7.6} y={1.2} s={2} /></g>
+  <g class="iso-in" style="--d:0"><Phone x={5.2} y={3.8} d={3.4} h={6.6} rows={4} lit={0} /></g>
+</Scene>

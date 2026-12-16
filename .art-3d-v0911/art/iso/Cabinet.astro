@@ -1,0 +1,19 @@
+---
+/* File server cabinet. One drawer can stand open; drawers are counted from the top. */
+import Block from './Block.astro';
+import { slatR, U } from '../../../lib/iso';
+interface Props { x: number; y: number; w?: number; d?: number; h?: number; drawers?: number; open?: number }
+const { x, y, w = 2.4, d = 2.4, h = 3.2, drawers = 3, open = 0 } = Astro.props;
+const X = x + w;
+const gap = 0.2;
+const dh = (h - gap * (drawers + 1)) / drawers;
+const list = Array.from({ length: drawers }, (_, i) => {
+  const z = h - gap - (i + 1) * dh - i * gap;
+  return { i, z, face: slatR(X, y + 0.2, y + d - 0.2, z, dh, U), handle: slatR(X, y + d * 0.35, y + d * 0.65, z + dh * 0.62, 0.1, U) };
+});
+const o = list.find((l) => l.i === open);
+const pull = 1.1;
+---
+<Block x={x} y={y} w={w} d={d} h={h} />
+{list.filter((l) => l.i !== open).map((l) => <><polygon points={l.face} class="iso-inset" /><polygon points={l.handle} class="iso-mark" /></>)}
+{o && <><polygon points={o.face} class="iso-inset" /><Block x={X} y={y + 0.3} z={o.z} w={pull} d={d - 0.6} h={dh} /><polygon points={slatR(X + pull, y + d * 0.35, y + d * 0.65, o.z + dh * 0.62, 0.1, U)} class="iso-mark" /></>}

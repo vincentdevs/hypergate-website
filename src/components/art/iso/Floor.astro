@@ -1,0 +1,34 @@
+---
+/* A soft floor under the objects: one face of the grid, lit in the middle and fading out at the edges, with no hard rim.
+   Optionally the Hypergate mark's slats, laid flat into the floor as a quiet brand accent. */
+import { iso, pts, U } from '../../../lib/iso';
+interface Props { x0: number; x1: number; y0: number; y1: number; mark?: [number, number]; s?: number }
+const { x0, x1, y0, y1, mark, s = 0.5 } = Astro.props;
+const face = pts([iso(x0, y0, 0, U), iso(x1, y0, 0, U), iso(x1, y1, 0, U), iso(x0, y1, 0, U)]);
+// The mark's bars: two columns of three, plus the bridge, as floor strips along x.
+let slats: string[] = [];
+if (mark) {
+  const [mx, my] = mark, L = 1.4 * s * 2, T = 0.42 * s * 2, G = 0.42 * s * 2;
+  const bar = (x: number, y: number, l: number) => pts([iso(x, y, 0, U), iso(x + l, y, 0, U), iso(x + l, y + T, 0, U), iso(x, y + T, 0, U)]);
+  const cols = [mx, mx + 2 * L];
+  slats = [...cols.flatMap((cx) => [0, 1, 2].map((r) => bar(cx, my + r * (T + G), L))), bar(mx + L, my + T + G, L)];
+}
+const id = `fl-${x0}-${x1}-${y0}-${y1}`.replace(/\./g, '_');
+---
+<defs>
+  <radialGradient id={id} cx="50%" cy="50%" r="50%"><stop offset="0" class="fl-a" /><stop offset="0.7" class="fl-b" /><stop offset="1" class="fl-c" /></radialGradient>
+</defs>
+<polygon points={face} fill={`url(#${id})`} class="iso-floor" />
+{slats.map((p) => <polygon points={p} class="iso-floor-mark" />)}
+<style is:global>
+  .iso.iso .iso-floor { stroke: none; }
+  .iso .fl-a { stop-color: #2ec4b1; stop-opacity: 0.12; } .iso .fl-b { stop-color: #2ec4b1; stop-opacity: 0.05; } .iso .fl-c { stop-color: #2ec4b1; stop-opacity: 0; }
+  .iso--night .fl-a { stop-color: #ffffff; stop-opacity: 0.09; } .iso--night .fl-b { stop-color: #ffffff; stop-opacity: 0.035; } .iso--night .fl-c { stop-color: #ffffff; stop-opacity: 0; }
+  .iso.iso .iso-floor-mark { fill: #2ec4b1; opacity: 0.55; stroke: none; }
+</style>
+<style is:global>
+  .tone-mint .iso .fl-a, .tone-brand .iso .fl-a { stop-color: #ffffff; stop-opacity: 0.35; }
+  .tone-mint .iso .fl-b, .tone-brand .iso .fl-b { stop-color: #ffffff; stop-opacity: 0.14; }
+  .tone-mint .iso .fl-c, .tone-brand .iso .fl-c { stop-color: #ffffff; stop-opacity: 0; }
+  .tone-mint .iso.iso .iso-floor-mark, .tone-brand .iso.iso .iso-floor-mark { fill: #ffffff; opacity: 0.7; }
+</style>

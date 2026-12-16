@@ -1,0 +1,17 @@
+---
+/* Phone standing on the grid, screen facing right, with list rows. `lit` marks one row's icon in teal. */
+import Block from './Block.astro';
+import { slatR, U } from '../../../lib/iso';
+interface Props { x: number; y: number; d?: number; h?: number; rows?: number; lit?: number; litClass?: string }
+const { x, y, d = 2.1, h = 4, rows = 5, lit = -1, litClass = '' } = Astro.props;
+const t = 0.32, X = x + t;
+const screen = slatR(X, y + 0.15, y + d - 0.15, 0.35, h - 0.7, U);
+const step = (h - 1.2) / rows;
+const list = Array.from({ length: rows }, (_, i) => {
+  const z = h - 0.75 - (i + 1) * step + step * 0.3;
+  return { i, icon: slatR(X, y + 0.4, y + 0.7, z, 0.28, U), bar: slatR(X, y + 0.85, y + d - 0.9 + (i % 2) * 0.3, z + 0.06, 0.16, U) };
+});
+---
+<Block x={x} y={y} w={t} d={d} h={h} />
+<polygon points={screen} class="iso-screen" />
+{list.map((r) => <><polygon points={r.icon} class:list={['iso-row-icon', { on: r.i === lit }, r.i === lit && litClass]} /><polygon points={r.bar} class="iso-row" /></>)}

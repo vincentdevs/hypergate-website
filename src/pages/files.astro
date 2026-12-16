@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoWall from '../components/LogoWall.astro';
+import Hero from '../components/Hero.astro';
+import FilesHero from "../components/art/FilesHero.astro";
+import FilesFlow from '../components/art/FilesFlow.astro';
+import Stage from '../components/art/Stage.astro';
+import Section from '../components/Section.astro';
+import Title from '../components/Title.astro';
+import FeatureCards from '../components/FeatureCards.astro';
+import FilesOpenArt from '../components/art/FilesOpenArt.astro';
+import StickySteps from '../components/StickySteps.astro';
+import OldNew from '../components/OldNew.astro';
+import Button from '../components/Button.astro';
+import Faq from '../components/Faq.astro';
+import CtaBig from '../components/CtaBig.astro';
+import { EMM_LOGOS, SITE } from '../data/site';
+
+const faq = [
+  { q: 'Do we need to move files to the cloud?', a: 'No. Hypergate Files connects to your existing Windows, Samba and NetApp shares over SMB. The files stay where they are.' },
+  { q: 'How are permissions handled?', a: 'Authentication uses Kerberos, so the file server enforces its own access rights at protocol level. Users see exactly what they would see on their computer.' },
+  { q: 'Which file types can users open?', a: 'All of them. Files open in the native app on the device, for example Word, Excel or a PDF reader, with no special viewer in between.' },
+  { q: 'Which EMMs are supported?', a: 'Hypergate Files works with any EMM or MDM, so there is no lock-in. It is on the Microsoft Intune protected apps list.' },
+];
+const schema = [
+  { '@type': 'SoftwareApplication', name: 'Hypergate Files', applicationCategory: 'BusinessApplication', operatingSystem: 'Android, iOS', publisher: { '@id': `${SITE.url}/#organization` }, description: 'Access to on-premise SMB and NetApp file shares on managed Android and iOS devices, with Kerberos single sign-on.' },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base
+  title="Hypergate Files: on-premise file shares on Android and iOS"
+  description="Hypergate Files opens Windows, Samba and NetApp shares on managed Android and iOS devices, with Kerberos single sign-on and the access rights your file server already enforces."
+  schema={schema}
+>
+  <Hero
+    tone="mint"
+    eyebrow="Hypergate Files"
+    title="Your file shares,|<em>open on every phone</em>"
+    lead="Windows, Samba and NetApp shares on Android and iOS, with the rights you already set"
+    secondary={{ label: 'How it works', href: '#how' }}
+  >
+    <Stage>
+      <FilesHero intro />
+    </Stage>
+  </Hero>
+
+  <Section labelledby="features-title">
+    <div class="container stack">
+      <Title id="features-title" size="display">Work as you would <em>at your desk</em></Title>
+      <FeatureCards columns={2} items={[
+        { icon: 'server', title: 'SMB and NetApp', text: 'Direct to your file servers. No gateway, no sync.' },
+        { icon: 'lock', title: 'Your permissions', text: 'The file server enforces its own access rights.' },
+        { icon: 'file', title: 'Native apps', text: 'Files open in Word, Excel or your PDF app.' },
+        { icon: 'settings', title: 'Any EMM', text: 'Listed as an Intune protected app.' },
+      ]} />
+    </div>
+  </Section>
+
+  <StickySteps
+    id="how"
+    title="How a phone reaches <em>your file server</em>"
+    steps={[
+      { title: 'Sign in', text: 'A Kerberos ticket from your domain. No password for the share.', proto: 'Kerberos', icon: 'ticket' },
+      { title: 'Connect', text: 'The app opens the share over SMB, like a Windows PC.', proto: 'SMB2 and SMB3', icon: 'network' },
+      { title: 'Edit', text: 'Open in the native app and save back to the share.', proto: 'Any file type', icon: 'file' },
+    ]}
+  />
+
+  <Section tone="lilac" labelledby="change-title">
+    <div class="container stack">
+      <Title id="change-title" size="display">No more <em>workarounds</em> for mobile files</Title>
+      <OldNew items={[
+        ['Emailing files to yourself', 'Open the share'],
+        ['Copies on a cloud drive', 'Files stay on your server'],
+        ['Permissions rebuilt elsewhere', 'Your file server decides'],
+      ]} />
+    </div>
+  </Section>
+
+  <Section tone="canvas" labelledby="emm-title" class="emm">
+    <div class="container emm__head">
+      <Title id="emm-title" size="h1">Works with <em>the EMM you already run</em></Title>
+      <Button href="/compatibility/" variant="ghost" arrow>Full compatibility list</Button>
+    </div>
+    <div class="container"><LogoWall logos={EMM_LOGOS} columns={6} captions area={3600} label="Supported EMMs" /></div>
+  </Section>
+
+  <Section labelledby="faq-title">
+    <div class="container split">
+      <div class="side-art"><Title id="faq-title" size="h1">Answers to <em>common questions</em></Title><FilesOpenArt /></div>
+      <Faq items={faq} />
+    </div>
+  </Section>
+
+  <CtaBig />
+</Base>
+
+<style>
+  .stack { display: grid; gap: var(--s-7); }
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
+  .emm__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-5); margin-bottom: var(--s-7); }
+  @media (max-width: 960px) { .split { grid-template-columns: 1fr; } }
+</style>

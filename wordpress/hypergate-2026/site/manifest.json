@@ -1,0 +1,60 @@
+{
+ "generated": "2026-12-14",
+ "pages": {
+  "/": {
+   "key": "home",
+   "title": "Hypergate: Kerberos single sign‑on for Android and iOS",
+   "form": true
+  },
+  "/authenticator-sso/": {
+   "key": "authenticator",
+   "title": "Hypergate Authenticator: Kerberos SSO for Android Enterprise and iOS",
+   "form": true
+  },
+  "/files/": {
+   "key": "files",
+   "title": "Hypergate Files: on-premise file shares on Android and iOS",
+   "form": true
+  },
+  "/compatibility/": {
+   "key": "compatibility",
+   "title": "Compatibility: EMMs, apps and platforms | Hypergate",
+   "form": true
+  },
+  "/get-in-touch/": {
+   "key": "contact",
+   "title": "Request a demo | Hypergate",
+   "form": true
+  },
+  "/imprint/": {
+   "key": "imprint",
+   "title": "Imprint | Hypergate",
+   "form": false
+  },
+  "/industries/": {
+   "key": "industries",
+   "title": "Industries | Hypergate",
+   "form": true
+  },
+  "/industries/finance/": {
+   "key": "industries--finance",
+   "title": "Hypergate for banking and finance",
+   "form": true
+  },
+  "/industries/government/": {
+   "key": "industries--government",
+   "title": "Hypergate for government and public sector",
+   "form": true
+  },
+  "/industries/insurance/": {
+   "key": "industries--insurance",
+   "title": "Hypergate for insurance",
+   "form": true
+  },
+  "/industries/police/": {
+   "key": "industries--police",
+   "title": "Hypergate for police and public safety",
+   "form": true
+  }
+ }
+}

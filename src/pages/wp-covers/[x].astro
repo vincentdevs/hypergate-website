@@ -1,0 +1,15 @@
+---
+/* WordPress build only: every blog cover shape in every tone, with the title as a token. The theme picks one
+   per post and fills in the title, so WordPress posts get the same covers as the site. */
+import Cover from '../../components/brand/Cover.astro';
+export function getStaticPaths() {
+  return import.meta.env.PUBLIC_WP === '1' ? [{ params: { x: 'all' } }] : [];
+}
+const SHAPES = ['mark', 'arrow', 'check', 'cloud', 'code', 'cross', 'folder', 'key', 'lock', 'phone', 'server', 'shield'] as const;
+const TONES = ['night', 'mint', 'brand'] as const;
+---
+<html lang="en"><body>
+{SHAPES.map((s) => TONES.map((t) => (
+  <template data-cover={`${s}-${t}`}><Cover title="%%CVTITLE%%" topic="" tone={t} shape={s} /></template>
+)))}
+</body></html>

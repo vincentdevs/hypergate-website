@@ -1,0 +1,18 @@
+---
+/* Icon tile: a line icon on a rounded square in the panel's tile colour (mint on paper, accent on mint, glass on night).
+   One stroke weight, one 20px grid, so every icon in the system matches. */
+import type { IconName } from '../lib/icons';
+export type { IconName };
+interface Props { name: IconName; size?: 'sm' | 'md' | 'lg'; class?: string }
+const { name, size = 'md', class: cls } = Astro.props;
+import { ICONS as P } from '../lib/icons';
+
+---
+<span class:list={['tile', `tile--${size}`, cls]} aria-hidden="true"><svg viewBox="0 0 20 20"><path d={P[name]} /></svg></span>
+<style>
+  .tile { flex: none; display: inline-grid; place-items: center; border-radius: var(--r-tile); background: var(--p-tile, var(--mint)); color: var(--p-tile-fg, var(--teal-700)); }
+  .tile--sm { width: 32px; height: 32px; border-radius: var(--r-tile-sm); }
+  .tile--md { width: 44px; height: 44px; }
+  .tile--lg { width: 56px; height: 56px; border-radius: var(--r-item); }
+  .tile svg { width: 50%; height: 50%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>

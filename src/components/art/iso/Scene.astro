@@ -1,0 +1,82 @@
+---
+/* Isometric scene: the frame every Hypergate illustration is drawn in.
+   It sizes the SVG from the grid area, lays the floor of small slats from the mark, and holds the shared face styles.
+   Children are the primitives in this folder, placed in grid units and listed back to front. */
+import { iso, floor, U } from '../../../lib/iso';
+interface Props { grid: [number, number, number, number]; zMax?: number; pad?: number; label: string; class?: string; dots?: boolean; intro?: boolean; still?: boolean; tone?: 'paper' | 'night'; center?: [number, number] }
+const { center, grid, zMax = 4, pad = 24, label, class: cls, dots = false, intro = false, still = false, tone = 'paper' } = Astro.props;
+const [x0, x1, y0, y1] = grid;
+const corners = [iso(x0, y0, zMax, U), iso(x1, y0, zMax, U), iso(x0, y1, zMax, U), iso(x1, y1, 0, U), iso(x0, y1, 0, U), iso(x1, y0, 0, U)];
+const minX = Math.min(...corners.map((p) => p[0])) - pad, maxX = Math.max(...corners.map((p) => p[0])) + pad;
+const minY = Math.min(...corners.map((p) => p[1])) - pad, maxY = Math.max(...corners.map((p) => p[1])) + pad;
+const vb = center ? `${(center[0] - 380).toFixed(0)} ${(center[1] - 320).toFixed(0)} 760 640` : `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`;
+const grid_ = dots ? floor(x0, x1, y0, y1, 1, U) : [];
+---
+<svg class:list={['iso', { 'iso--intro': intro, 'iso--still': still, 'iso--night': tone === 'night' }, cls]} viewBox={vb} role="img" aria-label={label}>
+  <defs><polygon id={`isl-${x0}${x1}${y0}${y1}`} points="-3.6,1 3.6,-3 3.6,-1 -3.6,3" /></defs>
+  <g class="iso-dots">{grid_.map(([x, y]) => <use href={`#isl-${x0}${x1}${y0}${y1}`} x={x.toFixed(1)} y={y.toFixed(1)} />)}</g>
+  <slot />
+</svg>
+<style is:global>
+  .iso { display: block; width: 100%; height: auto; overflow: visible; view-timeline: --iso block; }
+  .iso-dots use { fill: var(--ink-300); }
+  .iso polygon { stroke-width: 1; stroke-linejoin: round; }
+  .iso-paper.t { fill: #fff; } .iso-paper.l { fill: var(--ink-100); } .iso-paper.r { fill: var(--ink-50); }
+  .iso-paper { stroke: var(--ink-300); }
+  .iso-teal.t { fill: var(--teal-300); } .iso-teal.l { fill: var(--teal-700); } .iso-teal.r { fill: var(--teal-500); }
+  .iso-teal { stroke: var(--teal-700); }
+  .iso-inset { fill: #fff; stroke: var(--ink-300); }
+  .iso-screen { fill: #0b1a19; stroke: none; }
+  .iso-mark { fill: var(--ink-400); stroke: none; }
+  .iso-row { fill: #56706d; stroke: none; }
+  .iso-row-icon { fill: #1b5a52; stroke: none; }
+  .iso-row-icon.on { fill: var(--teal-400); }
+  .iso-slat { fill: #fff; stroke: none; }
+  .iso-dash { fill: none; stroke: var(--teal-500); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 0.01 0.018; }
+  .iso-label { font: 500 16px var(--font-sans); letter-spacing: 0; fill: var(--ink-700, #2b3533); }
+  /* Night tone: the same drawing on a dark field. Paper turns to deep teal, lines to light teal. */
+  .iso--night .iso-dots use { fill: #2e2e2e; }
+  .iso--night .iso-paper.t { fill: #333333; } .iso--night .iso-paper.l { fill: #1a1a1a; } .iso--night .iso-paper.r { fill: #262626; }
+  .iso--night .iso-paper { stroke: rgba(255, 255, 255, 0.22); }
+  .iso--night .iso-inset { fill: #2a2a2a; stroke: rgba(255, 255, 255, 0.2); }
+  .iso--night .iso-screen { fill: #0a0a0a; }
+  .iso--night .iso-mark { fill: rgba(126, 214, 202, 0.45); }
+  .iso--night .iso-teal { stroke: var(--teal-300); }
+  .iso--night .iso-dash { stroke: var(--teal-300); }
+  .iso--night .iso-label { fill: var(--teal-200); }
+  .iso--night .iso-label.teal { fill: var(--teal-300); }
+  .iso-dash.muted { stroke: var(--ink-400); stroke-dasharray: 0.012 0.012; }
+  .iso-label.teal { fill: var(--teal-700); }
+  @media (max-width: 700px) { .iso-label { display: none; } }
+
+  /* Motion, shared by every scene. Load scenes (class iso--intro) set their pieces down once, back to front,
+     then draw their routes in order. Other scenes reveal their routes as they scroll into view. Nothing loops. */
+  @media (prefers-reduced-motion: no-preference) {
+    .iso--intro .iso-in { animation: iso-set 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(150ms + var(--d, 0) * 80ms); }
+    .iso--intro .iso-draw { animation: iso-fade 600ms cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(1200ms + var(--o, 0) * 550ms); }
+    .iso--intro .iso-slat { animation: iso-slat 520ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(1800ms + var(--i, 0) * 60ms); }
+    .iso--intro .iso-tile--lit { animation: iso-lift 800ms cubic-bezier(0.16, 1, 0.3, 1) 3000ms both; }
+    .iso--intro .iso-row-icon.on { animation: iso-on 500ms ease 3100ms both; }
+    .iso--intro .iso-label { animation: iso-fade 700ms ease 3300ms both; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .iso:not(.iso--intro):not(.iso--still) .iso-draw { animation-name: iso-fade; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --iso; animation-range: entry 50% cover 40%; }
+      .iso:not(.iso--intro):not(.iso--still) .iso-row-icon.on { animation-name: iso-on; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --iso; animation-range: cover 50% cover 56%; }
+    }
+  }
+  /* Lit look: gradient faces, no outlines. Teal pieces glow; paper pieces are dark on night and light on paper. */
+  .iso.iso polygon { stroke: none; }
+  .iso.iso .iso-teal.t { fill: url(#lt-t); } .iso.iso .iso-teal.l { fill: url(#lt-l); } .iso.iso .iso-teal.r { fill: url(#lt-r); }
+  .iso.iso .iso-paper.t { fill: url(#lg-t); } .iso.iso .iso-paper.l { fill: url(#lg-l); } .iso.iso .iso-paper.r { fill: url(#lg-r); }
+  .iso--night.iso--night .iso-paper.t { fill: url(#dk-t); } .iso--night.iso--night .iso-paper.l { fill: url(#dk-l); } .iso--night.iso--night .iso-paper.r { fill: url(#dk-r); }
+  .iso.iso .iso-screen { fill: url(#scr); }
+  .iso--night.iso--night .iso-inset { fill: #2a2a2a; }
+  .iso.iso .iso-inset { fill: #ececec; }
+  .iso.iso .iso-row { fill: rgba(255, 255, 255, 0.24); }
+  @keyframes iso-set { from { opacity: 0; transform: translateY(-20px); } }
+  @keyframes iso-fade { from { opacity: 0; } }
+  @keyframes iso-slat { from { opacity: 0; transform: translate(-7px, 4px); } }
+  @keyframes iso-lift { from { transform: translateY(11px); } }
+  @keyframes iso-on { from { fill: #1b5a52; } }
+</style>

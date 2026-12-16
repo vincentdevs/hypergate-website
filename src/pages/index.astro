@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeHero from '../components/HomeHero.astro';
+import HowStory from '../components/HowStory.astro';
+import ProductStack from '../components/ProductStack.astro';
+import ProductPanel from '../components/ProductPanel.astro';
+import Stage from '../components/art/Stage.astro';
+import ManyApps from '../components/art/ManyApps.astro';
+import FilesFlow from '../components/art/FilesFlow.astro';
+import NtlmShift from '../components/art/NtlmShift.astro';
+import LogoWall from '../components/LogoWall.astro';
+import Arrow from '../components/Arrow.astro';
+import GateBand from '../components/GateBand.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import CtaBig from '../components/CtaBig.astro';
+import BlogPreview from '../components/BlogPreview.astro';
+import { CUSTOMER_LOGOS, EMM_LOGOS, CASE_STUDY } from '../data/site';
+const FACTS = [
+    { value: '0', label: 'New servers to install' },
+    { value: '7.0', suffix: '+', label: 'Android versions' },
+    { value: '6', suffix: '+', label: 'EMMs out of the box' },
+    { value: '15', suffix: '+', label: 'Apps with single sign-on' },
+  ];
+---
+<Base
+  title="Hypergate: Kerberos single sign‑on for Android and iOS"
+  description="Hypergate signs employees in to intranet sites, apps and file shares on managed Android and iOS devices with the Kerberos identity they already have, straight from your own domain controllers."
+>
+  <HomeHero />
+
+  <Section tone="mint" labelledby="customers-title" class="customers">
+    <div class="container cust">
+      <div class="cust__head">
+        <h2 id="customers-title" class="h-1 reveal">Some of the companies we partner with or secure with Hypergate</h2>
+        <p class="cust__lead">Clients and partners, from banks, police forces and governments to Google.</p>
+      </div>
+      <div class="cust__row"><LogoWall logos={CUSTOMER_LOGOS} columns={5} area={6400} maxW={210} maxH={104} label="Clients and partners" /></div>
+    </div>
+    <ul class="container facts" role="list">
+      {FACTS.map((f) => <li><span class="facts__v">{f.value}{f.suffix}</span><span class="facts__l">{f.label}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section tone="paper" labelledby="case-title" class="casesec">
+    <div class="container">
+      <div class="cs">
+        <div class="cs__copy">
+          <p class="cs__src">Google case study</p>
+          <h2 id="case-title" class="h-1">{CASE_STUDY.customer} and Android Enterprise</h2>
+          <p class="cs__text">Google wrote about Jefferies, the global investment bank, and its managed Android phones.</p>
+          <Button href={CASE_STUDY.href} variant="accent" size="lg" arrow>Read the Google case study</Button>
+        </div>
+        <div class="cs__logos" aria-hidden="true">
+          <img src="/logos/customers/mono/google-white.webp" alt="" width="200" height="66" />
+          <span class="cs__x">×</span>
+          <img src="/logos/customers/mono/jefferies-white.webp" alt="" width="220" height="48" />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <GateBand
+    id="band-title"
+    title="No password typed in the patrol car"
+    text="Officers open the intranet, the case system or a file share in one tap, with the identity they already have."
+    points={[
+      { icon: 'cert', title: 'Signed in by the device', text: 'The certificate from your EMM does the work.' },
+      { icon: 'apps', title: 'Every app, one sign-in', text: 'Intranet, case system and SharePoint.' },
+      { icon: 'folder', title: 'File shares included', text: 'With Hypergate Files, the rights stay on the server.' },
+    ]}
+  />
+
+  <HowStory id="how" />
+
+  <ProductStack>
+    <ProductPanel tone="night" name="Hypergate Authenticator" title="One sign‑in opens <em>every business app</em>" text="Users stop typing passwords on the phone. Intranet sites and business apps open straight away." href="/authenticator/" link="Explore Authenticator">
+      <Stage>
+        <ManyApps tone="night" />
+      </Stage>
+    </ProductPanel>
+    <ProductPanel tone="mint" name="Hypergate Files" title="Your file shares, <em>on every phone</em>" text="People work with Windows and NetApp files on the move, and your file server keeps its rights." href="/files/" link="Explore Files">
+      <Stage>
+        <FilesFlow />
+      </Stage>
+    </ProductPanel>
+    <ProductPanel tone="paper" name="Hypergate SDK" title="Keep your apps working <em>as NTLM goes away</em>" text="Microsoft is blocking NTLMv1 sign-on. The SDK gives your Android apps Kerberos tokens instead." href="/authenticator/#sdk" link="About the SDK">
+      <Stage>
+        <NtlmShift />
+      </Stage>
+    </ProductPanel>
+  </ProductStack>
+
+  <Section tone="lilac" labelledby="emm-title">
+    <div class="container">
+      <div class="shead">
+        <h2 id="emm-title" class="h-1 reveal">Hypergate rolls out <em>through the EMM you run</em></h2>
+        <Button href="/compatibility/" variant="ghost" arrow>Full compatibility list</Button>
+      </div>
+      <LogoWall logos={EMM_LOGOS} columns={6} captions area={3600} label="Supported EMMs" />
+    </div>
+  </Section>
+
+  <BlogPreview variant="grid" />
+  <CtaBig />
+</Base>
+
+<style>
+  .cust { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: stretch; }
+  .cust__side { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-7); }
+  /* Google case study: its own section, one dark rounded card with a soft teal glow. */
+  .cs { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: var(--s-7); padding: clamp(2rem, 1rem + 4vw, 4.5rem); border-radius: var(--r-card); background: radial-gradient(60% 90% at 80% 60%, rgba(47, 209, 181, 0.28), rgba(47, 209, 181, 0) 70%), radial-gradient(45% 60% at 10% 0%, rgba(201, 189, 251, 0.12), rgba(201, 189, 251, 0) 70%), var(--ink-950); color: #fff; }
+  .cs__copy { display: grid; gap: var(--s-5); justify-items: start; }
+  .cs__src { font-size: var(--fs-label); letter-spacing: var(--ls-label); color: var(--accent); }
+  .cs .h-1 { color: #fff; }
+  .cs__text { font-size: var(--fs-lg); color: rgba(255, 255, 255, 0.78); max-width: 34rem; }
+  .cs__logos { display: flex; align-items: center; justify-content: center; gap: var(--s-6); }
+  .cs__logos img { height: auto; width: min(38%, 220px); min-width: 0; }
+  .cs__x { font-size: 2rem; color: rgba(255, 255, 255, 0.5); }
+  @media (max-width: 900px) { .cs { grid-template-columns: 1fr; } .cs__logos { justify-content: flex-start; gap: var(--s-4); } }
+  .case { display: grid; gap: 10px; padding: var(--card-pad); border-radius: var(--r-card); background: var(--ink-950); color: #fff; transition: background-color var(--dur) var(--ease); }
+  .case:hover { background: var(--teal-950); }
+  .case__src { font-size: var(--fs-label); letter-spacing: var(--ls-label); color: var(--accent); }
+  .case__title { font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; max-width: 20ch; }
+  .case__link { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-4); font-size: var(--fs-small); color: rgba(255, 255, 255, 0.72); }
+  .case:hover .case__link { color: #fff; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5); margin-top: var(--s-7); }
+  .facts li { display: grid; gap: 6px; }
+  .facts__v { font: 700 clamp(2rem, 1.3rem + 2vw, 3rem) / 1 var(--font-display); letter-spacing: -0.028em; color: var(--p-head); font-variant-numeric: tabular-nums; }
+  .facts__l { font-size: var(--fs-small); color: var(--p-text); }
+  @media (max-width: 960px) { .cust { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr 1fr; } }
+  .cust { display: grid !important; grid-template-columns: 1fr !important; justify-items: center; gap: clamp(2rem, 1rem + 3vw, 3.5rem); text-align: center; }
+  .cust__head { display: grid; gap: var(--s-4); justify-items: center; max-width: 68rem; }
+  .cust__lead { font-size: var(--fs-lg); color: var(--p-text); max-width: 40rem; text-wrap: balance; }
+  .cust__row { width: 100%; padding-block: var(--s-5); }
+  .cust__row :global(.lw__cell) { min-height: 96px; padding: 8px; }
+  .cust .case { grid-auto-flow: column; align-items: center; gap: var(--s-5); text-align: left; padding: 18px 24px; }
+  .cust .case__title { max-width: none; font-size: var(--fs-lg); }
+  .cust .case__link { margin-top: 0; }
+  .cust__row :global(.lw__cell) { min-height: 120px; }
+  @media (max-width: 1000px) { .cust__row :global(.lw) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .cust__row :global(.lw) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .cust .case { grid-auto-flow: row; gap: 8px; } }
+</style>

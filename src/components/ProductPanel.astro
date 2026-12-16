@@ -1,0 +1,29 @@
+---
+/* One product panel for the stack: copy, facts and link on one side, drawing with UI cards on the other. */
+import SlatGlyph from './art/SlatGlyph.astro';
+import Button from './Button.astro';
+interface Props { tone: 'night' | 'mint' | 'paper'; name: string; title: string; text: string; facts?: string[]; href: string; link: string }
+const { tone, name, title, text, facts, href, link } = Astro.props;
+---
+<article class:list={['pp', 'panel', `tone-${tone}`]}>
+  <div class="pp__inner">
+    <div class="pp__copy">
+      <p class="eyebrow pp__eyebrow">{name}</p>
+      <h3 class="pp__title" set:html={title} />
+      <p class="pp__text">{text}</p>
+      <Button href={href} variant={tone === 'night' ? 'accent' : 'ink'} arrow>{link}</Button>
+    </div>
+    <div class="pp__art"><slot /></div>
+  </div>
+</article>
+<style>
+  .pp { margin: 0; display: grid; align-items: center; padding: clamp(2rem, 7svh, 5rem) var(--panel-pad-x); }
+  .pp__art :global(.iso) { max-height: calc(100svh - var(--header-h) - 200px); }
+  .pp__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; max-width: 1320px; margin-inline: auto; width: 100%; }
+  .pp__copy { display: grid; gap: var(--s-5); justify-items: start; }
+  .pp__title { font-size: clamp(2.5rem, 1.2rem + 3.6vw, 4.5rem); line-height: 1.1; letter-spacing: var(--ls-tight); }
+  .pp__text { font-size: var(--fs-lg); color: var(--p-text); max-width: 26rem; }
+  .pp__facts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--s-2); }
+  .pp__art { min-width: 0; }
+  @media (max-width: 960px) { .pp__inner { grid-template-columns: 1fr; } .pp { min-height: 0; } }
+</style>

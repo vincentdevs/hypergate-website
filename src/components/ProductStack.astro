@@ -1,0 +1,15 @@
+---
+/* The products as three panels, one after another. No pinning: each panel scrolls like any other section. */
+---
+<section class="ps" aria-label="Products">
+  <div class="ps__list"><slot /></div>
+</section>
+<style>
+  .ps { margin: 0 var(--panel-gap) var(--panel-gap); }
+  .ps__list { display: grid; gap: var(--panel-gap); }
+  /* Alternate the composition: every second panel puts its drawing first. */
+  @media (min-width: 961px) {
+    .ps__list > :global(:nth-child(even) .pp__inner) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .ps__list > :global(:nth-child(even) .pp__art) { order: -1; }
+  }
+</style>

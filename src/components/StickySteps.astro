@@ -1,0 +1,42 @@
+---
+/* The sign-in, step by step: the heading stays pinned on the left while the steps scroll past on the right. */
+import IconTile, { type IconName } from './IconTile.astro';
+interface Props { title: string; lead?: string; steps: { title: string; text: string; proto: string; icon?: IconName }[]; tone?: 'night' | 'white'; id?: string }
+const { title, lead, steps, tone = 'night', id } = Astro.props;
+---
+<section class:list={['steps', 'panel', tone === 'night' ? 'tone-night' : 'tone-paper']} id={id} aria-labelledby={`${id}-title`}>
+  <div class="container steps__grid">
+    <div class="steps__pin">
+      <h2 id={`${id}-title`} class="steps__title" set:html={title} />
+      {lead && <p class="steps__lead">{lead}</p>}
+      <slot />
+    </div>
+    <ol class="steps__list" role="list">
+      {steps.map((s, i) => (
+        <li class="steps__item reveal">
+          <div>
+            {s.icon && <IconTile name={s.icon} />}
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <code>{s.proto}</code>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  /* Steps read left to right under the heading: a rule on top of each, the protocol line underneath. No badges. */
+  .steps__grid { display: grid; gap: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+  .steps__pin { display: grid; gap: var(--s-4); max-width: 40rem; }
+  .steps__title { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.1; letter-spacing: var(--ls-tight); max-width: 14ch; }
+  .steps__lead { font-size: var(--fs-lg); max-width: 30rem; color: var(--p-text); }
+  .steps__list { margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .steps__item { display: block; padding-top: var(--s-5); border-top: 2px solid var(--p-line); }
+  .steps__item:first-child { border-top-color: var(--teal-500); }
+  .steps__item :global(.tile) { margin-bottom: var(--s-4); }
+  .steps__item h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); line-height: 1.1; letter-spacing: -0.022em; margin-bottom: var(--s-3); }
+  .steps__item p { max-width: 32ch; color: var(--p-text); }
+  .steps__item code { display: block; margin-top: var(--s-5); font: 400 13px / 1 var(--font-mono); color: var(--p-brand); }
+  @media (max-width: 900px) { .steps__list { grid-auto-flow: row; } }
+</style>

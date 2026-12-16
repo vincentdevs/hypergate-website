@@ -1,0 +1,7 @@
+---
+/* Patrol car band: no password typed; the certificate from the EMM signs the officer in. */
+import Flow2D from './Flow2D.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string; label?: string }
+const { tone = 'night', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="The officer’s phone signs in with the certificate from your EMM, with no password typed" left={{ icon: "password", label: "No password", sub: "Nothing to type", muted: true }} mutedL title="Case system" rows={[{ icon: "file" }, { icon: "apps", on: true }, { icon: "folder" }, { icon: "chat" }]} right={{ icon: "cert", label: "Certificate", sub: "From your EMM", hl: true }} linkR="Signs in" />

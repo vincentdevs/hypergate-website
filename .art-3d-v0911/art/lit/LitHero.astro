@@ -1,0 +1,67 @@
+---
+/* Style study: two large objects, lit. The phone and the Hypergate block, with soft light between them. */
+import { iso, pts, U } from '../../../lib/iso';
+interface Props { tone?: 'night' | 'paper' }
+const { tone = 'night' } = Astro.props;
+const P = (x: number, y: number, z: number) => iso(x, y, z, U);
+function box(x: number, y: number, z: number, w: number, d: number, h: number) {
+  return {
+    top: pts([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)]),
+    left: pts([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)]),
+    right: pts([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)]),
+  };
+}
+const faceR = (X: number, y0: number, y1: number, z0: number, z1: number) => pts([P(X, y0, z0), P(X, y1, z0), P(X, y1, z1), P(X, y0, z1)]);
+// Phone: thin slab, screen on the +x face.
+const ph = { x: 0, y: 3.2, w: 0.42, d: 3.6, h: 7 };
+const phone = box(ph.x, ph.y, 0, ph.w, ph.d, ph.h);
+const PX = ph.x + ph.w;
+const screen = faceR(PX, ph.y + 0.22, ph.y + ph.d - 0.22, 0.4, ph.h - 0.4);
+const rows = [0, 1, 2, 3].map((i) => {
+  const z = ph.h - 2.1 - i * 1.15;
+  return { icon: faceR(PX, ph.y + ph.d - 0.75, ph.y + ph.d - 0.35, z, z + 0.4), bar: faceR(PX, ph.y + 0.5 + (i % 2) * 0.5, ph.y + ph.d - 1, z + 0.12, z + 0.28), on: i === 1 };
+});
+// Hypergate block.
+const b = { x: 3.6, y: 0, w: 3.4, d: 3.4, h: 3.4 };
+const blk = box(b.x, b.y, 0, b.w, b.d, b.h);
+const BX = b.x + b.w, cw = b.d * 0.2, t = b.h * 0.11, c0 = b.y + (b.d - 3 * cw) / 2, mid = b.h / 2 - t / 2;
+const slats = [...[c0, c0 + 2 * cw].flatMap((c) => [mid + 2 * t, mid, mid - 2 * t].map((r) => faceR(BX, c, c + cw, r, r + t))), faceR(BX, c0 + cw, c0 + 2 * cw, mid, mid + t)];
+// Light on the floor between them.
+const beam = pts([P(0.42, 4.2, 0), P(5.3, 1.7, 0), P(5.3, 3.4, 0), P(0.42, 5.9, 0)]);
+const glow = P(5.3, 1.7, 0);
+const all = [phone, blk].flatMap((o) => [o.top, o.left, o.right].join(' ').split(' ').map((s) => s.split(',').map(Number)));
+const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+const pad = 60, vb = `${Math.min(...xs) - pad} ${Math.min(...ys) - pad} ${Math.max(...xs) - Math.min(...xs) + 2 * pad} ${Math.max(...ys) - Math.min(...ys) + 2 * pad + 40}`;
+---
+<svg class:list={['iso', 'lit', `lit--${tone}`]} viewBox={vb} role="img" aria-label="The phone with Hypergate, and the Hypergate block, with light between them">
+  <defs>
+    <linearGradient id="lt-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8efe5" /><stop offset="1" stop-color="#5fd6c6" /></linearGradient>
+    <linearGradient id="lt-left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14a291" /><stop offset="1" stop-color="#075a50" /></linearGradient>
+    <linearGradient id="lt-right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd0bc" /><stop offset="1" stop-color="#139383" /></linearGradient>
+    <linearGradient id="ph-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4a4a" /><stop offset="1" stop-color="#363636" /></linearGradient>
+    <linearGradient id="ph-left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2c" /><stop offset="1" stop-color="#151515" /></linearGradient>
+    <linearGradient id="ph-right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a" /><stop offset="1" stop-color="#222" /></linearGradient>
+    <linearGradient id="ph-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10302c" /><stop offset="0.55" stop-color="#0b0b0b" /></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2ec4b1" stop-opacity="0.05" /><stop offset="0.6" stop-color="#2ec4b1" stop-opacity="0.35" /><stop offset="1" stop-color="#2ec4b1" stop-opacity="0.6" /></linearGradient>
+    <radialGradient id="pool"><stop offset="0" stop-color="#2ec4b1" stop-opacity="0.55" /><stop offset="1" stop-color="#2ec4b1" stop-opacity="0" /></radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+  </defs>
+  <ellipse cx={glow[0]} cy={glow[1] + 40} rx="260" ry="120" fill="url(#pool)" />
+  <polygon points={beam} fill="url(#beam)" filter="url(#soft)" />
+  <g class="lit-in" style="--d:1">
+    <polygon points={blk.left} fill="url(#lt-left)" /><polygon points={blk.right} fill="url(#lt-right)" /><polygon points={blk.top} fill="url(#lt-top)" />
+    {slats.map((s) => <polygon points={s} fill="#fff" />)}
+  </g>
+  <g class="lit-in" style="--d:0">
+    <polygon points={phone.left} fill="url(#ph-left)" /><polygon points={phone.right} fill="url(#ph-right)" /><polygon points={phone.top} fill="url(#ph-top)" />
+    <polygon points={screen} fill="url(#ph-scr)" />
+    {rows.map((r) => <><polygon points={r.icon} fill={r.on ? '#2ec4b1' : '#1d4a45'} /><polygon points={r.bar} fill="rgba(255,255,255,0.22)" /></>)}
+  </g>
+</svg>
+<style is:global>
+  .lit { display: block; width: 100%; height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lit-in { animation: lit-in 1000ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(150ms + var(--d) * 140ms); }
+  }
+  @keyframes lit-in { from { opacity: 0; transform: translateY(26px); } }
+</style>

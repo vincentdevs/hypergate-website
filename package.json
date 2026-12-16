@@ -1,0 +1,28 @@
+{
+  "name": "hypergate-website",
+  "type": "module",
+  "version": "0.9.22",
+  "private": true,
+  "description": "Hypergate website: Kerberos single sign-on and file access for managed Android and iOS devices. Astro static site.",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "node scripts/start.mjs",
+    "preview": "node scripts/start.mjs preview",
+    "build": "astro build",
+    "check": "astro check",
+    "astro": "astro",
+    "check:copy": "node scripts/check-copy.mjs",
+    "build:wp": "node scripts/build-wp.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/host-grotesk": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "engines": {
+    "node": ">=20.3"
+  }
+}

@@ -1,0 +1,79 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter-tight/600.css';
+import '@fontsource/inter-tight/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import hg400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import hg600 from '@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD nodes for this page (product, FAQ). */
+  schema?: Record<string, unknown>[];
+  /** Header colours: light (default) or night for a page that opens on a dark ground. */
+  headerTone?: 'light' | 'night';
+  noindex?: boolean;
+  /** Full canonical URL. Only the WordPress templates set it, to a token the theme fills in. */
+  canonical?: string;
+}
+const { title, description, schema = [], headerTone = 'light', noindex = false, canonical: canon } = Astro.props;
+const canonical = canon ?? new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title.includes('Hypergate') ? title : `${title} | Hypergate`;
+const orgId = `${SITE.url}/#organization`;
+const graph = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: 'Hypergate',
+    legalName: SITE.company,
+    url: `${SITE.url}/`,
+    email: SITE.email,
+    telephone: SITE.phone,
+    address: { '@type': 'PostalAddress', streetAddress: SITE.street, postalCode: SITE.zip, addressLocality: SITE.city, addressCountry: SITE.country },
+    sameAs: [SITE.linkedin, SITE.youtube, SITE.x],
+  },
+  { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: 'Hypergate', publisher: { '@id': orgId }, inLanguage: 'en' },
+  { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: fullTitle, description, isPartOf: { '@id': `${SITE.url}/#website` }, inLanguage: 'en' },
+  ...schema,
+];
+import LitDefs from '../components/art/iso/LitDefs.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={hg400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hg600} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#00b29f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hypergate" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+  </head>
+  <body>
+    <LitDefs />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

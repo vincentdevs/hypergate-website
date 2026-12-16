@@ -1,0 +1,13 @@
+---
+/* The plate every scene stands on: one low slab, so the pieces read as one setup. */
+import { box, U } from '../../../lib/iso';
+interface Props { x: number; y: number; w: number; d: number; h?: number }
+const { x, y, w, d, h = 0.35 } = Astro.props;
+const f = box(x, y, -h, w, d, h, U);
+---
+<g class="iso-plate"><polygon points={f.left} class="l" /><polygon points={f.right} class="r" /><polygon points={f.top} class="t" /></g>
+<style is:global>
+  .iso-plate .t { fill: #f4f4f4; } .iso-plate .l { fill: #e2e2e2; } .iso-plate .r { fill: #ebebeb; }
+  .iso--night .iso-plate .t { fill: #1d1d1d; } .iso--night .iso-plate .l { fill: #101010; } .iso--night .iso-plate .r { fill: #171717; }
+  .iso-plate polygon { stroke: none; }
+</style>

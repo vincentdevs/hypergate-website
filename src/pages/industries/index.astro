@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import Arrow from '../../components/Arrow.astro';
+import { INDUSTRIES } from '../../data/industries';
+---
+<Base title="Industries" description="Hypergate in government, police, banking and insurance: mobile single sign-on and file access on your own infrastructure.">
+  <Hero tone="night" eyebrow="Industries" title="Built for organisations|<em>that keep control</em>" lead="Government bodies, police forces, banks and insurers use Hypergate to give staff secure mobile access on their own infrastructure." />
+  <Section labelledby="ind-title">
+    <h2 id="ind-title" class="sr-only">All industries</h2>
+    <ul class="container inds" role="list">
+      {INDUSTRIES.map((i) => (
+        <li>
+          <a class:list={['indc', `tone-${i.tone === 'night' ? 'night' : 'mint'}`]} href={`/industries/${i.slug}/`}>
+            <strong class="indc__t">{i.name}</strong>
+            <span class="indc__d">{i.card}</span>
+            <span class="indc__go">Explore<Arrow /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+  <CtaBig />
+</Base>
+<style>
+  .inds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .indc { display: grid; grid-template-rows: auto auto 1fr; gap: 10px; min-height: 240px; height: 100%; padding: clamp(24px, 3vw, 40px); border-radius: var(--r-card); background: var(--p-bg); color: var(--p-text); transition: transform 300ms var(--ease); }
+  .indc:hover { transform: translateY(-3px); }
+  .indc__t { font: 700 clamp(1.5rem, 1rem + 1.2vw, 2.25rem) / 1.1 var(--font-display); letter-spacing: -0.02em; color: var(--p-head); }
+  .indc__d { max-width: 30ch; }
+  .indc__go { display: inline-flex; gap: 8px; align-items: center; align-self: end; font-weight: 600; color: var(--p-head); }
+  @media (max-width: 860px) { .inds { grid-template-columns: 1fr; } }
+</style>

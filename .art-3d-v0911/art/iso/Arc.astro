@@ -1,0 +1,31 @@
+---
+/* A dotted teal arc through the air between two points, optionally carrying a document along it.
+   The carried document follows scroll (CSS scroll-driven); without support it rests at the end. */
+import { iso, box, U } from '../../../lib/iso';
+interface Props { from: [number, number, number]; to: [number, number, number]; lift?: number; carry?: boolean; order?: number }
+const { from, to, lift = 90, carry = false, order = 0 } = Astro.props;
+const [sx, sy] = iso(...from, U);
+const [ex, ey] = iso(...to, U);
+const mx = (sx + ex) / 2, my = Math.min(sy, ey) - lift;
+const d = `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+const doc = box(-0.45, -0.35, 0, 0.9, 0.7, 0.1, U);
+---
+<path class="iso-dash iso-draw" d={d} pathLength="1" style={`--o:${order}`} />
+{carry && (
+  <g class="iso-carry" style={`offset-path: path('${d}')`}>
+    <polygon points={doc.left} class="iso-teal l" /><polygon points={doc.right} class="iso-teal r" /><polygon points={doc.top} class="iso-teal t" />
+  </g>
+)}
+<style>
+  .iso-carry { offset-distance: 100%; offset-rotate: 0deg; }
+  :global(.iso--still) .iso-carry { offset-distance: 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.iso--intro) .iso-carry { animation: carry 1400ms cubic-bezier(0.65, 0, 0.35, 1) 1500ms both; }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      :global(.iso:not(.iso--intro):not(.iso--still)) .iso-carry { animation-name: carry; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --iso; animation-range: entry 70% cover 55%; }
+    }
+  }
+  @keyframes carry { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 100% { offset-distance: 100%; } }
+</style>

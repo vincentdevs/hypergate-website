@@ -1,0 +1,21 @@
+---
+/* A step caption floating over an object: a short title and one line under it. Placed at a grid point. */
+import { iso, U } from '../../../lib/iso';
+interface Props { x: number; y: number; z: number; title: string; text?: string; align?: 'start' | 'middle' | 'end'; muted?: boolean }
+const { x, y, z, title, text, align = 'middle', muted = false } = Astro.props;
+const [cx, cy] = iso(x, y, z, U);
+---
+<g class:list={['iso-cap', { muted }]}>
+  <text x={cx.toFixed(0)} y={cy.toFixed(0)} text-anchor={align} class="iso-cap__t">{title}</text>
+  {text && <text x={cx.toFixed(0)} y={(cy + 26).toFixed(0)} text-anchor={align} class="iso-cap__s">{text}</text>}
+</g>
+<style is:global>
+  .iso-cap__t { font: 700 26px 'Inter Tight', var(--font-sans); letter-spacing: -0.01em; fill: #141414; }
+  .iso-cap__s { font: 500 19px var(--font-sans); fill: rgba(20, 20, 20, 0.62); }
+  .iso--night .iso-cap__t { fill: #fff; }
+  .iso--night .iso-cap__s { fill: rgba(255, 255, 255, 0.64); }
+  .iso-cap.muted .iso-cap__t { fill: #8a8a8a; }
+  @media (prefers-reduced-motion: no-preference) {
+    .iso--intro .iso-cap { animation: iso-fade 700ms ease both; animation-delay: 1500ms; }
+  }
+</style>

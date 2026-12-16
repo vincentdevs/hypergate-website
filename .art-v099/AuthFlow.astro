@@ -1,0 +1,30 @@
+---
+/* Home hero: your domain controller issues Kerberos tickets; they reach the phone through Hypergate. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Glass from './iso/Glass.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+import Window from './iso/Window.astro';
+import Ticket from './iso/Ticket.astro';
+import Sheet from './iso/Sheet.astro';
+import Lock from './iso/Lock.astro';
+import Panel from './iso/Panel.astro';
+import Tile from './iso/Tile.astro';
+import Coins from './iso/Coins.astro';
+import Building from './iso/Building.astro';
+import Chart from './iso/Chart.astro';
+import { onR, arc, rrect, slatR, iso, line, U } from '../../lib/iso';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string }
+const { intro = false, tone = 'paper', class: cls } = Astro.props;
+---
+<Scene center={[15, 106]} grid={[0, 10, 0, 10]} zMax={7.6} pad={24} label="The phone signs in through Hypergate to your own Active Directory" intro={intro} tone={tone} class={cls}>
+  <Glass x0={0.2} x1={9.6} y0={0.2} y1={8.8} />
+  <g class="iso-in" style="--d:1"><Server x={0.6} y={5.8} w={2.6} d={2.6} units={3} uh={0.8} /></g>
+  <g class="iso-in" style="--d:3"><Ticket x={0.4} y={4.6} z={4.4} /></g>
+  <g class="iso-in" style="--d:4"><Ticket x={1.4} y={2.8} z={6.4} /></g>
+  <g class="iso-in" style="--d:2"><HgBlock x={6.8} y={0.6} w={2.4} d={2.4} h={2.4} /></g>
+  <g class="iso-in" style="--d:0"><Phone x={4.8} y={3.3} d={3.4} h={6.6} rows={4} lit={1} /></g>
+</Scene>

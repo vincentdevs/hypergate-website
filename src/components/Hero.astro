@@ -1,0 +1,43 @@
+---
+/* Page hero, v6: one rounded panel under the header. Two-tone headline (lines split on "|", <em> is the quieter
+   tone), lead, pill actions on the left; the page's drawing on the right with real UI cards over it. */
+import { CTA } from '../data/site';
+import SlatGlyph from './art/SlatGlyph.astro';
+import Button from './Button.astro';
+interface Props { eyebrow?: string; title: string; lead: string; secondary?: { label: string; href: string }; cta?: { label: string; href: string }; tone?: 'night' | 'mint' | 'paper' }
+const { eyebrow, title, lead, secondary, cta = CTA, tone = 'paper' } = Astro.props;
+const lines = title.split('|').map((l) => l.trim());
+const hasArt = Astro.slots.has('default');
+---
+<section class:list={['hero', 'panel', `tone-${tone}`, { 'hero--art': hasArt }]} aria-labelledby="page-title">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 id="page-title" class="hero__title">{lines.map((l, i) => <span class="rise" style={`--r:${i}`}><span set:html={l} /></span>)}</h1>
+      <p class="hero__lead">{lead}</p>
+      <div class="hero__actions">
+        <Button href={cta.href} variant={tone === 'night' ? 'accent' : 'ink'} size="lg" arrow>{cta.label}</Button>
+        {secondary && <Button href={secondary.href} variant="ghost" size="lg">{secondary.label}</Button>}
+      </div>
+    </div>
+    {hasArt && <div class="hero__art"><slot /></div>}
+  </div>
+  {Astro.slots.has('stats') && <div class="hero__stats"><slot name="stats" /></div>}
+</section>
+<style>
+  .hero { margin-top: 4px; padding: clamp(2rem, 7svh, 6.5rem) var(--panel-pad-x); }
+  /* Heroes with a drawing fill most of the first screen with the headline on its vertical middle. */
+  .hero--art { min-height: calc(88svh - var(--header-h)); display: flex; flex-direction: column; justify-content: center; }
+  .hero--art .hero__grid { width: 100%; }
+  .hero__grid { max-width: 1320px; margin-inline: auto; display: grid; gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: center; }
+  .hero--art .hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+  .hero--art .hero__title { font-size: clamp(2.5rem, 1rem + 3.2vw, 4.25rem); }
+  .hero__copy { display: grid; gap: var(--s-5); justify-items: start; }
+  .hero__title { display: grid; font-size: clamp(2.75rem, 1rem + 3.8vw, 5rem); line-height: 1.1; letter-spacing: var(--ls-tight); }
+  .hero:not(.hero--art) .hero__title { font-size: var(--fs-display); }
+  .hero__lead { font-size: var(--fs-lg); max-width: 30rem; color: var(--p-text); }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: var(--s-3); }
+  .hero__stats { max-width: 1320px; margin: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) auto 0; }
+  .hero__art :global(.iso) { max-height: calc(88svh - var(--header-h) - 160px); }
+  @media (max-width: 960px) { .hero--art .hero__grid { grid-template-columns: 1fr; } .hero__art :global(.iso) { max-height: 32svh; } }
+</style>

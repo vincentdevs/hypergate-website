@@ -1,0 +1,8 @@
+---
+/* A stack of coins: thin cylinders. */
+import { cyl, U } from '../../../lib/iso';
+interface Props { x: number; y: number; z?: number; r?: number; n?: number; tone?: 'paper' | 'teal' }
+const { x, y, z = 0, r = 0.8, n = 4, tone = 'teal' } = Astro.props;
+const list = Array.from({ length: n }, (_, i) => cyl(x, y, z + i * 0.26, r, 0.2, U));
+---
+{list.map((c) => <><polygon points={c.side} class={`iso-${tone} l`} /><polygon points={c.top} class={`iso-${tone} t`} /></>)}

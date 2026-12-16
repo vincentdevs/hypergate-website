@@ -1,0 +1,20 @@
+---
+/* Hypergate SDK: the old NTLM block fades on one side; the Hypergate block stands on the other.
+   The phone stands in the middle of the floor; the other pieces sit left and right of it. */
+import Scene from './iso/Scene.astro';
+import Floor from './iso/Floor.astro';
+import Phone from './iso/Phone.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+interface Props { labels?: boolean; tone?: 'paper' | 'night' }
+const { tone = 'paper' } = Astro.props;
+---
+<Scene grid={[0, 10, 0, 10]} zMax={6.8} pad={30} label="The old NTLM sign-in fades out; the phone app signs in with Kerberos tokens from the Hypergate SDK" tone={tone}>
+  <Floor x0={0} x1={10} y0={0} y1={10} mark={[6.3, 6.7]} s={0.42} />
+  <g class="iso-in" style="--d:2"><HgBlock x={6.6} y={0.8} w={2.6} d={2.6} h={2.6} /></g>
+  <g class="iso-in" style="--d:0"><Phone x={4.8} y={3.3} d={3.4} h={6.6} rows={4} lit={1} /></g>
+  <g class="iso-in iso-old" style="--d:1"><Block x={1} y={7} w={2} d={2} h={1} /></g>
+</Scene>
+<style is:global>.iso-old { opacity: 0.4; }</style>

@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogPreview from '../../components/BlogPreview.astro';
+---
+<Base title="Blog preview options" description="Three layouts for the blog preview on the home page.">
+  <section class="panel tone-night" style="padding:80px 0 40px"><div class="container"><h1 class="h-1" style="color:#fff">Blog preview, three options</h1></div></section>
+  <section class="panel tone-paper" style="padding-bottom:0"><div class="container"><p class="eyebrow">Option A: grid</p></div></section>
+  <BlogPreview variant="grid" />
+  <section class="panel tone-paper" style="padding-bottom:0"><div class="container"><p class="eyebrow">Option B: feature</p></div></section>
+  <BlogPreview variant="feature" />
+  <section class="panel tone-night" style="padding-bottom:0"><div class="container"><p class="eyebrow">Option C: strip, on dark</p></div></section>
+  <BlogPreview variant="strip" tone="night" />
+</Base>

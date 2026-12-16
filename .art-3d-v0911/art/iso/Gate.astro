@@ -1,0 +1,10 @@
+---
+/* The Hypergate mark as a solid cube: the one teal object in a scene, where the sign-in is checked. */
+import Block from './Block.astro';
+import { gateCube, U } from '../../../lib/iso';
+interface Props { x: number; y: number; s?: number }
+const { x, y, s = 3 } = Astro.props;
+const g = gateCube(x, y, 0, s, U);
+---
+<Block x={x} y={y} w={s} d={s} h={s} tone="teal" />
+{g.slats.map((p, i) => <polygon points={p} class="iso-slat" style={`--i:${i}`} />)}

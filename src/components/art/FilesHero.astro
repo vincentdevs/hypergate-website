@@ -1,0 +1,7 @@
+---
+/* Files hero: the share on the left, the phone, the rights that stay on the server. */
+import Flow2D from './Flow2D.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string; label?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="Files from your Windows, Samba or NetApp share open on the phone, with the rights you already set" left={{ icon: "server", label: "Your share", sub: "Windows or NetApp" }} linkL="SMB" title="Shared files" rows={[{ icon: "folder", on: true }, { icon: "file" }, { icon: "file" }, { icon: "folder" }]} badge="Opened" right={{ icon: "shield", label: "Rights stay", sub: "On your server", hl: true }} linkR="Kept" />

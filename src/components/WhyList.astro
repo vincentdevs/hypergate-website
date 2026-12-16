@@ -1,0 +1,50 @@
+---
+/* Reasons as an accordion with a picture beside it, as on Gravis: one open at a time (native <details name>),
+   and the drawing on the right follows the open item (CSS :has). No JavaScript. Pass one drawing per item in
+   slots a0, a1, a2, a3. */
+interface Item { title: string; text: string }
+interface Props { items: Item[]; name?: string }
+const { items, name = 'why' } = Astro.props;
+---
+<div class="why">
+  <div class="why__list">
+    {items.map((it, i) => (
+      <details class="why__item" name={name} data-i={i} open={i === 0}>
+        <summary><span class="why__t">{it.title}</span><span class="why__pm" aria-hidden="true"></span></summary>
+        <p class="why__d">{it.text}</p>
+      </details>
+    ))}
+  </div>
+  <div class="why__art">
+    {items.map((_, i) => <figure class="why__fig" data-i={i}><slot name={`a${i}`} /></figure>)}
+  </div>
+</div>
+<style>
+  .why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: start; }
+  .why__list { border-top: 1px solid var(--p-line); }
+  .why__item { position: relative; border-bottom: 1px solid var(--p-line); }
+  .why__item[open]::before { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); }
+  .why__item summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 22px 0; font-size: var(--fs-h3); letter-spacing: -0.02em; font-weight: 500; color: var(--p-head); }
+  .why__item summary::-webkit-details-marker { display: none; }
+  .why__t { flex: 1; }
+  .why__item:not([open]) .why__t { color: var(--p-text); }
+  .why__item summary:hover .why__t { color: var(--p-head); }
+  .why__pm { position: relative; width: 12px; height: 12px; }
+  .why__pm::before, .why__pm::after { content: ''; position: absolute; inset: 5.25px 0 auto; height: 1.5px; background: currentColor; transition: transform var(--dur) var(--ease); }
+  .why__pm::after { transform: rotate(90deg); }
+  .why__item[open] .why__pm::after { transform: rotate(0); }
+  .why__d { padding: 0 0 24px; max-width: 30rem; color: var(--p-text); }
+  .why__item::details-content { block-size: 0; overflow: clip; transition: block-size 320ms var(--ease), content-visibility 320ms allow-discrete; }
+  .why__item[open]::details-content { block-size: auto; }
+  .why__art { position: relative; display: grid; border-radius: var(--r-card); background: var(--p-card); }
+  .why__fig { grid-area: 1 / 1; margin: 0; display: grid; place-items: center; padding: clamp(1rem, 3vw, 2.5rem); opacity: 0; transform: scale(0.98); transition: opacity 420ms var(--ease), transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .why__fig > :global(*) { width: 100%; }
+  .why__fig:has(:global(.pf)) { padding: 0; place-items: stretch; }
+  .why__fig :global(.pf) { height: 100%; border-radius: 0; box-shadow: none; }
+  .why:has(.why__item[data-i='0'][open]) .why__fig[data-i='0'],
+  .why:has(.why__item[data-i='1'][open]) .why__fig[data-i='1'],
+  .why:has(.why__item[data-i='2'][open]) .why__fig[data-i='2'],
+  .why:has(.why__item[data-i='3'][open]) .why__fig[data-i='3'] { opacity: 1; transform: none; }
+  .why:not(:has(.why__item[open])) .why__fig[data-i='0'] { opacity: 1; transform: none; }
+  @media (max-width: 960px) { .why { grid-template-columns: 1fr; } .why__art { order: -1; } }
+</style>

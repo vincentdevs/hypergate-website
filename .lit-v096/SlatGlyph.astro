@@ -1,0 +1,9 @@
+---
+/* The slanted bar from the Hypergate mark, used as the eyebrow bullet and list marker across the site. */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class:list={['slat', cls]} viewBox="0 0 13 10" aria-hidden="true"><polygon points="0,4 13,0 13,6 0,10" /></svg>
+<style>
+  .slat { display: inline-block; width: 0.9em; height: 0.7em; fill: currentColor; flex: none; }
+</style>

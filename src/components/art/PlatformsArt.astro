@@ -1,0 +1,7 @@
+---
+/* Compatibility: one managed phone, Android Enterprise or iOS, through your EMM. */
+import Flow2D from './Flow2D.astro';
+interface Props { tone?: 'paper' | 'night'; class?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="Hypergate runs on Android Enterprise from 7.0 and on managed iOS" left={{ icon: "phone", label: "Android Enterprise", sub: "7.0 and later" }} linkL="Managed" title="Device" rows={[{ icon: "phone", text: "Android or iOS", on: true }, { icon: "emm", text: "Enrolled in EMM", on: true }, { icon: "cert", text: "Certificate", on: true }, { icon: "apps", text: "Managed apps" }]} badge="Managed" right={{ icon: "phone", label: "iOS", sub: "Managed" }} linkR="Managed" />

@@ -1,0 +1,17 @@
+---
+/* Before and after, one line each: the old way struck through in grey, the Hypergate way in full colour. */
+interface Props { items: [string, string][] }
+const { items } = Astro.props;
+---
+<ul class="on" role="list">
+  {items.map(([oldWay, newWay]) => (
+    <li class="reveal"><span class="on__old">Instead of {oldWay.charAt(0).toLowerCase() + oldWay.slice(1)}</span><span class="on__new">{newWay}</span></li>
+  ))}
+</ul>
+<style>
+  .on { border-top: 1px solid var(--p-line); }
+  .on li { display: grid; grid-template-columns: 1fr 1.6fr; align-items: center; gap: var(--s-5); padding: var(--s-5) 0; border-bottom: 1px solid var(--p-line); font-size: var(--fs-h2); letter-spacing: -0.025em; font-weight: 500; line-height: 1.2; }
+  .on__old { font-size: var(--fs-body); font-weight: 400; letter-spacing: 0; color: var(--p-text); }
+  .on__new { color: var(--p-head); font-family: var(--font-display); font-weight: 700; }
+  @media (max-width: 640px) { .on li { grid-template-columns: 1fr; gap: var(--s-2); } }
+</style>

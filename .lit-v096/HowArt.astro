@@ -1,0 +1,15 @@
+---
+/* Small lit objects for the "How a phone signs in" diagram, one per card. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import HgBlock from './iso/HgBlock.astro';
+interface Props { kind: 'emm' | 'app' | 'dc' | 'apps' }
+const { kind } = Astro.props;
+const label = { emm: 'Your EMM', app: 'The phone with Hypergate', dc: 'Your domain controller', apps: 'Your business apps' }[kind];
+---
+{kind === 'emm' && <Scene grid={[0, 2.4, 0, 2.4]} zMax={2} pad={6} still tone="night" label={label}><Server x={0} y={0} w={2.4} d={2.4} units={2} uh={0.8} /></Scene>}
+{kind === 'app' && <Scene grid={[0, 3.6, 0, 2.6]} zMax={3.2} pad={6} still tone="night" label={label}><HgBlock x={1.6} y={0} w={2} d={2} h={2} /><Phone x={0} y={0.4} d={2.2} h={3.2} rows={3} lit={1} /></Scene>}
+{kind === 'dc' && <Scene grid={[0, 2.4, 0, 2.4]} zMax={2.6} pad={6} still tone="night" label={label}><Server x={0} y={0} w={2.4} d={2.4} units={3} uh={0.75} /></Scene>}
+{kind === 'apps' && <Scene grid={[0, 2.6, 0, 2.6]} zMax={1.2} pad={6} still tone="night" label={label}>{[[0, 0], [1.4, 0], [0, 1.4], [1.4, 1.4]].map(([x, y], i) => <Block x={x} y={y} z={i === 1 ? 0.3 : 0} w={1.2} d={1.2} h={0.6} tone={i === 1 ? 'teal' : 'paper'} />)}</Scene>}

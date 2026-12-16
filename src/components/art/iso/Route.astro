@@ -1,0 +1,8 @@
+---
+/* A dotted teal path along the floor: the route a sign-in takes. Draws in as the scene scrolls into view. */
+import { iso, line, U } from '../../../lib/iso';
+interface Props { points: ([number, number] | [number, number, number])[]; z?: number; order?: number; muted?: boolean; part?: string }
+const { points, z = 0, order = 0, muted = false, part } = Astro.props;
+const d = line(points.map((p) => iso(p[0], p[1], p[2] ?? z, U)));
+---
+<path class:list={['iso-dash iso-draw', { muted }]} d={d} pathLength="1" style={`--o:${order}`} data-part={part} />

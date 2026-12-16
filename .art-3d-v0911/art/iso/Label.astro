@@ -1,0 +1,8 @@
+---
+/* A small caps label set on the floor under an object. */
+import { iso, U } from '../../../lib/iso';
+interface Props { x: number; y: number; z?: number; text: string; teal?: boolean }
+const { x, y, z = 0, text, teal = false } = Astro.props;
+const [lx, ly] = iso(x, y, z, U);
+---
+<text x={lx.toFixed(0)} y={ly.toFixed(0)} class:list={['iso-label', { teal }]} text-anchor="middle">{text}</text>

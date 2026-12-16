@@ -1,0 +1,27 @@
+---
+/* Hypergate Files: Windows, Samba and NetApp shares open on the phone, with the rights already set. */
+import Frame from './flat/Frame.astro';
+import Phone from './flat/Phone.astro';
+import Card from './flat/Card.astro';
+import { slat } from '../../lib/flat';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night' }
+const { intro = false, tone = 'paper' } = Astro.props;
+const files = [{ n: 'Projects', d: true }, { n: 'Contracts', d: true }, { n: 'Q3 report.pdf' }, { n: 'Floor plan.dwg' }, { n: 'Minutes.docx' }];
+---
+<Frame w={680} h={560} tone={tone} intro={intro} label="Files from Windows, Samba and NetApp shares open on the phone, with the rights you already set">
+  <polygon class="in grow c-ink plane-ink" style="--d:0" points={slat(20, 80, 640, 170)} />
+  <g class="in lift" style="--d:1"><Card x={20} y={110} w={220} h={170} title="File shares" sub="Windows, Samba, NetApp" rows={[120, 90, 104]} dots /></g>
+  <g class="in lift" style="--d:2"><Card x={20} y={310} w={220} h={130} title="Your rights" sub="Kept as you set them" c="c-lilac" rows={[110, 80]} /></g>
+  <g class="in lift" style="--d:3">
+    <Phone x={300} y={40} w={240} h={480}>
+      <text x={20} y={66} class="h c-text" font-size="24">Files</text>
+      <rect x={20} y={80} width={110} height={8} class="c-bar" />
+      {files.map((f, i) => <g>
+        <rect x={20} y={112 + i * 56} width={34} height={34} class={f.d ? 'c-green' : i === 2 ? 'c-lilac' : 'c-mist'} />
+        <text x={66} y={134 + i * 56} class="m c-text" font-size="13">{f.n}</text>
+      </g>)}
+      <rect x={20} y={392} width={180} height={46} class="c-ink" />
+      <text x={110} y={420} text-anchor="middle" class="m c-text-l" font-size="13">Open</text>
+    </Phone>
+  </g>
+</Frame>

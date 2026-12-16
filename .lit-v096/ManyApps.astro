@@ -1,0 +1,20 @@
+---
+/* Authenticator: one sign-in on the phone, and the apps around it open.
+   The phone stands in the middle of the floor; the other pieces sit left and right of it. */
+import Scene from './iso/Scene.astro';
+import Floor from './iso/Floor.astro';
+import Phone from './iso/Phone.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night' }
+const { intro = false, tone = 'paper' } = Astro.props;
+---
+<Scene grid={[0, 10, 0, 10]} zMax={6.8} pad={30} label="One sign-in on the phone opens every intranet app" intro={intro} tone={tone}>
+  <Floor x0={0} x1={10} y0={0} y1={10} mark={[6.3, 6.7]} s={0.42} />
+  <g class="iso-in" style="--d:2"><Block x={6.6} y={0.6} z={0.4} w={1.8} d={1.8} h={1.5} tone="teal" /></g>
+  <g class="iso-in" style="--d:3"><Block x={7.8} y={3.2} w={1.6} d={1.6} h={0.9} /></g>
+  <g class="iso-in" style="--d:0"><Phone x={4.8} y={3.3} d={3.4} h={6.6} rows={4} lit={0} /></g>
+  <g class="iso-in" style="--d:1"><Block x={1.2} y={7} w={1.8} d={1.8} h={0.9} /></g>
+</Scene>

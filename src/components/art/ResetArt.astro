@@ -1,0 +1,7 @@
+---
+/* FAQ: users reset their AD password on the phone, without the service desk. */
+import Flow2D from './Flow2D.astro';
+interface Props { tone?: 'paper' | 'night'; class?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="A user resets their Active Directory password on the phone, without calling the service desk" left={{ icon: "users", label: "Your staff", sub: "On the move" }} linkL="Taps" title="Account" rows={[{ icon: "reset", text: "Password reset", on: true }, { icon: "cert", text: "Certificate" }, { icon: "key", text: "Sign-in" }, { icon: "settings", text: "Configuration" }]} badge="Password changed" right={{ icon: "server", label: "Active Directory", sub: "Updated directly" }} linkR="Resets" />

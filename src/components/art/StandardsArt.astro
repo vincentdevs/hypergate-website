@@ -1,0 +1,7 @@
+---
+/* Compatibility: open standards end to end, Kerberos and SPNEGO to the apps, SMB to the share. */
+import Flow2D from './Flow2D.astro';
+interface Props { tone?: 'paper' | 'night'; class?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="The phone uses Kerberos and SPNEGO for apps and SMB for file shares, against your Active Directory" left={{ icon: "ticket", label: "Kerberos", sub: "From your domain" }} linkL="Ticket" title="Standards" rows={[{ icon: "ticket", text: "Kerberos", on: true }, { icon: "network", text: "SPNEGO" }, { icon: "folder", text: "SMB2 and SMB3" }, { icon: "users", text: "Multi-forest" }]} badge="Open standards" right={{ icon: "server", label: "Your domain", sub: "No proxy" }} linkR="Direct" />

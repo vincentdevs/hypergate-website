@@ -1,0 +1,47 @@
+---
+/* Logo wall: real customer or partner logos in equal cells. Every logo is scaled to the same optical area (wide
+   wordmarks shorter, round crests taller), shown in grey and brought to full colour on hover. */
+interface Logo { name: string; file: string; w: number; h: number; note?: string; s?: number }
+interface Props { logos: readonly Logo[]; columns?: number; captions?: boolean; area?: number; label: string; maxW?: number; maxH?: number }
+const { logos, columns = 3, captions = false, area = 5200, label, maxW = 170, maxH = 92 } = Astro.props;
+const mono = (file: string, c: string) => { const [d, n] = file.split('/'); return `/logos/${d}/mono/${n.replace('.webp', '')}-${c}.webp`; };
+const size = (l: Logo) => {
+  const a = l.w / l.h;
+  let w = Math.sqrt(area * a) * (l.s ?? 1);
+  let h = w / a;
+  if (h > maxH) { h = maxH; w = h * a; }
+  if (w > maxW) { w = maxW; h = w / a; }
+  return { w: Math.round(w), h: Math.round(h) };
+};
+---
+<ul class:list={['lw', { 'lw--cap': captions, 'lw--wide': columns > 3 }]} role="list" aria-label={label} style={`--cols:${columns}`}>
+  {logos.map((l) => {
+    const s = size(l);
+    return (
+      <li class="lw__cell">
+        <img class="lw__ink" src={mono(l.file, 'ink')} alt={l.name} width={s.w} height={s.h} loading="lazy" decoding="async" />
+        <img class="lw__white" src={mono(l.file, 'white')} alt="" aria-hidden="true" width={s.w} height={s.h} loading="lazy" decoding="async" />
+        {captions && <span class="lw__cap" title={l.note}>{l.name}</span>}
+      </li>
+    );
+  })}
+</ul>
+<style>
+  /* Logos sit straight on the panel as one-colour marks: ink on white panels, white on green and dark panels. */
+  .lw { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 8px 24px; }
+  .lw--cap { column-gap: 40px; row-gap: 32px; }
+  .lw__cell img { max-width: 100%; height: auto; }
+  .lw__cell { position: relative; display: grid; place-items: center; min-height: 128px; padding: 16px; }
+  /* Rows with captions line up on the heading's left edge: every logo sits in the same 64px band, centred on one
+     line, and the caption sits under it on one baseline. */
+  .lw--cap .lw__cell { min-height: 0; padding: 0; justify-items: start; align-content: start; grid-template-rows: 64px auto; gap: 14px; }
+  .lw--cap .lw__cell img { grid-area: 1 / 1; align-self: center; }
+  .lw--cap .lw__cap { position: static; grid-row: 2; text-align: left; }
+  .lw__cell img { grid-area: 1 / 1; opacity: 0.9; }
+  .lw__ink { display: none; }
+  :global(.tone-paper) .lw__ink, :global(.tone-lilac) .lw__ink { display: block; }
+  :global(.tone-paper) .lw__white, :global(.tone-lilac) .lw__white { display: none; }
+  .lw__cap { position: absolute; left: 12px; right: 12px; bottom: 12px; font-size: var(--fs-label); color: var(--p-text); text-align: center; }
+  @media (max-width: 1100px) { .lw--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .lw { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lw__cell { min-height: 104px; } }
+</style>

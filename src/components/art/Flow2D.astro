@@ -1,0 +1,143 @@
+---
+/* 2D scene: a node card, the phone, a node card, joined by two straight links with their label above the line.
+   Flat shapes only: rounded cards, line icons from the site's icon set, and the Hypergate mark. No 3D, no floor. */
+import { ICONS, type IconName } from '../../lib/icons';
+type Node = { icon: IconName | 'hg'; label: string; sub?: string; hl?: boolean; muted?: boolean };
+type Row = { icon?: IconName; on?: boolean; text?: string };
+interface Props {
+  left: Node; right: Node; linkL?: string; linkR?: string; mutedL?: boolean;
+  title: string; rows?: Row[]; badge?: string; tone?: 'paper' | 'night'; label: string; class?: string;
+}
+const { left, right, linkL, linkR, mutedL = false, title, rows = [{}, { on: true }, {}, {}], badge = 'Signed in', tone = 'paper', label, class: cls } = Astro.props;
+const W = 720, H = 500, cw = 158, ch = 180, cy = (H - ch) / 2;
+const pw = 232, ph = 472, px = (W - pw) / 2, py = 14;
+const nodes = [{ n: left, x: 4 }, { n: right, x: W - 4 - cw }];
+/* Each link keeps the same gap to the card and to the phone (side buttons included), so its label sits centred between the two. */
+const mid = H / 2;
+/* The phone is turned a little (tilt degrees) and scaled down so its corners stay inside the frame.
+   pe is where its rotated side edge crosses the link height, so the links still stop a fixed gap short of it. */
+const tilt = 0, ps = 1, pcx = W / 2, pcy = py + ph / 2;
+const tr = (Math.abs(tilt) * Math.PI) / 180;
+const pe = (pw / 2) * ps / Math.cos(tr) + Math.abs(mid - pcy) * Math.tan(tr);
+const gap = 12, lA = 4 + cw + gap, lB = pcx - pe - 4 - gap, rA = pcx + pe + 4 + gap, rB = W - 4 - cw - gap;
+const hex = '0,10.3 0,29.7 16.9,39.5 33.7,29.7 33.7,10.3 16.9,0.5';
+const slats = ['7.4,13 13.7,9.5 13.7,13 7.4,16.5', '7.4,20 13.7,16.5 13.7,20 7.4,23.5', '7.4,27 13.7,23.5 13.7,27 7.4,30.5', '20,13 26.3,9.5 26.3,13 20,16.5', '20,20 26.3,16.5 26.3,20 20,23.5', '20,27 26.3,23.5 26.3,27 20,30.5', '13.7,20 20,16.5 20,20 13.7,23.5'];
+const sx = px + 8, sw = pw - 16, sy = py + 8, sh = ph - 16;
+const rowY = (i: number) => sy + 112 + i * 62;
+const NAMES: Record<string, string> = { apps: 'Business apps', file: 'Documents', folder: 'File share', chat: 'Messages', settings: 'Configuration', cert: 'Certificate', code: 'Your app', ticket: 'Kerberos ticket', chart: 'Reports', users: 'Directory', network: 'Intranet', key: 'Sign-in', lock: 'Secure', shield: 'Policies', server: 'Server' };
+const uid = Math.random().toString(36).slice(2, 8);
+---
+<svg class:list={['iso', 'f2', `f2--${tone}`, cls]} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+  <defs>
+    <radialGradient id={`gl-${uid}`}><stop offset="0" class="f2-g0" /><stop offset="0.55" class="f2-g1" /><stop offset="1" class="f2-g2" /></radialGradient>
+    <radialGradient id={`gl2-${uid}`}><stop offset="0" class="f2-h0" /><stop offset="1" class="f2-h1" /></radialGradient>
+  </defs>
+  <ellipse cx={pcx - 130} cy={mid - 120} rx="200" ry="150" fill={`url(#gl2-${uid})`} class="f2-glow" />
+  <ellipse cx={pcx + 40} cy={mid + 30} rx="250" ry="230" fill={`url(#gl-${uid})`} class="f2-glow" />
+  <g class:list={['f2-link', { muted: mutedL }]}><line x1={lA} y1={mid} x2={lB} y2={mid} />{linkL && <text x={(lA + lB) / 2} y={mid - 12} text-anchor="middle">{linkL}</text>}</g>
+  <g class="f2-link"><line x1={rA} y1={mid} x2={rB} y2={mid} />{linkR && <text x={(rA + rB) / 2} y={mid - 12} text-anchor="middle">{linkR}</text>}</g>
+  {nodes.map(({ n, x }) => (
+    <g class:list={['f2-node', { hl: n.hl, muted: n.muted }]}>
+      <rect x={x} y={cy} width={cw} height={ch} rx="24" class="f2-card" />
+      <rect x={x + cw / 2 - 36} y={cy + 30} width="72" height="72" rx="20" class="f2-tile" />
+      {n.icon === 'hg'
+        ? <g transform={`translate(${x + cw / 2 - 20} ${cy + 42}) scale(1.19)`}><polygon points={hex} class="f2-hex" />{slats.map((p) => <polygon points={p} class="f2-slat" />)}</g>
+        : <path d={ICONS[n.icon]} transform={`translate(${x + cw / 2 - 20} ${cy + 46}) scale(2)`} class="f2-ic" />}
+      {n.muted && <line x1={x + cw / 2 - 30} y1={cy + 96} x2={x + cw / 2 + 30} y2={cy + 36} class="f2-strike" />}
+      <text x={x + cw / 2} y={cy + 140} text-anchor="middle" class="f2-lab">{n.label}</text>
+      {n.sub && <text x={x + cw / 2} y={cy + 164} text-anchor="middle" class="f2-sub">{n.sub}</text>}
+    </g>
+  ))}
+  <defs>
+    <linearGradient id={`fr-${uid}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5250" /><stop offset="0.5" stop-color="#1b1f1e" /><stop offset="1" stop-color="#3a403f" /></linearGradient>
+  </defs>
+  <g class="f2-phone" transform={`translate(${pcx} ${pcy}) rotate(${tilt}) scale(${ps}) translate(${-pcx} ${-pcy})`}>
+    <rect x={px - 2.5} y={py + 112} width="3" height="34" rx="1.5" class="f2-btn" />
+    <rect x={px - 2.5} y={py + 156} width="3" height="56" rx="1.5" class="f2-btn" />
+    <rect x={px + pw - 0.5} y={py + 140} width="3" height="80" rx="1.5" class="f2-btn" />
+    <rect x={px} y={py} width={pw} height={ph} rx="44" fill={`url(#fr-${uid})`} class="f2-body" />
+    <rect x={px + 2} y={py + 2} width={pw - 4} height={ph - 4} rx="42" class="f2-bezel" />
+    <rect x={sx} y={sy} width={sw} height={sh} rx="36" class="f2-screen" />
+    <rect x={px + pw / 2 - 38} y={sy + 11} width="76" height="22" rx="11" class="f2-island" />
+    <text x={sx + 26} y={sy + 27} class="f2-status">9:41</text>
+    <g class="f2-sig">{[0, 1, 2, 3].map((i) => <rect x={sx + sw - 64 + i * 5} y={sy + 26 - 3 - i * 2} width="3" height={3 + i * 2} rx="1" />)}</g>
+    <rect x={sx + sw - 38} y={sy + 17} width="20" height="10" rx="3" class="f2-bat" /><rect x={sx + sw - 36} y={sy + 19} width="14" height="6" rx="1.5" class="f2-batf" />
+    <g transform={`translate(${sx + 18} ${sy + 50}) scale(0.5)`}><polygon points={hex} class="f2-mhex" />{slats.map((p) => <polygon points={p} class="f2-mslat" />)}</g>
+    <text x={sx + 42} y={sy + 64} class="f2-app">Hypergate</text>
+    <text x={sx + 18} y={sy + 96} class="f2-title">{title}</text>
+    {rows.map((r, i) => (
+      <g class:list={['f2-row', { on: r.on }]}>
+        <rect x={sx + 12} y={rowY(i)} width={sw - 24} height="54" rx="16" class="f2-rowbg" />
+        <rect x={sx + 22} y={rowY(i) + 11} width="32" height="32" rx="10" class="f2-rowtile" />
+        {r.icon && <path d={ICONS[r.icon]} transform={`translate(${sx + 28} ${rowY(i) + 17}) scale(1)`} class="f2-rowic" />}
+        <text x={sx + 64} y={rowY(i) + 25} class="f2-rowt">{r.text || (r.icon && NAMES[r.icon]) || 'App'}</text>
+        <rect x={sx + 64} y={rowY(i) + 33} width={sw - 24 - 96 - (i % 2) * 18} height="5" rx="2.5" class="f2-bar2" />
+        {r.on ? <path d={`M${sx + sw - 38} ${rowY(i) + 27}l4 4 8 -9`} class="f2-tick" /> : <path d={`M${sx + sw - 34} ${rowY(i) + 21}l5 6 -5 6`} class="f2-chev" />}
+      </g>
+    ))}
+    {badge && <g class="f2-badge"><rect x={sx + 14} y={sy + sh - 74} width={sw - 28} height="46" rx="16" /><circle cx={sx + 40} cy={sy + sh - 51} r="11" class="f2-badge-dot" /><path d={`M${sx + 35} ${sy + sh - 51}l3.5 3.5 6.5 -7`} class="f2-badge-tick" /><text x={sx + 60} y={sy + sh - 46.5}>{badge}</text></g>}
+    <rect x={px + pw / 2 - 48} y={sy + sh - 12} width="96" height="4" rx="2" class="f2-home" />
+  </g>
+</svg>
+<style is:global>
+  .f2 { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+  .f2 .f2-link line { stroke: var(--teal-500); stroke-width: 2.5; stroke-linecap: round; }
+  .f2 .f2-link.muted line { stroke: var(--ink-400); stroke-dasharray: 2 8; }
+  .f2 .f2-link text { font-size: 13px; font-weight: 600; fill: var(--teal-700); }
+  .f2 .f2-card { fill: #fff; filter: drop-shadow(0 14px 22px rgba(10, 24, 22, 0.16)) drop-shadow(0 1px 2px rgba(10, 24, 22, 0.08)); }
+  .f2 .f2-tile { fill: var(--mint, #e6f7f4); }
+  .f2 .f2-ic { fill: none; stroke: var(--teal-700); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .f2 .f2-lab { font-size: 16px; font-weight: 700; fill: var(--ink-950); font-family: var(--font-display); letter-spacing: -0.01em; }
+  .f2 .f2-sub { font-size: 12.5px; fill: var(--ink-600, #4d5a58); }
+  .f2 .hl .f2-card { fill: var(--teal-500); }
+  .f2 .hl .f2-tile { fill: rgba(255, 255, 255, 0.9); }
+  .f2 .hl .f2-ic { stroke: var(--teal-700); }
+  .f2 .hl .f2-lab, .f2 .hl .f2-sub { fill: #0a1716; }
+  .f2 .f2-hex { fill: #fff; } .f2 .f2-slat { fill: var(--teal-600, #139383); }
+  .f2 .muted .f2-card { opacity: 0.6; } .f2 .muted .f2-ic { stroke: var(--ink-400); } .f2 .muted .f2-lab { fill: var(--ink-500, #6b7775); }
+  .f2 .f2-strike { stroke: var(--ink-400); stroke-width: 3; stroke-linecap: round; }
+  .f2 .f2-body { filter: drop-shadow(0 28px 40px rgba(10, 24, 22, 0.32)) drop-shadow(0 2px 4px rgba(10, 24, 22, 0.2)); }
+  .f2 .f2-bezel { fill: #0a0c0c; }
+  .f2 .f2-btn { fill: #2b302f; }
+  .f2 .f2-screen { fill: #f5f7f6; }
+  .f2 .f2-island { fill: #0a0c0c; }
+  .f2 .f2-status { font-size: 13px; font-weight: 650; fill: #0d1110; }
+  .f2 .f2-sig rect { fill: #0d1110; }
+  .f2 .f2-bat { fill: none; stroke: #0d1110; stroke-width: 1.2; opacity: 0.6; } .f2 .f2-batf { fill: #0d1110; }
+  .f2 .f2-mhex { fill: var(--teal-500); } .f2 .f2-mslat { fill: #fff; }
+  .f2 .f2-app { font-size: 13px; font-weight: 600; fill: #5b6765; }
+  .f2 .f2-title { font-size: 24px; font-weight: 700; fill: #0d1110; font-family: var(--font-display); letter-spacing: -0.02em; }
+  .f2 .f2-rowbg { fill: #fff; filter: drop-shadow(0 1px 1.5px rgba(10, 24, 22, 0.08)); }
+  .f2 .f2-rowtile { fill: #e9eeed; }
+  .f2 .f2-rowic { fill: none; stroke: #3d4947; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .f2 .f2-rowt { font-size: 14px; font-weight: 600; fill: #0d1110; }
+  .f2 .f2-bar2 { fill: #e3e9e8; }
+  .f2 .f2-chev { fill: none; stroke: #b5c0be; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .f2 .f2-tick { fill: none; stroke: var(--teal-600, #139383); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .f2 .f2-row.on .f2-rowtile { fill: var(--teal-500); }
+  .f2 .f2-row.on .f2-rowic { stroke: #fff; }
+  .f2 .f2-badge rect { fill: #0d1110; }
+  .f2 .f2-badge-dot { fill: var(--teal-500); }
+  .f2 .f2-badge-tick { fill: none; stroke: #0d1110; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .f2 .f2-badge text { font-size: 14px; font-weight: 600; fill: #fff; }
+  .f2 .f2-home { fill: #0d1110; opacity: 0.85; }
+  /* Night: dark cards with a soft edge, light text. */
+  .f2--night .f2-card { fill: #1d2120; stroke: rgba(255, 255, 255, 0.08); filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)); }
+  .f2--night .f2-tile { fill: rgba(46, 196, 177, 0.14); }
+  .f2--night .f2-ic { stroke: var(--teal-300); }
+  .f2--night .f2-lab { fill: #fff; } .f2--night .f2-sub { fill: rgba(255, 255, 255, 0.62); }
+  .f2--night .hl .f2-card { fill: var(--teal-500); stroke: none; } .f2--night .hl .f2-lab, .f2--night .hl .f2-sub { fill: #0a1716; }
+  .f2--night .f2-link text { fill: var(--teal-300); } .f2--night .f2-link line { stroke: var(--teal-400); }
+  .f2--night .f2-body { filter: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.7)); }
+  :is(.tone-mint, .tone-brand) .f2 .f2-link text { fill: var(--teal-950, #062f2a); }
+  :is(.tone-mint, .tone-brand) .f2 .f2-link line { stroke: var(--teal-950, #062f2a); }
+  .f2 .f2-g0 { stop-color: var(--teal-400, #2fd1b5); stop-opacity: 0.5; }
+  .f2 .f2-g1 { stop-color: var(--teal-400, #2fd1b5); stop-opacity: 0.16; }
+  .f2 .f2-g2 { stop-color: var(--teal-400, #2fd1b5); stop-opacity: 0; }
+  .f2 .f2-h0 { stop-color: var(--lilac-300, #c9bdfb); stop-opacity: 0.3; }
+  .f2 .f2-h1 { stop-color: var(--lilac-300, #c9bdfb); stop-opacity: 0; }
+  .f2--night .f2-g0 { stop-opacity: 0.32; } .f2--night .f2-h0 { stop-opacity: 0.14; }
+  :is(.tone-mint, .tone-brand) .f2 :is(.f2-g0, .f2-g1, .f2-g2, .f2-h0, .f2-h1) { stop-color: #fff; }
+  :is(.tone-lilac) .f2 :is(.f2-h0, .f2-h1) { stop-color: #fff; }
+  @media (max-width: 700px) { .f2 .f2-link text, .f2 .f2-sub { display: none; } }
+</style>

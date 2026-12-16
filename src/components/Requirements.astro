@@ -1,0 +1,22 @@
+---
+/* A checklist card, as on Torke: a title bar with a badge, then one row per item with an icon tile. */
+interface Props { items: [string, string][]; title?: string; badge?: string }
+const { items, title = 'Requirements', badge } = Astro.props;
+---
+<div class="req reveal">
+  <div class="req__bar"><p class="req__title">{title}</p>{badge && <span class="req__badge">{badge}</span>}</div>
+  <dl>
+    {items.map(([k, v]) => <div class="req__row"><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+</div>
+<style>
+  .req { border-radius: var(--r-card); background: var(--p-card, #fff); box-shadow: var(--ring); padding: 8px 24px 12px; }
+  .req__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: 16px 0; }
+  .req__title { font-size: var(--fs-lg); font-weight: 600; color: var(--p-head); letter-spacing: -0.01em; }
+  .req__badge { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--ink-950); color: #fff; font-size: 12px; font-weight: 500; }
+  dl { margin: 0; }
+  .req__row { display: grid; grid-template-columns: 10rem 1fr; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--p-line); }
+  dt { font-weight: 500; color: var(--p-head); }
+  dd { margin: 0; color: var(--p-text); }
+  @media (max-width: 640px) { .req__row { grid-template-columns: 1fr; gap: 4px; } }
+</style>

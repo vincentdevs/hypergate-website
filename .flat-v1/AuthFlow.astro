@@ -1,0 +1,47 @@
+---
+/* Home hero: the phone signs in with native Kerberos against your own Active Directory,
+   and every intranet app on it opens with single sign-on. */
+import Frame from './flat/Frame.astro';
+import Phone from './flat/Phone.astro';
+import Mark from './flat/Mark.astro';
+import { slat } from '../../lib/flat';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string }
+const { intro = true, tone = 'paper', class: cls } = Astro.props;
+const tiles = [
+  { c: 'c-green', t: 'Intranet', tc: 'c-text' }, { c: 'c-lilac', t: 'SharePoint', tc: 'c-text' },
+  { c: 'c-ink', t: 'SAP Fiori', tc: 'c-text-l' }, { c: 'c-mist', t: 'Your apps', tc: 'c-text' },
+];
+---
+<Frame w={680} h={600} tone={tone} intro={intro} class={cls} label="Hypergate on the phone signs in with Kerberos against your own Active Directory, and the intranet apps open with single sign-on">
+  <polygon class="in grow c-green" style="--d:0" points={slat(20, 70, 640, 190)} />
+  <g class="in lift" style="--d:2">
+    <Phone x={230} y={40} w={230} h={500}>
+      <Mark x={18} y={26} s={0.6} />
+      <text x={46} y={45} class="h c-text" font-size="15">Hypergate</text>
+      <text x={18} y={102} class="h c-text" font-size="26">Your apps</text>
+      <rect x={18} y={114} width={120} height={8} class="c-bar" />
+      {tiles.map((t, i) => {
+        const tx = 18 + (i % 2) * 98, ty = 144 + Math.floor(i / 2) * 120;
+        return <g><rect x={tx} y={ty} width={88} height={88} class={t.c} />
+          {i === 0 && <Mark x={tx + 27} y={ty + 22} s={1} hex="#fff" bars="var(--green)" />}
+          <text x={tx} y={ty + 106} class="m c-text" font-size="12">{t.t}</text></g>;
+      })}
+      <rect x={18} y={402} width={174} height={46} class="c-ink" />
+      <text x={105} y={430} text-anchor="middle" class="m c-text-l" font-size="13">Single sign-on</text>
+    </Phone>
+  </g>
+  <g class="in lift" style="--d:1">
+    <rect x={10} y={300} width={190} height={170} class="c-white" />
+    <text x={28} y={338} class="h c-text" font-size="19">Active Directory</text>
+    <text x={28} y={360} class="m c-soft" font-size="12">Your own domain</text>
+    {[0, 1, 2].map((r) => <g><rect x={28} y={384 + r * 22} width={10} height={10} class="c-green" /><rect x={46} y={386 + r * 22} width={[110, 84, 96][r]} height={6} class="c-bar" /></g>)}
+  </g>
+  <g class="in lift" style="--d:3">
+    <rect x={490} y={150} width={180} height={150} class="c-lilac" />
+    <text x={508} y={188} class="h c-text" font-size="19">Kerberos</text>
+    <text x={508} y={210} class="m c-soft" font-size="12">Native, like a domain PC</text>
+    <rect x={508} y={236} width={120} height={6} class="c-bar" />
+    <rect x={508} y={252} width={90} height={6} class="c-bar" />
+    <rect x={508} y={268} width={104} height={6} class="c-bar" />
+  </g>
+</Frame>

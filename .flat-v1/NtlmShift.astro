@@ -1,0 +1,27 @@
+---
+/* NTLM is on its way out; the phone signs in to the same app with Kerberos instead. */
+import Frame from './flat/Frame.astro';
+import Phone from './flat/Phone.astro';
+import Card from './flat/Card.astro';
+import Mark from './flat/Mark.astro';
+import { slat } from '../../lib/flat';
+interface Props { labels?: boolean; tone?: 'paper' | 'night' }
+const { tone = 'paper' } = Astro.props;
+---
+<Frame w={680} h={560} tone={tone} label="The old NTLM sign-in fades out; the phone signs in to the app with Kerberos instead">
+  <polygon class="in grow c-lilac" style="--d:0" points={slat(20, 70, 640, 170)} />
+  <g class="in lift" style="--d:1">
+    <Phone x={40} y={40} w={230} h={480}>
+      <Mark x={18} y={26} s={0.6} />
+      <text x={46} y={45} class="h c-text" font-size="15">Hypergate</text>
+      <text x={18} y={110} class="h c-text" font-size="24">Intranet</text>
+      <rect x={18} y={124} width={130} height={8} class="c-bar" />
+      <rect x={18} y={156} width={174} height={120} class="c-green" />
+      <rect x={18} y={290} width={174} height={8} class="c-bar" />
+      <rect x={18} y={308} width={140} height={8} class="c-bar" />
+      <rect x={18} y={326} width={156} height={8} class="c-bar" />
+    </Phone>
+  </g>
+  <g class="in" style="--d:2"><Card x={330} y={110} w={300} h={150} title="NTLM" sub="Being phased out" c="c-mist" rows={[200, 150, 170]} fade /></g>
+  <g class="in lift" style="--d:3"><Card x={330} y={290} w={300} h={170} title="Kerberos" sub="Same app, signed in with Kerberos" c="c-green" rows={[200, 150, 170]} /></g>
+</Frame>

@@ -1,0 +1,14 @@
+---
+/* Light on the floor: a soft pool under a point, and optionally a soft band from another point to it. */
+import { iso, pts, U } from '../../../lib/iso';
+interface Props { x: number; y: number; r?: number; from?: [number, number]; w?: number }
+const { x, y, r = 3, from, w = 1.6 } = Astro.props;
+const [cx, cy] = iso(x, y, 0, U);
+let band = '';
+if (from) {
+  const [fx, fy] = from, dx = x - fx, dy = y - fy, L = Math.hypot(dx, dy) || 1, nx = (-dy / L) * w / 2, ny = (dx / L) * w / 2;
+  band = pts([iso(fx + nx, fy + ny, 0, U), iso(x + nx, y + ny, 0, U), iso(x - nx, y - ny, 0, U), iso(fx - nx, fy - ny, 0, U)]);
+}
+---
+<ellipse cx={cx.toFixed(0)} cy={cy.toFixed(0)} rx={(r * U).toFixed(0)} ry={(r * U * 0.5).toFixed(0)} fill="url(#lt-pool)" />
+{band && <polygon points={band} fill="url(#lt-beam)" filter="url(#lt-soft)" />}

@@ -1,0 +1,7 @@
+---
+/* Authenticator: one Kerberos sign-in, every business app open. */
+import Flow2D from './Flow2D.astro';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string; label?: string }
+const { tone = 'paper', class: cls } = Astro.props;
+---
+<Flow2D tone={tone} class={cls} label="One sign-in on the phone opens every intranet app" left={{ icon: "ticket", label: "One sign-in", sub: "Kerberos ticket" }} linkL="Once" title="My apps" rows={[{ icon: "apps", on: true }, { icon: "file", on: true }, { icon: "chat", on: true }, { icon: "folder", on: true }]} badge="All open" right={{ icon: "apps", label: "Every app", sub: "Intranet and SaaS", hl: true }} linkR="Opens" />

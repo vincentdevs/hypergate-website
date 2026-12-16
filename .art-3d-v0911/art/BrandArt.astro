@@ -1,0 +1,32 @@
+---
+/* Police band: the password field fades out; the certificate from the EMM signs the officer in. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Glass from './iso/Glass.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+import Window from './iso/Window.astro';
+import Ticket from './iso/Ticket.astro';
+import Sheet from './iso/Sheet.astro';
+import Lock from './iso/Lock.astro';
+import Panel from './iso/Panel.astro';
+import Tile from './iso/Tile.astro';
+import Coins from './iso/Coins.astro';
+import Building from './iso/Building.astro';
+import Chart from './iso/Chart.astro';
+import { onR, arc, rrect, slatR, iso, line, U } from '../../lib/iso';
+interface Props { tone?: 'paper' | 'night'; label?: string }
+const { tone = 'night', label = 'The officer’s phone signs in with the certificate from your EMM, with no password typed' } = Astro.props;
+const fy = 7.0, fz = 0, fd = 3.2;
+const dots = Array.from({ length: 6 }, (_, i) => onR(1.82, arc(fy + 0.45 + i * 0.42, fz + 0.4, 0.11, 0, 2 * Math.PI, 12), U));
+const seal = onR(8.6, arc(2.6, 1.1, 0.42, 0, 2 * Math.PI, 24), U);
+---
+<Scene grid={[0, 11, 0, 11]} zMax={6.9} pad={20} label={label} tone={tone}>
+  <Glass x0={0} x1={11} y0={0} y1={11} r={1.2} />
+  <g class="iso-in iso-old" style="--d:1"><Block x={1.6} y={fy} z={0} w={0.2} d={fd} h={0.8} />{dots.map((p) => <polygon points={p} class="iso-pw" />)}</g>
+  <g class="iso-in" style="--d:2"><Sheet x={8.6} y={1.4} z={0} d={2.4} h={3} tone="teal" lines={3} /><polygon points={seal} class="iso-seal" /></g>
+  <g class="iso-in" style="--d:0"><Phone x={5.2} y={3.8} d={3.4} h={6.6} rows={4} lit={2} /></g>
+</Scene>
+<style is:global>.iso-old { opacity: 0.55; } .iso--night .iso-old { opacity: 0.8; } .iso.iso .iso-pw { fill: #bdbdbd; } .iso.iso .iso-seal { fill: #fff; }</style>

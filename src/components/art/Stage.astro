@@ -1,0 +1,16 @@
+---
+/* A drawing with product UI cards beside it. The drawing always fits inside its panel; the cards sit in their own row
+   under it, so text never covers the art. */
+interface Props { scale?: number; shift?: [number, number]; class?: string }
+const { scale = 1, shift = [0, 0], class: cls } = Astro.props;
+---
+<div class:list={['stage', cls]}>
+  <div class="stage__art" style={`--s:${scale};--sx:${shift[0]}%;--sy:${shift[1]}%`}><slot /></div>
+  {Astro.slots.has('cards') && <div class="stage__cards"><slot name="cards" /></div>}
+</div>
+<style>
+  .stage { position: relative; display: grid; gap: 16px; }
+  .stage__cards { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .stage__cards :global(.ui) { position: static; max-width: none; }
+  .stage__art { transform: translate(var(--sx), var(--sy)) scale(var(--s)); transform-origin: 50% 50%; }
+</style>

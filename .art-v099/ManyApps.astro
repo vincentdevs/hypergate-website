@@ -1,0 +1,29 @@
+---
+/* Authenticator: one sign-in on the phone, and every business app opens. */
+import Scene from './iso/Scene.astro';
+import Phone from './iso/Phone.astro';
+import Glass from './iso/Glass.astro';
+import Server from './iso/Server.astro';
+import Block from './iso/Block.astro';
+import Cabinet from './iso/Cabinet.astro';
+import HgBlock from './iso/HgBlock.astro';
+import Window from './iso/Window.astro';
+import Ticket from './iso/Ticket.astro';
+import Sheet from './iso/Sheet.astro';
+import Lock from './iso/Lock.astro';
+import Panel from './iso/Panel.astro';
+import Tile from './iso/Tile.astro';
+import Coins from './iso/Coins.astro';
+import Building from './iso/Building.astro';
+import Chart from './iso/Chart.astro';
+import { onR, arc, rrect, slatR, iso, line, U } from '../../lib/iso';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night'; class?: string }
+const { intro = false, tone = 'paper', class: cls } = Astro.props;
+---
+<Scene center={[71, 91]} grid={[0, 10, 0, 10]} zMax={7.6} pad={24} label="One sign-in on the phone opens every intranet app" intro={intro} tone={tone} class={cls}>
+  <Glass x0={1.8} x1={9.0} y0={-0.6} y1={8.8} />
+  <g class="iso-in" style="--d:1"><Window x={4.6} y={1.0} z={5.0} d={3.6} h={2.6} kind="list" /></g>
+  <g class="iso-in" style="--d:2"><Window x={6.4} y={-0.4} z={2.6} d={3.6} h={2.6} kind="grid" lit hl={1} /></g>
+  <g class="iso-in" style="--d:3"><Window x={8.2} y={-1.8} z={0.2} d={3.6} h={2.6} kind="list" hl={2} /></g>
+  <g class="iso-in" style="--d:0"><Phone x={2.4} y={5.2} d={3.2} h={6.4} rows={4} lit={0} /></g>
+</Scene>

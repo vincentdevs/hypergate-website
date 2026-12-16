@@ -1,0 +1,15 @@
+---
+/* A square card with a title, a short line and placeholder rows. dots puts a small green square before each row. */
+interface Props { x: number; y: number; w: number; h: number; title: string; sub?: string; c?: string; rows?: number[]; dots?: boolean; dark?: boolean; fade?: boolean }
+const { x, y, w, h, title, sub, c = 'c-white', rows = [], dots = false, dark = false, fade = false } = Astro.props;
+const top = sub ? 84 : 62;
+---
+<g transform={`translate(${x} ${y})`} opacity={fade ? 0.7 : 1}>
+  <rect width={w} height={h} class={c} />
+  <text x={18} y={38} class:list={['h', dark ? 'c-text-l' : 'c-text']} font-size="19">{title}</text>
+  {sub && <text x={18} y={60} class:list={['m', dark ? 'c-bar-l' : 'c-soft']} font-size="12" style={dark ? 'fill:rgba(255,255,255,.7)' : ''}>{sub}</text>}
+  {rows.map((rw, i) => <g>
+    {dots && <rect x={18} y={top + i * 22 - 2} width={10} height={10} class="c-green" />}
+    <rect x={dots ? 36 : 18} y={top + i * 22} width={rw} height={6} class={dark ? 'c-bar-l' : 'c-bar'} />
+  </g>)}
+</g>

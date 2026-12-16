@@ -1,0 +1,34 @@
+---
+/* One sign-in on the phone opens every intranet app. */
+import Frame from './flat/Frame.astro';
+import Phone from './flat/Phone.astro';
+import Mark from './flat/Mark.astro';
+import { slat } from '../../lib/flat';
+interface Props { intro?: boolean; labels?: boolean; tone?: 'paper' | 'night' }
+const { intro = false, tone = 'paper' } = Astro.props;
+const apps = [
+  { t: 'Intranet', c: 'c-green', tc: 'c-text' }, { t: 'SharePoint', c: 'c-white', tc: 'c-text' },
+  { t: 'SAP Fiori', c: 'c-lilac', tc: 'c-text' }, { t: 'Your apps', c: 'c-white', tc: 'c-text' },
+];
+---
+<Frame w={680} h={560} tone={tone} intro={intro} label="One sign-in on the phone opens every intranet app">
+  <polygon class="in grow c-lilac" style="--d:0" points={slat(40, 60, 620, 170)} />
+  <g class="in lift" style="--d:1">
+    <Phone x={40} y={40} w={230} h={480}>
+      <rect width={210} height={460} rx={17} class="c-green" />
+      <Mark x={73} y={110} s={1.9} hex="#fff" bars="var(--green)" />
+      <text x={105} y={236} text-anchor="middle" class="h c-text" font-size="22">Hypergate</text>
+      <text x={105} y={258} text-anchor="middle" class="m c-text" font-size="13">Authenticator</text>
+      <rect x={18} y={368} width={174} height={46} class="c-ink" />
+      <text x={105} y={396} text-anchor="middle" class="m c-text-l" font-size="13">One sign-in</text>
+    </Phone>
+  </g>
+  {apps.map((a, i) => {
+    const x = 330 + (i % 2) * 170, y = 110 + Math.floor(i / 2) * 170;
+    return <g class="in lift" style={`--d:${2 + i}`}>
+      <rect x={x} y={y} width={150} height={150} class={a.c} />
+      <rect x={x + 18} y={y + 18} width={28} height={28} class={a.c === 'c-white' ? 'c-lilac' : 'c-white'} />
+      <text x={x + 18} y={y + 128} class:list={['h', a.tc]} font-size="18">{a.t}</text>
+    </g>;
+  })}
+</Frame>

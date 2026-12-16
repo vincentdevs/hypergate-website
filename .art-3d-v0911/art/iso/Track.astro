@@ -1,0 +1,26 @@
+---
+/* A lane set into the plate between two objects. It runs from the centre of one footprint to the centre of the next,
+   so its ends always sit under the middle of each object. Draws in once as the scene appears. */
+import { iso, pts, line, U } from '../../../lib/iso';
+interface Props { points: [number, number][]; w?: number; order?: number; muted?: boolean }
+const { points, w = 0.5, order = 0, muted = false } = Astro.props;
+const h = w / 2;
+const segs = points.slice(1).map((b, i) => {
+  const a = points[i];
+  const [x0, x1] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])], [y0, y1] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
+  const q = a[1] === b[1] ? [[x0 - h, y0 - h], [x1 + h, y0 - h], [x1 + h, y0 + h], [x0 - h, y0 + h]] : [[x0 - h, y0 - h], [x0 + h, y0 - h], [x0 + h, y1 + h], [x0 - h, y1 + h]];
+  return pts(q.map(([x, y]) => iso(x, y, 0, U)));
+});
+const d = line(points.map(([x, y]) => iso(x, y, 0, U)));
+---
+<g class:list={['iso-track', { muted }]} style={`--o:${order}`}>
+  {segs.map((s) => <polygon points={s} class="iso-track__lane" />)}
+  <path d={d} class="iso-track__line iso-draw" pathLength="1" style={`--o:${order}`} />
+</g>
+<style is:global>
+  .iso-track__lane { fill: rgba(46, 196, 177, 0.16); stroke: none; }
+  .iso-track__line { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: square; }
+  .iso-track.muted .iso-track__lane { fill: rgba(128, 128, 128, 0.12); }
+  .iso-track.muted .iso-track__line { stroke: #8a8a8a; stroke-dasharray: 6 8; }
+  .iso--night .iso-track__lane { fill: rgba(46, 196, 177, 0.14); }
+</style>

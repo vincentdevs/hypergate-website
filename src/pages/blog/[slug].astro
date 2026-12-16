@@ -1,0 +1,119 @@
+---
+/* One blog article in the site's design. The text is the live article from hypergate.com/blog, copied as is;
+   the cover is the same Gatework cover the blog index and home page use. */
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/brand/Cover.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import Arrow from '../../components/Arrow.astro';
+import { POSTS } from '../../data/posts';
+import ARTICLES from '../../data/articles.json';
+export function getStaticPaths() {
+  // WordPress build: two token templates instead of the articles. The theme renders every post with the first
+  // and every other WordPress page (privacy policy, events and so on) with the second.
+  if (import.meta.env.PUBLIC_WP === '1') return [{ params: { slug: '__wp-single' } }, { params: { slug: '__wp-page' } }];
+  return POSTS.map((p) => ({ params: { slug: p.slug } }));
+}
+const { slug } = Astro.params;
+const WPT = slug === '__wp-single' ? 'single' : slug === '__wp-page' ? 'page' : '';
+const post = WPT ? { ...POSTS[0], topic: '%%TOPIC%%', date: '%%DATE_ISO%%' } as any : POSTS.find((p) => p.slug === slug)!;
+const a = WPT
+  ? { title: '%%TITLE%%', description: '%%DESC%%', author: '%%AUTHOR%%', minutes: '%%MINUTES%%' as any, html: '%%CONTENT%%' }
+  : (ARTICLES as Record<string, { title: string; description: string; author: string; minutes: number; html: string }>)[slug!];
+const tone = (t: string) => (t === 'Files' ? 'mint' : t === 'Authenticator' ? 'night' : 'brand') as 'mint' | 'night' | 'brand';
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const more = WPT ? [] : POSTS.filter((p) => p.slug !== slug && p.topic === post.topic).concat(POSTS.filter((p) => p.slug !== slug && p.topic !== post.topic)).slice(0, 3);
+---
+<Base title={a.title} description={a.description || post.title} canonical={WPT ? '%%URL%%' : undefined}>
+  <article>
+    <header class="panel tone-night art-top">
+      <div class="container art-top__grid">
+        <div class="art-top__copy">
+          {WPT !== 'page' && <a class="art-back" href="/blog/"><Arrow class="art-back__ic" />All articles</a>}
+          {WPT !== 'page' && <p class="art-topic">{post.topic}</p>}
+          <h1 class="art-title">{a.title}</h1>
+          {WPT === 'single' ? <p class="art-meta"><Fragment set:html="%%AUTHOR_HTML%%" /><time datetime="%%DATE_ISO%%">%%DATE%%</time><span>%%MINUTES%% min read</span></p>
+            : !WPT && <p class="art-meta">{a.author && <span>{a.author}</span>}<time datetime={post.date}>{fmt(post.date)}</time><span>{a.minutes} min read</span></p>}
+        </div>
+        {WPT === 'single' ? <div class="art-top__cover"><Fragment set:html="%%COVER%%" /></div>
+          : !WPT && <div class="art-top__cover"><Cover title={post.title} topic={post.topic} tone={tone(post.topic) === 'night' ? 'brand' : tone(post.topic)} shape={post.shape} /></div>}
+      </div>
+    </header>
+    <section class="panel tone-paper art-body">
+      <div class="prose" set:html={a.html} />
+    </section>
+  </article>
+  {WPT && <Fragment set:html="<!--HG:MORE-->" />}
+  <section class="panel tone-paper art-more" aria-labelledby="more-title">
+    <div class="container">
+      <div class="art-more__head"><h2 id="more-title" class="h-2">More articles</h2><a class="art-more__all" href="/blog/">All articles<Arrow /></a></div>
+      <ul class="art-more__list" role="list">
+        {WPT ? <Fragment set:html={`<!--HG:CARDS:3-->`} /> : null}
+        {WPT ? <li><a class="art-card" href="%%HREF%%"><Fragment set:html="%%COVER%%" /><span class="art-card__meta">%%TOPIC%% · <time datetime="%%DATE_ISO%%">%%DATE%%</time></span></a></li> : null}
+        {WPT ? <Fragment set:html="<!--/HG:CARDS-->" /> : null}
+        {more.map((p) => (
+          <li><a class="art-card" href={p.href}><Cover title={p.title} topic={p.topic} tone={tone(p.topic)} shape={p.shape} /><span class="art-card__meta">{p.topic} · <time datetime={p.date}>{fmt(p.date)}</time></span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  {WPT && <Fragment set:html="<!--/HG:MORE-->" />}
+  <CtaBig />
+</Base>
+<style>
+  .art-top { padding: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) var(--panel-pad-x); }
+  .art-top__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 1rem + 4vw, 5rem); align-items: center; }
+  .art-top__copy { display: grid; gap: var(--s-4); justify-items: start; }
+  .art-back { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-small); color: rgba(255, 255, 255, 0.72); }
+  .art-back:hover { color: #fff; }
+  .art-back :global(svg) { transform: scaleX(-1); }
+  .art-topic { font-size: var(--fs-label); font-weight: 600; color: var(--teal-300); }
+  .art-title { font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.025em; color: #fff; text-wrap: balance; }
+  .art-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; color: rgba(255, 255, 255, 0.7); font-size: var(--fs-small); }
+  .art-top__cover :global(.cover) { box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7); }
+  @media (max-width: 900px) { .art-top__grid { grid-template-columns: 1fr; } }
+
+  .art-body { padding: clamp(3rem, 2rem + 4vw, 6rem) var(--panel-pad-x); }
+  .art-more { padding: 0 var(--panel-pad-x) clamp(4rem, 3rem + 3vw, 6rem); }
+  .art-more__head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: var(--s-6); }
+  .art-more__all { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
+  .art-more__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+  .art-card { display: grid; gap: 12px; }
+  .art-card__meta { font-size: var(--fs-small); color: var(--ink-600, #4d5a58); }
+  @media (max-width: 900px) { .art-more__list { grid-template-columns: 1fr; } }
+</style>
+
+<style is:global>
+  .prose { max-width: 46rem; margin-inline: auto; font-size: 1.125rem; line-height: 1.7; color: var(--ink-800, #26302e); }
+  .prose :is(p, ul, ol, table, figure, aside, pre, blockquote, svg) { margin: 0 0 1.15em; }
+  .prose :is(h2, h3, h4) { margin-bottom: 0.5em; }
+  .prose aside :is(p, ul):last-child { margin-bottom: 0; }
+  .prose h2 { font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem); line-height: 1.2; letter-spacing: -0.02em; margin-top: 2.2em; color: var(--ink-950); }
+  .prose h3 { font-size: 1.35rem; line-height: 1.3; margin-top: 1.8em; color: var(--ink-950); }
+  .prose h4 { font-size: 1.1rem; margin-top: 1.5em; color: var(--ink-950); }
+  .prose strong { color: var(--ink-950); font-weight: 650; }
+  .prose a { color: var(--teal-700); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .prose a:hover { color: var(--teal-900, #0a4a43); }
+  .prose ul, .prose ol { padding-left: 1.3em; display: grid; gap: 0.5em; }
+  .prose ul { list-style: disc; } .prose ol { list-style: decimal; }
+  .prose li::marker { color: var(--teal-500); }
+  .prose aside.callout { padding: 1.4rem 1.6rem; border-radius: var(--r-card); background: var(--mint, #e6f7f4); }
+  .prose aside.callout > * + * { margin-top: 0.8em; }
+  .prose aside.callout ul { font-size: 1.05rem; }
+  .prose hr { border: 0; height: 0; margin-block: 2.5em; }
+  .prose code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.88em; background: #eef2f1; padding: 0.15em 0.4em; border-radius: 6px; }
+  .prose pre { background: #0f1312; color: #e6edeb; padding: 1.25rem 1.4rem; border-radius: var(--r-card); overflow-x: auto; font-size: 0.9rem; line-height: 1.6; }
+  .prose pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.98rem; border-radius: var(--r-card); overflow: hidden; box-shadow: 0 1px 2px rgba(10, 24, 22, 0.06), 0 14px 36px -10px rgba(10, 24, 22, 0.18); display: block; overflow-x: auto; }
+  .prose th, .prose td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; background: #fff; }
+  .prose th { background: var(--ink-950); color: #fff; font-weight: 600; }
+  .prose tr:nth-child(even) td { background: #f6f8f7; }
+  .prose figure { margin-inline: 0; }
+  .prose img, .prose svg { max-width: 100%; height: auto; border-radius: var(--r-media); }
+  .prose figcaption { font-size: 0.9rem; color: var(--ink-600, #4d5a58); margin-top: 0.6em; }
+  .prose blockquote { padding-left: 1.2rem; border-left: 3px solid var(--teal-500); font-size: 1.2rem; color: var(--ink-950); }
+
+  .prose :is(p, ul, ol, table, figure, aside, pre, blockquote, svg) { margin: 0 0 1.15em; }
+  .prose :is(h2, h3, h4) { margin-bottom: 0.5em; }
+  .prose aside :is(p, ul):last-child { margin-bottom: 0; }
+  .prose li > p { margin: 0; }
+</style>

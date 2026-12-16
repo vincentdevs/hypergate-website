@@ -1,0 +1,10 @@
+---
+/* A flat shape standing upright and facing right, with a little depth: any outline (shield, card, pediment).
+   `shape` is a list of [y, z] points on the plane x = X; `t` is the thickness behind it. */
+import { onR, U } from '../../../lib/iso';
+interface Props { X: number; shape: [number, number][]; t?: number; tone?: 'paper' | 'teal' }
+const { X, shape, t = 0.22, tone = 'paper' } = Astro.props;
+const steps = Math.max(8, Math.ceil(t * 40));
+const back = Array.from({ length: steps }, (_, i) => onR(X - t + (t * i) / steps, shape, U));
+---
+{back.map((p) => <polygon points={p} class={`iso-${tone} l`} />)}<polygon points={onR(X, shape, U)} class={`iso-${tone} r`} />

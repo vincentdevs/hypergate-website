@@ -1,0 +1,15 @@
+---
+/* Section heading: two-tone (the <em> part in the panel's quieter tone). Optional eyebrow above. */
+import SlatGlyph from './art/SlatGlyph.astro';
+interface Props { id?: string; size?: 'display' | 'h1' | 'h2'; class?: string; eyebrow?: string }
+const { id, size = 'h1', class: cls, eyebrow } = Astro.props;
+---
+{eyebrow && <p class="eyebrow t__eyebrow">{eyebrow}</p>}
+<h2 id={id} class:list={['t', `t--${size}`, 'reveal', cls]}><slot /></h2>
+<style>
+  .t { max-width: 18ch; }
+  .t--display { font-size: var(--fs-display); line-height: 1.1; letter-spacing: var(--ls-tight); }
+  .t--h1 { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.1; letter-spacing: var(--ls-tight); }
+  .t--h2 { font-size: var(--fs-h2); line-height: 1.15; letter-spacing: -0.025em; }
+  .t__eyebrow { margin-bottom: var(--s-4); }
+</style>

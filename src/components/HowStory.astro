@@ -1,0 +1,76 @@
+---
+/* How Hypergate Authenticator signs a phone in, as a flat 2D diagram. Every line matches what hypergate.com
+   states today: a managed app on the phone, set up through your EMM, native Kerberos straight to your own
+   domain controllers with no new servers or middleware, and single sign-on to your apps. */
+import { type IconName } from './IconTile.astro';
+import HowArt from './art/HowArt.astro';
+interface Node { icon: IconName; title: string; text: string; key?: boolean }
+const EMM: Node = { icon: 'settings', title: 'Your EMM', text: 'Rolls out Hypergate Authenticator as a managed app and holds its configuration.' };
+const APP: Node = { icon: 'phone', title: 'Hypergate Authenticator', text: 'A managed app on the phone. It uses native Kerberos, like your domain-joined Windows PCs.', key: true };
+const DC: Node = { icon: 'server', title: 'Your domain controllers', text: 'Hypergate talks to your existing domain controllers directly. No new servers, no middleware.' };
+const APPS: Node = { icon: 'apps', title: 'Your business apps', text: 'Users get single sign-on to intranet and business apps, from your own Active Directory.' };
+interface Props { id?: string }
+const { id } = Astro.props;
+---
+<section class="hs panel tone-paper" id={id} aria-labelledby="hs-title">
+  <div class="container hs__wrap">
+    <h2 id="hs-title" class="h-1 reveal">How a phone signs in to your intranet</h2>
+    <div class="flow" role="list" aria-label="How Hypergate Authenticator works">
+      {[['emm', EMM], ['app', APP], ['dc', DC], ['apps', APPS]].map(([k, n]) => {
+        const node = n as Node;
+        return (
+          <div role="listitem" class:list={['flow__node', `flow__node--${k}`, { 'flow__node--key': node.key }]}>
+            <div class="flow__art"><HowArt kind={k as 'emm' | 'app' | 'dc' | 'apps'} /></div>
+            <h3 class="flow__t">{node.title}</h3>
+            <p class="flow__d">{node.text}</p>
+          </div>
+        );
+      })}
+      <div class="flow__link flow__link--a" aria-hidden="true"><span>Configures</span></div>
+      <div class="flow__link flow__link--b" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50 H24 V25 H100 M24 50 V75 H100" /></svg>
+        <span class="flow__lab flow__lab--top">Kerberos</span>
+        <span class="flow__lab flow__lab--bot">Single sign-on</span>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .hs { background: #f1f4f3; }
+  .hs__wrap { display: grid; gap: var(--s-7); }
+  /* Five columns: EMM, link, Hypergate, link, then domain controllers above business apps. Rows are equal, so
+     the link lines meet each card at its exact vertical middle. */
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 8vw, 130px) minmax(0, 1fr) clamp(140px, 12vw, 180px) minmax(0, 1fr); grid-template-rows: 1fr 1fr; row-gap: 0; align-items: center; }
+  .flow__node { display: grid; gap: var(--s-2); align-content: start; padding: clamp(22px, 2.2vw, 32px); border-radius: 24px; background: #fff; box-shadow: 0 1px 2px rgba(10, 24, 22, 0.06), 0 18px 44px -12px rgba(10, 24, 22, 0.2); }
+  .flow__art { display: grid; place-items: center; height: 120px; margin: -4px 0 var(--s-3); border-radius: 16px; background: radial-gradient(120% 120% at 30% 20%, #2a2a2a 0%, #141414 70%); }
+  .flow__art :global(.iso) { width: auto; height: 92px; max-height: 92px; }
+  .flow__node--dc .flow__art, .flow__node--apps .flow__art { height: 96px; }
+  .flow__node--dc .flow__art :global(.iso), .flow__node--apps .flow__art :global(.iso) { height: 72px; }
+  .flow__node--emm { grid-column: 1; grid-row: 1 / 3; }
+  .flow__node--app { grid-column: 3; grid-row: 1 / 3; }
+  .flow__node--dc { grid-column: 5; grid-row: 1; }
+  .flow__node--apps { grid-column: 5; grid-row: 2; }
+  .flow__node--dc, .flow__node--apps { align-self: stretch; margin: 10px 0; }
+  .flow__node--key { background: var(--green); color: var(--ink-950); }
+  .flow__node--key .flow__art { background: radial-gradient(120% 120% at 30% 20%, #1d3b37 0%, #0d1917 70%); }
+  .flow__node--key .flow__d { color: var(--teal-950); }
+  .flow__t { font-family: 'Inter Tight', var(--font-sans); font-weight: 700; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .flow__d { color: var(--p-text); font-size: 1rem; line-height: 1.5; }
+  .flow__link { position: relative; align-self: stretch; }
+  .flow__link--a { grid-column: 2; grid-row: 1 / 3; }
+  .flow__link--a::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--green); translate: 0 -1px; }
+  .flow__link--b { grid-column: 4; grid-row: 1 / 3; }
+  .flow__link svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .flow__link path { fill: none; stroke: var(--green); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .flow__link span { position: absolute; left: 50%; font-size: 0.875rem; font-weight: 600; color: var(--teal-700); white-space: nowrap; translate: -50% -100%; padding-bottom: 8px; }
+  .flow__link--a span { top: 50%; }
+  .flow__lab--top { top: 25%; left: 62% !important; }
+  .flow__lab--bot { top: 75%; left: 62% !important; }
+  @media (max-width: 1000px) {
+    .flow { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 0; }
+    .flow__node--emm, .flow__node--app, .flow__node--dc, .flow__node--apps { grid-column: 1; grid-row: auto; }
+    .flow__link { display: none; }
+    .flow__node + .flow__node { margin-top: 36px; position: relative; }
+    .flow__node + .flow__node::before { content: ''; position: absolute; left: 50%; top: -36px; height: 36px; border-left: 2px solid var(--green); }
+  }
+</style>

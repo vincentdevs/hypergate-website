@@ -1,0 +1,71 @@
+---
+/* The Gate field: Hypergate's own graphic motif. The mark is a hexagon filled with slanted slats; the field is those
+   same slats repeated edge to edge, and the mark appears inside it, built from the field, in brand teal.
+   Slats keep the logo's proportions (width 6.3, rise 3.5, thickness 3.5). Computed at build time, plain SVG. */
+import { SHAPES, type ShapeName } from '../../lib/shapes';
+interface Props { assemble?: boolean; crop?: boolean; shape?: ShapeName; fit?: 'slice' | 'meet'; w?: number; h?: number; cx?: number; cy?: number; r?: number; s?: number; class?: string; label?: string; tone?: 'night' | 'paper' }
+const { assemble = false, crop = false, shape = 'mark', fit = 'slice', w = 1400, h = 760, cx = 1050, cy = 380, r = 300, s = 5.2, class: cls, label, tone = 'night' } = Astro.props;
+const sw = 6.3 * s, rise = 3.5 * s, th = 3.5 * s;
+const px = sw + 1.6 * s, py = th * 2;
+const cols = Math.ceil(w / px) + 1, rows = Math.ceil(h / py) + 2;
+// Pointy-top hexagon test, same orientation as the mark.
+const inHex = (x: number, y: number) => {
+  const dx = Math.abs(x - cx) / r, dy = Math.abs(y - cy) / r;
+  return dx <= 0.866 && dy <= 1 - dx * 0.577;
+};
+type Cell = { x: number; y: number; k: 'off' | 'in' | 'lit'; d: number };
+const cells: Cell[] = [];
+for (let i = 0; i < cols; i++) for (let j = -1; j < rows; j++) {
+  const x = i * px, y = j * py;
+  const mx = x + sw / 2, my = y + rise / 2 + th / 2;
+  let k: Cell['k'] = 'off';
+  if (shape !== 'mark') k = SHAPES[shape]((mx - cx) / r, (my - cy) / r);
+  else if (inHex(mx, my)) {
+    const u = (mx - cx) / r, v = (my - cy) / r;
+    const band = u < -0.29 ? 0 : u > 0.29 ? 2 : 1;
+    k = band !== 1 || Math.abs(v) < 0.22 ? 'lit' : 'in';
+  }
+  cells.push({ x, y, k, d: Math.round(((mx - (cx - r)) / (2 * r)) * 12) });
+}
+// crop: fit the viewBox tightly around the drawn figure, so its edges can be aligned to other content.
+const on = cells.filter((c) => c.k !== 'off');
+const vb = crop && on.length
+  ? (() => { const x0 = Math.min(...on.map((c) => c.x)), y0 = Math.min(...on.map((c) => c.y)); const x1 = Math.max(...on.map((c) => c.x)) + sw, y1 = Math.max(...on.map((c) => c.y)) + rise + th; return `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}`; })()
+  : `0 0 ${w} ${h}`;
+const slat = `0,${rise} ${sw.toFixed(1)},0 ${sw.toFixed(1)},${th} 0,${(rise + th).toFixed(1)}`;
+const id = `sl${Math.round(cx + cy + r + w + s * 100)}`;
+---
+<svg class:list={['gf', `gf--${tone}`, { 'gf--assemble': assemble }, cls]} viewBox={vb} preserveAspectRatio={crop ? "xMaxYMax meet" : fit === "meet" ? "xMidYMid meet" : "xMaxYMid slice"} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <defs><polygon id={id} points={slat} /></defs>
+  {(crop ? on : cells).map((c) => <use href={`#${id}`} x={c.x.toFixed(0)} y={c.y.toFixed(0)} class={`gf-${c.k}`} style={c.k !== 'off' ? `--d:${Math.max(0, c.d)}` : undefined} />)}
+</svg>
+<style>
+  .gf { display: block; width: 100%; height: 100%; view-timeline: --gf block; }
+  .gf--night .gf-off { fill: rgba(116, 224, 208, 0.055); }
+  .gf--night .gf-in { fill: rgba(0, 178, 159, 0.22); }
+  .gf--night .gf-lit { fill: var(--accent); }
+  .gf--paper .gf-off { fill: rgba(7, 26, 24, 0.045); }
+  .gf--paper .gf-in { fill: rgba(0, 150, 134, 0.18); }
+  .gf--paper .gf-lit { fill: var(--teal-500); }
+  /* Signature interaction: a slat lights up under the pointer and fades back slowly, leaving a short trail. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gf use { transition: fill 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .gf use:hover { transition: fill 0s; }
+    .gf--night .gf-off:hover, .gf--night .gf-in:hover { fill: rgba(116, 224, 208, 0.7); }
+    .gf--night .gf-lit:hover { fill: #fff; }
+    .gf--paper use:hover { fill: var(--teal-400); }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .gf-lit { animation-name: gf-on; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --gf; animation-range-start: calc(entry 30% + var(--d) * 2.5%); animation-range-end: calc(entry 60% + var(--d) * 2.5%); }
+    }
+  }
+  /* Assemble: as the figure scrolls into view its slats slide in along the slat angle, column by column, and lock into the mark. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .gf--assemble use { transform-box: fill-box; animation-name: gf-in; animation-duration: auto; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); animation-fill-mode: both; animation-timeline: --gf; animation-range-start: calc(entry 10% + var(--d, 0) * 2%); animation-range-end: calc(cover 35% + var(--d, 0) * 2%); }
+    }
+  }
+  @keyframes gf-in { from { opacity: 0; transform: translate(-90px, 50px); } }
+  @keyframes gf-on { from { fill: rgba(0, 178, 159, 0.22); } }
+</style>

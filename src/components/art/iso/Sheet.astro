@@ -1,0 +1,14 @@
+---
+/* A document standing upright, facing right, with a folded corner and text lines. */
+import { onR, slatR, U } from '../../../lib/iso';
+import Panel from './Panel.astro';
+interface Props { x: number; y: number; z?: number; d?: number; h?: number; tone?: 'paper' | 'teal'; lines?: number }
+const { x, y, z = 0, d = 1.6, h = 2.1, tone = 'paper', lines = 4 } = Astro.props;
+const X = x, k = 0.42;
+const shape: [number, number][] = [[y, z], [y + d, z], [y + d, z + h - k], [y + d - k, z + h], [y, z + h]];
+const fold = onR(X + 0.001, [[y + d - k, z + h], [y + d - k, z + h - k], [y + d, z + h - k]], U);
+const ls = Array.from({ length: lines }, (_, i) => slatR(X + 0.002, y + 0.25, y + d - 0.25 - (i === lines - 1 ? 0.5 : (i % 2) * 0.2), z + h - 0.75 - i * 0.32, 0.1, U));
+---
+<Panel X={X} shape={shape} t={0.08} tone={tone} /><polygon points={fold} class={`iso-${tone} l`} />
+{ls.map((p) => <polygon points={p} class={tone === 'teal' ? 'iso-sheet-l on' : 'iso-sheet-l'} />)}
+<style is:global>.iso.iso .iso-sheet-l { fill: rgba(0, 0, 0, 0.16); } .iso--night.iso--night .iso-sheet-l { fill: rgba(255, 255, 255, 0.22); } .iso.iso .iso-sheet-l.on { fill: rgba(255, 255, 255, 0.8); }</style>

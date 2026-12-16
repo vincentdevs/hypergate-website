@@ -1,0 +1,16 @@
+---
+/* A padlock: teal body with a keyhole, shackle above. Stands facing right. */
+import Block from './Block.astro';
+import { arc, onR, iso, line, U } from '../../../lib/iso';
+interface Props { x: number; y: number; z?: number; s?: number }
+const { x, y, z = 0, s = 1.6 } = Astro.props;
+const w = s * 0.6, h = s * 0.85, X = x + w, cy = y + s / 2;
+const sh = arc(cy, z + h, s * 0.3, Math.PI, 0, 20).map(([yy, zz]) => [yy, zz] as [number, number]);
+const shPath = line([...[[cy - s * 0.3, z + h - 0.05]], ...sh.map(([yy, zz]) => [yy, zz + s * 0.25]), [cy + s * 0.3, z + h - 0.05]].map(([yy, zz]) => iso(x + w / 2, yy, zz, U)));
+const hole = onR(X + 0.001, [...arc(cy, z + h * 0.6, s * 0.09, 0, 2 * Math.PI, 16)], U);
+const slot = onR(X + 0.001, [[cy - s * 0.04, z + h * 0.6], [cy + s * 0.04, z + h * 0.6], [cy + s * 0.04, z + h * 0.3], [cy - s * 0.04, z + h * 0.3]], U);
+---
+<path d={shPath} class="iso-shackle" style={`stroke-width:${(s * 7).toFixed(1)}`} />
+<Block x={x} y={y} z={z} w={w} d={s} h={h} tone="teal" />
+<polygon points={hole} class="iso-hole" /><polygon points={slot} class="iso-hole" />
+<style is:global>.iso .iso-shackle { fill: none; stroke: #cfcfcf; stroke-linecap: round; } .iso--night .iso-shackle { stroke: #5a5a5a; } .iso.iso .iso-hole { fill: #06463e; }</style>

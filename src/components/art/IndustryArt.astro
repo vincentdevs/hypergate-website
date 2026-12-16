@@ -1,0 +1,12 @@
+---
+/* Industry heroes: one 2D scene per industry, each with the phone that signs in. */
+import Flow2D from './Flow2D.astro';
+interface Props { short: string; needs?: string[]; tone?: 'paper' | 'night' | 'brand' }
+const { short, tone: t = 'night' } = Astro.props;
+const tone = t === 'night' ? 'night' : 'paper';
+const k = short.toLowerCase();
+---
+{k === 'government' && <Flow2D tone={tone} label="A civil servant’s phone signs in to the agency’s own systems" left={{ icon: 'building', label: 'Your agency', sub: 'Own infrastructure' }} linkL="Kerberos" title="Intranet" rows={[{ icon: 'file' }, { icon: 'apps', on: true }, { icon: 'users' }, { icon: 'folder' }]} right={{ icon: 'server', label: 'Domain controllers', sub: 'On premises' }} linkR="Direct" />}
+{k === 'police' && <Flow2D tone={tone} label="The officer’s phone signs in with the identity they already have" left={{ icon: 'idcard', label: 'Their identity', sub: 'Already in AD' }} linkL="Kerberos" title="Case system" rows={[{ icon: 'file', on: true }, { icon: 'apps' }, { icon: 'folder' }, { icon: 'chat' }]} right={{ icon: 'apps', label: 'Police apps', sub: 'Intranet and cases', hl: true }} linkR="Opens" />}
+{k === 'finance' && <Flow2D tone={tone} label="The banker’s phone opens in-house apps, with data kept on premises" left={{ icon: 'lock', label: 'On premises', sub: 'Data stays in-house' }} linkL="Kerberos" title="In-house apps" rows={[{ icon: 'chart', on: true }, { icon: 'file' }, { icon: 'apps' }, { icon: 'chat' }]} right={{ icon: 'apps', label: 'In-house apps', sub: 'Single sign-on', hl: true }} linkR="Opens" />}
+{k === 'insurance' && <Flow2D tone={tone} label="The agent’s phone opens files from the insurer’s own share" left={{ icon: 'shield', label: 'Own infrastructure', sub: 'Privacy first' }} linkL="Kerberos" title="Files" rows={[{ icon: 'folder' }, { icon: 'file', on: true }, { icon: 'file' }, { icon: 'apps' }]} right={{ icon: 'folder', label: 'File shares', sub: 'With their rights', hl: true }} linkR="Opens" />}

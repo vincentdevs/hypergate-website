@@ -1,0 +1,31 @@
+---
+/* Feature cards, v6: icon tile, title, one or two sentences, optional link pinned to the bottom (Torke card). */
+import IconTile, { type IconName } from './IconTile.astro';
+import Arrow from './Arrow.astro';
+interface Item { title: string; text: string; icon?: IconName; href?: string; link?: string }
+interface Props { items: Item[]; columns?: 2 | 3 | 4 }
+const { items, columns = 3 } = Astro.props;
+---
+<ul class="fc" role="list" style={`--cols:${columns}`}>
+  {items.map((f) => (
+    <li class="fc__card reveal">
+      {f.icon && <IconTile name={f.icon} />}
+      <h3 class="fc__title">{f.title}</h3>
+      <p class="fc__text">{f.text}</p>
+      {f.href && <a class="fc__link" href={f.href}>{f.link ?? 'Learn more'}<Arrow /></a>}
+    </li>
+  ))}
+</ul>
+<style>
+  /* Features as flat cards: icon tile, title, one sentence. Same corner and padding everywhere, no outline. */
+  .fc { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; }
+  .fc__card { display: grid; align-content: start; gap: var(--s-3); padding: var(--card-pad); border-radius: var(--r-card); background: var(--p-card); }
+  .fc__card :global(.tile) { margin-bottom: var(--s-3); }
+  .fc__title { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.02em; }
+  .fc__text { color: var(--p-text); max-width: 34ch; }
+  .fc__link { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s-2); font-size: var(--fs-small); font-weight: 500; color: var(--p-head); }
+  .fc__link :global(.arrow) { transition: transform 150ms ease-out; }
+  .fc__link:hover :global(.arrow) { transform: translateX(3px); }
+  @media (max-width: 1100px) { .fc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .fc { grid-template-columns: 1fr; } }
+</style>

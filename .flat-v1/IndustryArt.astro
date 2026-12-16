@@ -1,0 +1,33 @@
+---
+/* Industry hero: the phone with the intranet open, and a card naming what matters in this industry
+   (the titles come from the industry's own facts). */
+import Frame from './flat/Frame.astro';
+import Phone from './flat/Phone.astro';
+import Mark from './flat/Mark.astro';
+import { slat } from '../../lib/flat';
+interface Props { short: string; needs: string[]; tone?: 'paper' | 'night' | 'brand' }
+const { short, needs, tone = 'night' } = Astro.props;
+---
+<Frame w={680} h={580} tone={tone} label={`Hypergate on the phone for ${short.toLowerCase()}`}>
+  <polygon class={`in grow ${tone === 'brand' ? 'c-ink' : 'c-green'}`} style="--d:0" points={slat(20, 80, 640, 170)} />
+  <g class="in lift" style="--d:1">
+    <Phone x={60} y={40} w={230} h={490}>
+      <Mark x={18} y={26} s={0.6} />
+      <text x={46} y={45} class="h c-text" font-size="15">Hypergate</text>
+      <text x={18} y={110} class="h c-text" font-size="24">Intranet</text>
+      <rect x={18} y={124} width={130} height={8} class="c-bar" />
+      <rect x={18} y={156} width={174} height={110} class="c-lilac" />
+      {[0, 1, 2].map((r) => <g><rect x={18} y={290 + r * 40} width={28} height={28} class={r === 0 ? 'c-green' : 'c-mist'} /><rect x={56} y={300 + r * 40} width={[110, 90, 120][r]} height={8} class="c-bar" /></g>)}
+    </Phone>
+  </g>
+  <g class="in lift" style="--d:2">
+    <rect x={350} y={150} width={300} height={260} class="c-white" />
+    <text x={374} y={196} class="h c-text" font-size="26">{short}</text>
+    <rect x={374} y={214} width={60} height={6} class="c-green" />
+    {needs.slice(0, 2).map((n, k) => <g>
+      <rect x={374} y={250 + k * 64} width={12} height={12} class="c-green" />
+      <text x={398} y={261 + k * 64} class="m c-text" font-size="15">{n}</text>
+      <rect x={398} y={276 + k * 64} width={180} height={6} class="c-bar" />
+    </g>)}
+  </g>
+</Frame>

@@ -1,0 +1,12 @@
+---
+/* A Kerberos ticket: a thin teal card floating flat, with the mark's slats on top. */
+import { box, onT, U } from '../../../lib/iso';
+interface Props { x: number; y: number; z: number; w?: number; d?: number; tone?: 'teal' | 'paper' }
+const { x, y, z, w = 1.6, d = 1.1, tone = 'teal' } = Astro.props;
+const h = 0.12, f = box(x, y, z, w, d, h, U), Z = z + h;
+const sl = [0, 1, 2].map((i) => { const x0 = x + 0.25 + i * 0.3; return onT(Z, [[x0, y + 0.2], [x0 + 0.16, y + 0.2], [x0 + 0.16, y + d - 0.45], [x0, y + d - 0.45]], U); });
+const strip = onT(Z, [[x + 0.22, y + d - 0.3], [x + w - 0.22, y + d - 0.3], [x + w - 0.22, y + d - 0.18], [x + 0.22, y + d - 0.18]], U);
+---
+<g class="iso-ticket"><polygon points={f.left} class={`iso-${tone} l`} /><polygon points={f.right} class={`iso-${tone} r`} /><polygon points={f.top} class={`iso-${tone} t`} />
+{sl.map((p) => <polygon points={p} class="iso-ticket__s" />)}<polygon points={strip} class="iso-ticket__s" /></g>
+<style is:global>.iso.iso .iso-ticket__s { fill: rgba(255, 255, 255, 0.85); }</style>
