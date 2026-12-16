@@ -1,0 +1,26 @@
+# Hypergate
+
+> Hypergate is Kerberos single sign-on and file access for managed Android and iOS phones, made by Papers AG in Zug, Switzerland. It connects directly to your own Active Directory, with no new servers, no middleware and no cloud broker.
+
+## Products
+
+- [Hypergate Authenticator](https://hypergate.com/authenticator-sso/): a managed app that gives Android Enterprise (Android 7.0+) and iOS (13+) Kerberos single sign-on to intranet sites and business apps. Users sign in once with the certificate from their EMM, and can reset or change an expired AD password on the phone. Supports multi-forest and air-gapped domains, and includes MFA and conditional access components.
+- [Hypergate Files](https://hypergate.com/files/): a file manager for Android and iOS that opens on-premise Windows, Samba (SMB2/SMB3, CIFS) and NetApp shares with Kerberos sign-on. Files open in native apps such as Word and Excel, and the file server keeps its access rights.
+- Hypergate SDK: gives Android apps Kerberos tokens instead of NTLM. Published on Maven Central, with a Cordova plugin.
+
+## Compatibility
+
+- EMMs: Microsoft Intune, Ivanti Neurons (MobileIron), Omnissa Workspace ONE (VMware AirWatch), SOTI MobiControl, BlackBerry UEM, 42Gears and others.
+- Apps: Chrome, Microsoft Edge, Office 365, apps built on Chrome Custom Tabs, and apps that sign in through a WebView.
+- Platforms: Android Enterprise, iOS, Hypori (Hypergate Files is the only Hypori compatible files solution), Samsung DeX, Android Enterprise kiosk mode (several users from Android 9).
+
+## Customers
+
+- Government entities, banks, insurers, law firms and police forces.
+- [Jefferies](https://hypergate.com/blog/success-story-jefferies/), a Fortune 500 bank: single sign-on to in-house systems on Android, including employee-owned devices.
+- [York Regional Police](https://hypergate.com/blog/success-story-with-york-regional-police/): greatly reduced support thanks to single sign-on.
+
+## Contact
+
+- [Request a demo](https://hypergate.com/get-in-touch/)
+- hi@hypergate.com
