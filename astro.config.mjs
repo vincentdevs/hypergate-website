@@ -36,7 +36,7 @@ export default defineConfig({
   server: { port: 4848 },
   // The dev toolbar pill overlapped the page bottom in previews.
   devToolbar: { enabled: false },
-  build: { format: 'directory', inlineStylesheets: 'auto' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   vite: { plugins: [wpProxy] },
   integrations: [sitemap({ filter: (page) => !/\/(404|banners|covers|design-system)\/?$/.test(page) })],
 });

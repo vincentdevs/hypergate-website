@@ -19,7 +19,7 @@ const size = (l: Logo) => {
     const s = size(l);
     return (
       <li class="lw__cell">
-        <img class="lw__ink" src={mono(l.file, 'ink')} alt={l.name} width={s.w} height={s.h} loading="lazy" decoding="async" />
+        <img class="lw__ink" src={mono(l.file, 'ink')} alt={captions ? "" : l.name} width={s.w} height={s.h} loading="lazy" decoding="async" />
         <img class="lw__white" src={mono(l.file, 'white')} alt="" aria-hidden="true" width={s.w} height={s.h} loading="lazy" decoding="async" />
         {captions && <span class="lw__cap" title={l.note}>{l.name}</span>}
       </li>
