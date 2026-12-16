@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Hypergate Forms
  * Description: Receives the demo request form of the Hypergate theme and passes it to Ninja Forms (form 3 by default), so Ninja Forms stores it and runs the form's emails and CRM steps exactly as for the old form. A copy is kept under Demo requests. If Ninja Forms is missing or refuses the request, the plugin emails it to the sales inbox instead.
- * Version: 0.9.22
+ * Version: 0.9.23
  * Requires at least: 6.4
  * Requires PHP: 8.0
  * Author: Papers AG
@@ -73,6 +73,24 @@ add_action('rest_api_init', function () {
 		'permission_callback' => '__return_true',
 	]);
 });
+
+/* Let a preview of the site on another address (for example the GitHub Pages preview) send the form here.
+   Only the origins listed under Settings › Hypergate Forms get the CORS header, and only on this route. */
+function hgf_allowed_origins() {
+	$list = (string) get_option('hgf_origins', 'https://vincentdevs.github.io');
+	return array_filter(array_map('trim', preg_split('/[\s,]+/', $list)));
+}
+add_filter('rest_pre_serve_request', function ($served, $result, $request) {
+	if (strpos($request->get_route(), '/hypergate/v1/demo') !== 0) return $served;
+	$origin = isset($_SERVER['HTTP_ORIGIN']) ? rtrim((string) $_SERVER['HTTP_ORIGIN'], '/') : '';
+	if ($origin && in_array($origin, hgf_allowed_origins(), true)) {
+		header('Access-Control-Allow-Origin: ' . $origin);
+		header('Access-Control-Allow-Methods: POST, OPTIONS');
+		header('Access-Control-Allow-Headers: Accept, Content-Type');
+		header('Vary: Origin');
+	}
+	return $served;
+}, 15, 3);
 
 function hgf_submit(WP_REST_Request $req) {
 	// Bots fill the hidden field; answer as if it worked.
@@ -298,6 +316,7 @@ function hgf_nf_call_inline(array $body): ?array {
 
 add_action('admin_init', function () {
 	register_setting('hgf', 'hgf_nf_form', ['type' => 'integer', 'sanitize_callback' => fn($v) => max(1, (int) $v)]);
+	register_setting('hgf', 'hgf_origins', ['type' => 'string', 'sanitize_callback' => fn($v) => implode("\n", array_filter(array_map(fn($o) => esc_url_raw(rtrim(trim($o), '/')), preg_split('/[\s,]+/', (string) $v))))]);
 	register_setting('hgf', 'hgf_recipient', ['type' => 'string', 'sanitize_callback' => fn($v) => is_email($v) ? sanitize_email($v) : '']);
 	add_settings_section('hgf_main', '', '__return_false', 'hgf');
 	add_settings_field('hgf_nf_form', 'Ninja Forms form', function () {
@@ -310,6 +329,9 @@ add_action('admin_init', function () {
 		} else {
 			echo '<p class="description">Requests go to this form: Ninja Forms stores them under Submissions and runs its emails and CRM steps. Fields found: ' . esc_html(implode(', ', array_keys($map['fields']))) . '.</p>';
 		}
+	}, 'hgf', 'hgf_main');
+	add_settings_field('hgf_origins', 'Other sites allowed to send the form', function () {
+		printf('<textarea name="hgf_origins" rows="3" class="large-text code">%s</textarea><p class="description">One address per line, such as https://vincentdevs.github.io for the preview. Leave empty to allow only this site.</p>', esc_textarea((string) get_option('hgf_origins', 'https://vincentdevs.github.io')));
 	}, 'hgf', 'hgf_main');
 	add_settings_field('hgf_recipient', 'If Ninja Forms fails, email', function () {
 		printf('<input type="email" name="hgf_recipient" value="%s" class="regular-text" placeholder="hi@hypergate.com" />', esc_attr((string) get_option('hgf_recipient', '')));

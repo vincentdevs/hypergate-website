@@ -1,6 +1,6 @@
 // Builds a preview copy of the site for GitHub Pages, which serves it under a sub-path
 // (https://vincentdevs.github.io/hypergate-website/).
-// 1. Runs the normal Astro build into dist/.
+// 1. Runs the Astro build into dist/ with PUBLIC_FORM_PREVIEW=1 (preview-only form).
 // 2. Copies dist/ to dist-gh/.
 // 3. Prefixes every root-absolute URL ("/x", not "//x") in HTML, CSS, JS, XML and manifests with the sub-path.
 // 4. Marks every page noindex, writes a disallow-all robots.txt and an empty .nojekyll (so _astro/ is served).
@@ -12,7 +12,9 @@ import { extname, join } from 'node:path';
 const BASE = (process.env.GH_PAGES_BASE ?? '/hypergate-website').replace(/\/$/, '');
 const OUT = 'dist-gh';
 
-execSync('npx astro build', { stdio: 'inherit' });
+// PUBLIC_FORM_PREVIEW=1: on the preview the demo form only validates and shows a notice; nothing is sent.
+// Only this build sets it, so `npm run build` and `npm run build:wp` keep the real form.
+execSync('npx astro build', { stdio: 'inherit', env: { ...process.env, PUBLIC_FORM_PREVIEW: '1' } });
 rmSync(OUT, { recursive: true, force: true });
 cpSync('dist', OUT, { recursive: true });
 rmSync(join(OUT, '_headers'), { force: true });

@@ -19,10 +19,14 @@ import { APPS, SITE } from '../data/site';
 
 const faq = [
   { q: 'Do we need new servers or a cloud service?', a: 'No. Hypergate Authenticator talks directly to the Key Distribution Center on your existing domain controllers. There is no proxy, no middleware and no Hypergate cloud in the path.' },
-  { q: 'Which devices are supported?', a: 'All Android Enterprise devices from Android 7.0, and managed iOS devices. The app is deployed and configured through your EMM.' },
-  { q: 'Which apps get single sign-on?', a: 'Any app that authenticates with Kerberos or Windows Integrated Authentication, including Chrome, Edge and every app built on Chrome Custom Tabs. Your own Android apps can use the Hypergate SDK.' },
+  { q: 'Which devices are supported?', a: 'Android 7.0 or later with Android Enterprise, and iOS 13 or later. It is guaranteed on Android Enterprise Recommended devices and all Samsung Galaxy devices. Other devices most likely work too, and we test them with you.' },
+  { q: 'How is it different from Kerberos on iOS from Apple?', a: 'Apple’s Kerberos fails without a clear message once a password has expired or must be changed. Hypergate adds expired password reset, expiry notification, password change, smart access and local authentication.' },
+  { q: 'Does it work in kiosk mode with several users?', a: 'Yes. It works with Android Enterprise kiosk mode, and several users are supported on Android 9 or later.' },
+  { q: 'Can we track password changes made in the app?', a: 'Yes. Hypergate uses the native Kerberos protocol, so changes appear in the Active Directory password change log.' },
+  { q: 'Which apps get single sign-on?', a: 'Any app that authenticates with Kerberos or Windows Integrated Authentication. It is tested with Chrome, Microsoft Edge and Office 365, and apps that sign in through a WebView usually work out of the box. Your own Android apps can use the Hypergate SDK.' },
+  { q: 'Does it only work with our EMM’s tunnel?', a: 'No. It works with any VPN or tunnel that reaches your Key Distribution Center. It was tested with MobileIron, BlackBerry, Microsoft Intune, VMware Workspace ONE and SOTI.' },
   { q: 'Does it work in multi-forest or air-gapped environments?', a: 'Yes. Hypergate supports Active Directory multi-forest setups and networks without internet access, using the configuration you already have.' },
-  { q: 'Can users reset their password on the phone?', a: 'Yes. Users change or reset their Active Directory password directly on the device, without calling the service desk.' },
+  { q: 'Can users reset their password on the phone?', a: 'Yes. Users change or reset their Active Directory password on the device, even once it has expired, without calling the service desk.' },
 ];
 const schema = [
   { '@type': 'SoftwareApplication', name: 'Hypergate Authenticator', applicationCategory: 'SecurityApplication', operatingSystem: 'Android 7.0 or later (Android Enterprise), iOS', publisher: { '@id': `${SITE.url}/#organization` }, description: 'Kerberos single sign-on for managed Android and iOS devices, integrated with Active Directory.' },
@@ -38,7 +42,7 @@ const schema = [
     tone="night"
     eyebrow="Hypergate Authenticator"
     title="Sign in once,|<em>open every app</em>"
-    lead="Kerberos single sign-on for Android Enterprise and iOS, against your own Active Directory"
+    lead="Employees sign in once and every intranet site and business app opens, through Kerberos on your own Active Directory"
     secondary={{ label: 'See the requirements', href: '#requirements' }}
   >
     <Stage>
@@ -48,14 +52,15 @@ const schema = [
 
   <Section labelledby="features-title">
     <div class="container stack">
-      <Title id="features-title" size="display">Built to work with <em>your existing domain</em></Title>
+      <Title id="features-title" size="display">Less friction for users, <em>less work for IT</em></Title>
       <FeatureCards items={[
-        { icon: 'cert', title: 'Certificate sign-in', text: 'One sign-in with the certificate from your EMM. Kerberos does the rest.' },
-        { icon: 'reset', title: 'Password reset', text: 'Users reset their AD password on the phone.' },
-        { icon: 'forest', title: 'Multi-forest', text: 'Several forests and trusts, as configured today.' },
-        { icon: 'offline', title: 'Air-gapped', text: 'No internet needed. Traffic stays inside your network.' },
-        { icon: 'server', title: 'No backend changes', text: 'Intranet, SharePoint and SAP Fiori keep their Kerberos setup.' },
-        { icon: 'settings', title: 'Managed by your EMM', text: 'Rolled out and configured like any managed app.' },
+        { icon: 'cert', title: 'No passwords to type', text: 'One sign-in with the certificate from your EMM. Kerberos signs in to every app in the background.' },
+        { icon: 'reset', title: 'Fewer service desk calls', text: 'Users reset or change their AD password on the phone, even once it has expired.' },
+        { icon: 'forest', title: 'Your domain as it is', text: 'Multi-forest setups keep the configuration they have today.' },
+        { icon: 'offline', title: 'Works air-gapped', text: 'No internet needed. Traffic stays inside your network.' },
+        { icon: 'shield', title: 'MFA and conditional access', text: 'Components for MFA and conditional access are part of Hypergate Authenticator.' },
+        { icon: 'server', title: 'Nothing new to run', text: 'Intranet, SharePoint and SAP Fiori keep their Kerberos setup. No new servers.' },
+        { icon: 'settings', title: 'Free to switch EMM', text: 'Rolled out through any major EMM, so a later move to another EMM or device maker is easy.' },
       ]} />
     </div>
   </Section>
@@ -105,7 +110,7 @@ const schema = [
     <div class="container split">
       <div class="side-art"><Title id="req-title" size="h1">What you need <em>to get started</em></Title><ReqArt /></div>
       <Requirements items={[
-        ['Devices', 'Android Enterprise from Android 7.0, managed iOS'],
+        ['Devices', 'Android Enterprise from Android 7.0, managed iOS from iOS 13'],
         ['Directory', 'Active Directory, single or multi-forest'],
         ['Certificates', 'User certificates from your PKI'],
         ['Management', 'Any EMM with managed app configuration'],

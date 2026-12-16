@@ -7,9 +7,11 @@ import { SITE } from '../data/site';
 interface Props { id?: string; title?: string; tone?: 'light' | 'dark' }
 const { id = 'demo', title = 'Request a demo', tone = 'light' } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '/wp-json/hypergate/v1/demo';
+// PUBLIC_FORM_PREVIEW=1 (the github.io preview build): the form checks the fields but sends nothing.
+const preview = import.meta.env.PUBLIC_FORM_PREVIEW === '1';
 const f = (n: string) => `${id}-${n}`;
 ---
-<form id={id} class:list={['df', `df--${tone}`]} method="post" novalidate data-demo-form data-endpoint={endpoint}
+<form id={id} class:list={['df', `df--${tone}`]} method="post" novalidate data-demo-form data-endpoint={endpoint} data-preview={preview ? '1' : undefined}
   action={endpoint} aria-labelledby={f('title')}>
   <h2 class="df__title" id={f('title')}>{title}</h2>
   <p class="df__hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
@@ -48,6 +50,7 @@ const f = (n: string) => `${id}-${n}`;
     <p class="df__note">All fields are required unless marked optional.</p>
   </div>
   <p class="df__status" data-state="ok" role="status" hidden>Thank you. We will reply within one working day.</p>
+  <p class="df__status" data-state="preview" role="status" hidden>This is a preview, so your request was not sent. On hypergate.com it goes to our team.</p>
   <p class="df__status" data-state="error" role="alert" hidden>That did not go through. Please email {SITE.email}.</p>
 </form>
 <style>
@@ -63,6 +66,10 @@ const f = (n: string) => `${id}-${n}`;
   .df--dark input, .df--dark select, .df--dark textarea { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
   .df select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23384a47' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
   .df textarea { resize: vertical; min-height: 84px; }
+  /* Browser autofill paints fields grey-blue, which reads as disabled. Keep them looking like the other fields. */
+  .df input:-webkit-autofill, .df input:-webkit-autofill:hover, .df input:-webkit-autofill:focus { -webkit-text-fill-color: var(--ink-950, #071a18); box-shadow: 0 0 0 40px #fff inset; caret-color: currentColor; }
+  .df--dark input:-webkit-autofill, .df--dark input:-webkit-autofill:hover, .df--dark input:-webkit-autofill:focus { -webkit-text-fill-color: #fff; box-shadow: 0 0 0 40px #2a2a2a inset; }
+  .df input:autofill { background: #fff; }
   .df input:focus-visible, .df select:focus-visible, .df textarea:focus-visible { outline-color: var(--teal-500, #14b8a6); }
   .df [aria-invalid='true'] { outline-color: #d9534f; }
   .df__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px; }
@@ -94,6 +101,7 @@ const f = (n: string) => `${id}-${n}`;
       const data = new FormData(form);
       if ((data.get('website') || '').toString()) { show('ok'); form.reset(); return; }
       data.delete('website');
+      if (form.dataset.preview === '1') { show('preview'); return; }
       const endpoint = form.dataset.endpoint || '/wp-json/hypergate/v1/demo';
       if (btn) btn.disabled = true;
       try {

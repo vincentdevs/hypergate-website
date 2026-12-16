@@ -1,7 +1,7 @@
 {
   "name": "hypergate-website",
   "type": "module",
-  "version": "0.9.22",
+  "version": "0.9.23",
   "private": true,
   "description": "Hypergate website: Kerberos single sign-on and file access for managed Android and iOS devices. Astro static site.",
   "scripts": {

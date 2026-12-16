@@ -5,7 +5,7 @@ import type { IconName } from '../components/IconTile.astro';
 import type { ShapeName } from '../lib/shapes';
 
 export interface Industry {
-  slug: string; name: string; short: string; shape: ShapeName; tone: 'night' | 'mint';
+  slug: string; icon: IconName; name: string; short: string; shape: ShapeName; tone: 'night' | 'mint';
   title: string; lead: string; card: string;
   needs: { title: string; text: string }[];
   points: { icon: IconName; title: string; text: string }[];
@@ -15,7 +15,7 @@ export interface Industry {
 
 export const INDUSTRIES: Industry[] = [
   {
-    slug: 'government', name: 'Government and public sector', short: 'Government', shape: 'shield', tone: 'night',
+    slug: 'government', icon: 'building', name: 'Government and public sector', short: 'Government', shape: 'shield', tone: 'night',
     title: 'Mobile sign-in for government,|<em>on your own infrastructure</em>',
     lead: 'Hypergate is built for on-premise and hybrid setups, so ministries and agencies keep full control of identity and data.',
     card: 'On-premise sovereignty for ministries, agencies and public bodies.',
@@ -32,7 +32,7 @@ export const INDUSTRIES: Industry[] = [
     logos: ['Bayerische Staatskanzlei', 'European Court of Auditors', 'United States Postal Service'],
   },
   {
-    slug: 'police', name: 'Police and public safety', short: 'Police', shape: 'phone', tone: 'night',
+    slug: 'police', icon: 'shield', name: 'Police and public safety', short: 'Police', shape: 'phone', tone: 'night',
     title: 'Officers sign in once,|<em>and get to work</em>',
     lead: 'Sworn officers and civilian staff use Android phones every day. Hypergate gives them single sign-on to every work app.',
     card: 'Single sign-on for officers and civilian staff on Android.',
@@ -54,7 +54,7 @@ export const INDUSTRIES: Industry[] = [
     },
   },
   {
-    slug: 'finance', name: 'Banking and finance', short: 'Finance', shape: 'lock', tone: 'mint',
+    slug: 'finance', icon: 'coins', name: 'Banking and finance', short: 'Finance', shape: 'lock', tone: 'mint',
     title: 'Bankers reach in‑house systems,|<em>on any phone</em>',
     lead: 'Hypergate gives Android Enterprise single sign-on to your Windows authentication, including on employee-owned devices.',
     card: 'Single sign-on to in-house systems, including on BYOD.',
@@ -74,7 +74,7 @@ export const INDUSTRIES: Industry[] = [
     },
   },
   {
-    slug: 'insurance', name: 'Insurance', short: 'Insurance', shape: 'check', tone: 'mint',
+    slug: 'insurance', icon: 'umbrella', name: 'Insurance', short: 'Insurance', shape: 'check', tone: 'mint',
     title: 'Secure mobile access|<em>for insurers</em>',
     lead: 'Insurers put privacy and security first. Hypergate keeps sign-in and files on your own infrastructure.',
     card: 'Sign-in and file access that stay on your own infrastructure.',

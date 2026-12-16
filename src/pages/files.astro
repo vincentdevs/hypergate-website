@@ -19,7 +19,9 @@ import { EMM_LOGOS, SITE } from '../data/site';
 const faq = [
   { q: 'Do we need to move files to the cloud?', a: 'No. Hypergate Files connects to your existing Windows, Samba and NetApp shares over SMB. The files stay where they are.' },
   { q: 'How are permissions handled?', a: 'Authentication uses Kerberos, so the file server enforces its own access rights at protocol level. Users see exactly what they would see on their computer.' },
-  { q: 'Which file types can users open?', a: 'All of them. Files open in the native app on the device, for example Word, Excel or a PDF reader, with no special viewer in between.' },
+  { q: 'Which file types can users open?', a: 'All of them, such as docx, xlsx, pdf, video and psd. Each opens in its native app, such as Word or Excel, with no special viewer.' },
+  { q: 'Can users open files from email?', a: 'Yes. Files can be opened from apps such as Gmail and Outlook, and edited in native apps like Microsoft Word and Excel.' },
+  { q: 'Does it run on Hypori?', a: 'Yes. Hypergate is in use on Hypori, and Hypergate Files is the only files solution compatible with Hypori.' },
   { q: 'Which EMMs are supported?', a: 'Hypergate Files works with any EMM or MDM, so there is no lock-in. It is on the Microsoft Intune protected apps list.' },
 ];
 const schema = [
@@ -36,7 +38,7 @@ const schema = [
     tone="mint"
     eyebrow="Hypergate Files"
     title="Your file shares,|<em>open on every phone</em>"
-    lead="Windows, Samba and NetApp shares on Android and iOS, with the rights you already set"
+    lead="People open and edit the files on your shares from their phone, as they would at their desk, with the rights you already set"
     secondary={{ label: 'How it works', href: '#how' }}
   >
     <Stage>
@@ -48,10 +50,10 @@ const schema = [
     <div class="container stack">
       <Title id="features-title" size="display">Work as you would <em>at your desk</em></Title>
       <FeatureCards columns={2} items={[
-        { icon: 'server', title: 'SMB and NetApp', text: 'Direct to your file servers. No gateway, no sync.' },
-        { icon: 'lock', title: 'Your permissions', text: 'The file server enforces its own access rights.' },
-        { icon: 'file', title: 'Native apps', text: 'Files open in Word, Excel or your PDF app.' },
-        { icon: 'settings', title: 'Any EMM', text: 'Listed as an Intune protected app.' },
+        { icon: 'server', title: 'Nothing new to run', text: 'Direct to your SMB, CIFS and NetApp shares. No gateway, no proxy, no sync.' },
+        { icon: 'lock', title: 'The same rights everywhere', text: 'Kerberos sign-in, so the file server enforces its own access rights.' },
+        { icon: 'file', title: 'No retraining', text: 'Files open in Word, Excel and the apps people already know.' },
+        { icon: 'settings', title: 'No vendor lock-in', text: 'Works with any EMM or MDM, and is listed as an Intune protected app.' },
       ]} />
     </div>
   </Section>

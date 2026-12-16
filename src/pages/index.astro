@@ -15,6 +15,8 @@ import Section from '../components/Section.astro';
 import Button from '../components/Button.astro';
 import CtaBig from '../components/CtaBig.astro';
 import BlogPreview from '../components/BlogPreview.astro';
+import Outcomes from '../components/Outcomes.astro';
+import Title from '../components/Title.astro';
 import { CUSTOMER_LOGOS, EMM_LOGOS, CASE_STUDY } from '../data/site';
 const FACTS = [
     { value: '0', label: 'New servers to install' },
@@ -33,7 +35,7 @@ const FACTS = [
     <div class="container cust">
       <div class="cust__head">
         <h2 id="customers-title" class="h-1 reveal">Some of the companies we partner with or secure with Hypergate</h2>
-        <p class="cust__lead">Clients and partners, from banks, police forces and governments to Google.</p>
+        <p class="cust__lead">Government bodies, banks, insurers, law firms and police forces rely on Hypergate, and Google is a partner.</p>
       </div>
       <div class="cust__row"><LogoWall logos={CUSTOMER_LOGOS} columns={5} area={6400} maxW={210} maxH={104} label="Clients and partners" /></div>
     </div>
@@ -48,7 +50,7 @@ const FACTS = [
         <div class="cs__copy">
           <p class="cs__src">Google case study</p>
           <h2 id="case-title" class="h-1">{CASE_STUDY.customer} and Android Enterprise</h2>
-          <p class="cs__text">Google wrote about Jefferies, the global investment bank, and its managed Android phones.</p>
+          <p class="cs__text">Jefferies, a Fortune 500 bank, lets employees open internal websites in Chrome on Android, wherever they are.</p>
           <Button href={CASE_STUDY.href} variant="accent" size="lg" arrow>Read the Google case study</Button>
         </div>
         <div class="cs__logos" aria-hidden="true">
@@ -71,15 +73,37 @@ const FACTS = [
     ]}
   />
 
+  <Section labelledby="outcomes-title">
+    <div class="container stack">
+      <Title id="outcomes-title" size="display">What changes for your people and your IT team</Title>
+      <Outcomes groups={[
+        { icon: 'users', title: 'For the people on the phones', items: [
+          'No password to type for the intranet, business apps or file shares',
+          'Fewer passwords typed means less exposure to phishing',
+          'An expired AD password is reset on the phone, with no call to IT',
+          'Files open in Word, Excel and the apps they already know, with no retraining',
+          'The same access at home, on the road and in the office',
+        ] },
+        { icon: 'server', title: 'For the IT team', items: [
+          'No new servers, no middleware and no cloud broker to run',
+          'Fewer password reset tickets at the service desk',
+          'Password changes show up in the Active Directory log',
+          'Any major EMM and any device maker, so no vendor lock-in',
+          'Identity and data stay on your own infrastructure',
+        ] },
+      ]} />
+    </div>
+  </Section>
+
   <HowStory id="how" />
 
   <ProductStack>
-    <ProductPanel tone="night" name="Hypergate Authenticator" title="One sign‑in opens <em>every business app</em>" text="Users stop typing passwords on the phone. Intranet sites and business apps open straight away." href="/authenticator/" link="Explore Authenticator">
+    <ProductPanel tone="night" name="Hypergate Authenticator" title="One sign‑in opens <em>every business app</em>" text="People stop typing passwords on the phone. Intranet sites and business apps open straight away." href="/authenticator/" link="Explore Authenticator">
       <Stage>
         <ManyApps tone="night" />
       </Stage>
     </ProductPanel>
-    <ProductPanel tone="mint" name="Hypergate Files" title="Your file shares, <em>on every phone</em>" text="People work with Windows and NetApp files on the move, and your file server keeps its rights." href="/files/" link="Explore Files">
+    <ProductPanel tone="mint" name="Hypergate Files" title="Your file shares, <em>on every phone</em>" text="People open and edit their Windows and NetApp files on the phone, with the same rights as at their desk." href="/files/" link="Explore Files">
       <Stage>
         <FilesFlow />
       </Stage>

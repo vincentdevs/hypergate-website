@@ -1,6 +1,8 @@
-export type IconName = 'lock' | 'key' | 'cert' | 'ticket' | 'file' | 'folder' | 'phone' | 'server' | 'shield' | 'check' | 'apps' | 'reset' | 'forest' | 'offline' | 'code' | 'settings' | 'users' | 'network' | 'clock' | 'chat' | 'building' | 'chart' | 'idcard' | 'emm' | 'password';
+export type IconName = 'lock' | 'key' | 'cert' | 'ticket' | 'file' | 'folder' | 'phone' | 'server' | 'shield' | 'check' | 'apps' | 'reset' | 'forest' | 'offline' | 'code' | 'settings' | 'users' | 'network' | 'clock' | 'chat' | 'building' | 'chart' | 'idcard' | 'emm' | 'password' | 'coins' | 'umbrella';
 
 export const ICONS: Record<IconName, string> = {
+  coins: 'M10 4.5c3.3 0 6 1 6 2.25S13.3 9 10 9 4 8 4 6.75 6.7 4.5 10 4.5z M4 6.75v3.5c0 1.25 2.7 2.25 6 2.25s6-1 6-2.25v-3.5 M4 10.25v3.5c0 1.25 2.7 2.25 6 2.25s6-1 6-2.25v-3.5',
+  umbrella: 'M3 10a7 7 0 0114 0z M10 3.5V2.5 M10 10v5.25a1.75 1.75 0 01-3.5 0',
   lock: 'M5.5 9h9v7.5h-9z M7.5 9V6.8a2.5 2.5 0 015 0V9 M10 12v1.5',
   key: 'M8 11.5a3.5 3.5 0 110-.01z M11 10.5h6 M15 10.5v2.5 M13 10.5v1.8',
   cert: 'M10 3l6 2.4v4.4c0 3.6-2.5 6.3-6 7.2-3.5-.9-6-3.6-6-7.2V5.4z M7.5 10l1.8 1.8L12.8 8',

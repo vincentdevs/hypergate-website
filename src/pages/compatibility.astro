@@ -10,15 +10,18 @@ import LogoWall from '../components/LogoWall.astro';
 import { EMM_LOGOS, APPS } from '../data/site';
 const platforms = [
   { name: 'Android Enterprise', note: '7.0 and later' },
-  { name: 'iOS', note: 'Managed' },
+  { name: 'iOS', note: '13 and later' },
+  { name: 'Hypori', note: 'In use, with the only compatible files app' },
+  { name: 'Samsung DeX', note: 'Compatible' },
+  { name: 'Android Enterprise kiosk mode', note: 'Several users from Android 9' },
 ];
-const standards = ['Kerberos', 'SPNEGO / Negotiate', 'Windows Integrated Authentication', 'SMB2', 'SMB3', 'Active Directory multi-forest'];
+const standards = ['Kerberos', 'SPNEGO / Negotiate', 'Windows Integrated Authentication', 'SMB2', 'SMB3', 'Active Directory multi-forest', 'Apache Cordova', 'Xamarin'];
 import PlatformsArt from '../components/art/PlatformsArt.astro';
 import StandardsArt from '../components/art/StandardsArt.astro';
 import AppLogos from '../components/AppLogos.astro';
 ---
 <Base title="Compatibility: EMMs, apps and platforms" description="Hypergate works with Microsoft Intune, Ivanti Neurons, Omnissa Workspace ONE, SOTI MobiControl, BlackBerry UEM and 42Gears, on Android Enterprise and iOS.">
-  <Hero eyebrow="Compatibility" title="Hypergate is built|<em>to fit your stack</em>" lead="It runs on open standards, so you keep the EMM, the domain and the apps you already have" secondary={{ label: 'See the EMMs', href: '#emm-title' }}>
+  <Hero eyebrow="Compatibility" title="Hypergate is built|<em>to fit your stack</em>" lead="You keep the EMM, the domain and the apps you already have, and stay free to change EMM or device maker later" secondary={{ label: 'See the EMMs', href: '#emm-title' }}>
     <Stage>
       <EmmFlow intro />
     </Stage>
@@ -40,7 +43,7 @@ import AppLogos from '../components/AppLogos.astro';
 
   <Section labelledby="platforms-title">
     <div class="container split">
-      <div class="side"><Title id="platforms-title" size="h1">Runs on managed phones</Title><p>Managed devices only</p><PlatformsArt /></div>
+      <div class="side"><Title id="platforms-title" size="h1">Runs on managed phones</Title><p>Phones, virtual workspaces and kiosk devices</p><PlatformsArt /></div>
       <ul class="rows" role="list">
         {platforms.map((p) => <li class="reveal"><span class="rows__name">{p.name}</span><span class="rows__note">{p.note}</span></li>)}
       </ul>
