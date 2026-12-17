@@ -38,5 +38,21 @@ export default defineConfig({
   devToolbar: { enabled: false },
   build: { format: 'directory', inlineStylesheets: 'always' },
   vite: { plugins: [wpProxy] },
-  integrations: [sitemap({ filter: (page) => !/\/(404|banners|covers|design-system)\/?$/.test(page) })],
+  // Old addresses: the new site's first ones, and pages of the old WordPress site that were folded into others.
+  // On WordPress the theme answers these with a real 301 (wordpress/hypergate/inc/redirects.php); here they are
+  // static redirect pages for the preview.
+  redirects: {
+    '/authenticator': '/authenticator-sso/',
+    '/contact': '/get-in-touch/',
+    '/compatibility': '/supported-apps/',
+    '/supported-emms': '/supported-apps/',
+    '/plattforms': '/supported-apps/',
+    '/contactus': '/get-in-touch/',
+    '/introduction_authenticator': '/authenticator-sso/',
+    '/mobile-sso-without-cloud-broker': '/authenticator-sso/',
+    '/introduction_files': '/files/',
+    '/faq': '/#faq',
+    '/why-hypergate': '/',
+  },
+  integrations: [sitemap({ filter: (page) => !/\/(404|banners|covers|design-system|study\/[^/]+|authenticator|contact|compatibility|supported-emms|plattforms|contactus|introduction_authenticator|mobile-sso-without-cloud-broker|introduction_files|faq|why-hypergate)\/?$/.test(page) })],
 });

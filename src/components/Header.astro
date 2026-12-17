@@ -24,7 +24,7 @@ const arrow = 'M3 8h10M9 4l4 4-4 4';
                 <span><span class="dd__name">{p.name.replace('Hypergate ', '')}</span><span class="dd__sub">{p.sub}</span></span>
               </a>
             ))}
-            <a class="dd__foot" href="/authenticator/#sdk">Hypergate SDK for your own Android apps<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} /></svg></a>
+            <a class="dd__foot" href="/authenticator-sso/#sdk">Hypergate SDK for your own Android apps<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d={arrow} /></svg></a>
           </div>
         </li>
         {NAV.map((item) => <li><a class="hdr__link" href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>)}

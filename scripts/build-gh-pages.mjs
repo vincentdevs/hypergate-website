@@ -30,6 +30,8 @@ const files = (dir) =>
 const abs = `/(?!/)(?!${BASE.slice(1)}(?:/|$))`;
 const attr = new RegExp(`(\\s(?:href|src|action|content|poster|xlink:href|data-[\\w-]+)=["'])${abs}`, 'g');
 const srcset = /(\s(?:srcset|imagesrcset)=["'])([^"']*)(["'])/g;
+// Redirect pages: <meta http-equiv="refresh" content="0;url=/new-page/">.
+const refresh = new RegExp(`(content=["']\\d+;\\s*url=)${abs}`, 'gi');
 const cssUrl = new RegExp(`(url\\(\\s*["']?)${abs}`, 'g');
 const jsStr = new RegExp('([`"\'])' + abs + '(?=(?:_astro|logos|covers|banners|favicon|wp-json|blog|contact)\\b)', 'g');
 
@@ -41,6 +43,7 @@ for (const f of files(OUT)) {
   const before = s;
   if (ext === '.html' || ext === '.svg' || ext === '.xml') {
     s = s.replace(attr, `$1${BASE}/`);
+    s = s.replace(refresh, `$1${BASE}/`);
     s = s.replace(srcset, (_, a, v, b) =>
       a + v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`) + b);
   }

@@ -26,13 +26,13 @@ execSync('npx astro build --outDir dist-wp', {
 });
 
 // Pages the theme serves as they are, by path (no slashes). Everything else comes from WordPress.
-// Authenticator and Contact keep the addresses hypergate.com already ranks with.
+// They use the addresses hypergate.com already ranks with (/authenticator-sso/, /supported-apps/, /get-in-touch/).
 const ROUTES = {
   '': 'index.html',
-  'authenticator-sso': 'authenticator/index.html',
+  'authenticator-sso': 'authenticator-sso/index.html',
   files: 'files/index.html',
-  compatibility: 'compatibility/index.html',
-  'get-in-touch': 'contact/index.html',
+  'supported-apps': 'supported-apps/index.html',
+  'get-in-touch': 'get-in-touch/index.html',
   imprint: 'imprint/index.html',
   industries: 'industries/index.html',
   'industries/finance': 'industries/finance/index.html',
@@ -48,11 +48,11 @@ const TEMPLATES = {
   '404.html': '404.html',
   'covers.html': 'wp-covers/all/index.html',
 };
-const ASSET_DIRS = ['_astro', 'logos', 'covers', 'banners'];
+const ASSET_DIRS = ['_astro', 'logos', 'covers', 'banners', 'og'];
 
 const assetRe = new RegExp(`(["'(\\s,])/(${ASSET_DIRS.join('|')}|favicon\\.svg)`, 'g');
 /** Built path => address on hypergate.com, where the two differ. Links in every page follow. */
-const MOVE = { '/authenticator/': '/authenticator-sso/', '/contact/': '/get-in-touch/' };
+const MOVE = {};
 const moveLinks = (s) => {
   for (const [from, to] of Object.entries(MOVE)) s = s.split(`"${from}`).join(`"${to}`).split(`https://hypergate.com${from}`).join(`https://hypergate.com${to}`);
   return s;

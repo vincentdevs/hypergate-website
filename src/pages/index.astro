@@ -115,7 +115,7 @@ const FACTS = [
   <HowStory id="how" />
 
   <ProductStack>
-    <ProductPanel tone="night" name="Hypergate Authenticator" title="One sign‑in opens <em>every business app</em>" text="People stop typing passwords on the phone. Intranet sites and business apps open straight away." href="/authenticator/" link="Explore Authenticator">
+    <ProductPanel tone="night" name="Hypergate Authenticator" title="One sign‑in opens <em>every business app</em>" text="People stop typing passwords on the phone. Intranet sites and business apps open straight away." href="/authenticator-sso/" link="Explore Authenticator">
       <Stage>
         <ManyApps tone="night" />
       </Stage>
@@ -125,7 +125,7 @@ const FACTS = [
         <FilesFlow />
       </Stage>
     </ProductPanel>
-    <ProductPanel tone="paper" name="Hypergate SDK" title="Keep your apps working <em>as NTLM goes away</em>" text="Microsoft is blocking NTLMv1 sign-on. The SDK gives your Android apps Kerberos tokens instead." href="/authenticator/#sdk" link="About the SDK">
+    <ProductPanel tone="paper" name="Hypergate SDK" title="Keep your apps working <em>as NTLM goes away</em>" text="Microsoft is blocking NTLMv1 sign-on. The SDK gives your Android apps Kerberos tokens instead." href="/authenticator-sso/#sdk" link="About the SDK">
       <Stage>
         <NtlmShift />
       </Stage>
@@ -136,13 +136,13 @@ const FACTS = [
     <div class="container">
       <div class="shead">
         <h2 id="emm-title" class="h-1 reveal">Hypergate rolls out <em>through the EMM you run</em></h2>
-        <Button href="/compatibility/" variant="ghost" arrow>Full compatibility list</Button>
+        <Button href="/supported-apps/" variant="ghost" arrow>Full compatibility list</Button>
       </div>
       <LogoWall logos={EMM_LOGOS} columns={6} captions area={3600} label="Supported EMMs" />
     </div>
   </Section>
 
-  <Section tone="lilac" labelledby="faq-title">
+  <Section tone="lilac" id="faq" labelledby="faq-title">
     <div class="container faqs">
       <Title id="faq-title" size="h1">Hypergate in <em>six questions</em></Title>
       <Faq items={faq} />

@@ -40,12 +40,7 @@ function hg_has_query(): bool {
 function hg_route(): void {
 	if (is_admin() || is_feed() || is_robots() || is_trackback() || is_preview() || hg_has_query()) return;
 	$path = hg_path();
-	// The local site's addresses for these two pages lead to the live ones.
-	$old = ['authenticator' => '/authenticator-sso/', 'contact' => '/get-in-touch/'];
-	if (isset($old[$path]) && !get_page_by_path($path)) {
-		wp_safe_redirect(home_url($old[$path]), 301);
-		exit;
-	}
+	hg_redirect($path);
 	$routes = hg_json('routes.json');
 	if (isset($routes[$path]) && apply_filters('hg_serve_built_page', true, $path)) {
 		hg_send(hg_file('pages/' . $routes[$path]));
@@ -62,13 +57,23 @@ function hg_send(string $html, int $status = 200): void {
 	// Links to other pages of the live site stay on this install (staging, a sub-folder, a language).
 	$html = str_replace(['"https://hypergate.com/', "'https://hypergate.com/"], ['"' . home_url('/'), "'" . home_url('/')], $html);
 	$html = hg_cards($html, 'latest');
+	// The pages carry their own title, description, canonical, share tags and schema. An SEO plugin (Yoast)
+	// would print a second set, so its head output is switched off here. Analytics and consent tags stay.
+	add_filter('wpseo_frontend_presenters', '__return_empty_array', 99);
+	add_filter('wpseo_json_ld_output', '__return_false', 99);
+	add_filter('rank_math/head', '__return_false', 99);
+	remove_all_actions('rank_math/head');
 	ob_start();
 	wp_head();
 	$head = ob_get_clean();
 	ob_start();
+	if (function_exists('wp_body_open')) wp_body_open();
+	$body = ob_get_clean();
+	ob_start();
 	wp_footer();
 	$foot = ob_get_clean();
 	$html = preg_replace('~</head>~', $head . "\n</head>", $html, 1);
+	if ($body !== '') $html = preg_replace('~(<body[^>]*>)~', '$1' . str_replace(['\\', '$'], ['\\\\', '\\$'], $body), $html, 1);
 	$pos = strrpos($html, '</body>');
 	if ($pos !== false) $html = substr_replace($html, $foot . "\n</body>", $pos, 7);
 	status_header($status);
@@ -196,6 +201,7 @@ function hg_single(WP_Post $post): string {
 		'%%DATE%%' => esc_html(get_the_date('j F Y', $post)),
 		'%%MINUTES%%' => (string) hg_minutes($post),
 		'%%COVER%%' => hg_cover($post, $tone === 'night' ? 'brand' : $tone, $topic),
+		'%%SCHEMA%%' => hg_schema($post, true),
 	]);
 	// More articles: same topic first, then the newest others.
 	$more = [];
@@ -210,11 +216,35 @@ function hg_single(WP_Post $post): string {
 	return str_replace('%%CONTENT%%', hg_content($post), $html);
 }
 
+/** Article (posts) and breadcrumb structured data, as JSON safe to put inside a script tag. */
+function hg_schema(WP_Post $post, bool $article): string {
+	$home = home_url('/');
+	$url = get_permalink($post);
+	$title = wp_strip_all_tags(get_the_title($post));
+	$crumbs = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $home]];
+	if ($article) $crumbs[] = ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => home_url('/blog/')];
+	$crumbs[] = ['@type' => 'ListItem', 'position' => count($crumbs) + 1, 'name' => $title, 'item' => $url];
+	$graph = [['@type' => 'BreadcrumbList', 'itemListElement' => $crumbs]];
+	if ($article) {
+		$author = get_the_author_meta('display_name', $post->post_author);
+		$image = get_the_post_thumbnail_url($post, 'full') ?: get_template_directory_uri() . '/assets/og/hypergate.jpg';
+		array_unshift($graph, [
+			'@type' => 'BlogPosting', '@id' => $url . '#article', 'headline' => $title,
+			'description' => wp_strip_all_tags(html_entity_decode(hg_description($post), ENT_QUOTES)),
+			'datePublished' => get_the_date('c', $post), 'dateModified' => get_the_modified_date('c', $post),
+			'author' => $author ? ['@type' => 'Person', 'name' => $author] : ['@id' => $home . '#organization'],
+			'publisher' => ['@id' => rtrim($home, '/') . '/#organization'], 'mainEntityOfPage' => $url, 'image' => $image, 'inLanguage' => 'en',
+		]);
+	}
+	return wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+}
+
 function hg_page(WP_Post $post): string {
 	$html = strtr(hg_file('page.html'), [
 		'%%TITLE%%' => esc_html(wp_strip_all_tags(get_the_title($post))),
 		'%%DESC%%' => hg_description($post),
 		'%%URL%%' => esc_url(get_permalink($post)),
+		'%%SCHEMA%%' => hg_schema($post, false),
 	]);
 	$html = preg_replace('~<!--HG:MORE-->.*?<!--/HG:MORE-->~s', '', $html);
 	return str_replace('%%CONTENT%%', hg_content($post), $html);

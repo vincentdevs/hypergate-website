@@ -7,6 +7,7 @@ import CtaBig from '../../components/CtaBig.astro';
 import Arrow from '../../components/Arrow.astro';
 import { POSTS } from '../../data/posts';
 import ARTICLES from '../../data/articles.json';
+import { SITE } from '../../data/site';
 export function getStaticPaths() {
   // WordPress build: two token templates instead of the articles. The theme renders every post with the first
   // and every other WordPress page (privacy policy, events and so on) with the second.
@@ -22,8 +23,20 @@ const a = WPT
 const tone = (t: string) => (t === 'Files' ? 'mint' : t === 'Authenticator' ? 'night' : 'brand') as 'mint' | 'night' | 'brand';
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const more = WPT ? [] : POSTS.filter((p) => p.slug !== slug && p.topic === post.topic).concat(POSTS.filter((p) => p.slug !== slug && p.topic !== post.topic)).slice(0, 3);
+// Article and breadcrumb structured data. On WordPress the theme writes it (%%SCHEMA%%) from the post itself.
+const url = WPT ? '' : `${SITE.url}/blog/${slug}/`;
+const schema = WPT ? [] : [
+  { '@type': 'BlogPosting', '@id': `${url}#article`, headline: a.title, description: a.description || post.title, datePublished: post.date,
+    author: a.author ? { '@type': 'Person', name: a.author } : { '@id': `${SITE.url}/#organization` }, publisher: { '@id': `${SITE.url}/#organization` },
+    mainEntityOfPage: url, image: `${SITE.url}/og/hypergate.jpg`, inLanguage: 'en' },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE.url}/blog/` },
+    { '@type': 'ListItem', position: 3, name: a.title, item: url },
+  ] },
+];
 ---
-<Base title={a.title} description={a.description || post.title} canonical={WPT ? '%%URL%%' : undefined}>
+<Base title={a.title} description={a.description || post.title} canonical={WPT ? '%%URL%%' : undefined} schema={schema}>
   <article>
     <header class="panel tone-night art-top">
       <div class="container art-top__grid">
@@ -42,6 +55,7 @@ const more = WPT ? [] : POSTS.filter((p) => p.slug !== slug && p.topic === post.
       <div class="prose" set:html={a.html} />
     </section>
   </article>
+  {WPT && <script type="application/ld+json" set:html="%%SCHEMA%%" />}
   {WPT && <Fragment set:html="<!--HG:MORE-->" />}
   <section class="panel tone-paper art-more" aria-labelledby="more-title">
     <div class="container">

@@ -19,18 +19,18 @@ export const SITE = {
 } as const;
 
 export const PRODUCTS = [
-  { name: 'Hypergate Authenticator', href: '/authenticator/', sub: 'Kerberos single sign-on for Android and iOS' },
+  { name: 'Hypergate Authenticator', href: '/authenticator-sso/', sub: 'Kerberos single sign-on for Android and iOS' },
   { name: 'Hypergate Files', href: '/files/', sub: 'Windows and NetApp shares on the phone' },
 ] as const;
 
 export const NAV = [
   { label: 'Industries', href: '/industries/' },
-  { label: 'Compatibility', href: '/compatibility/' },
+  { label: 'Compatibility', href: '/supported-apps/' },
   { label: 'Blog', href: '/blog/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Contact', href: '/get-in-touch/' },
 ] as const;
 
-export const CTA = { label: 'Request a demo', href: '/contact/' } as const;
+export const CTA = { label: 'Request a demo', href: '/get-in-touch/' } as const;
 
 /** Customers named on hypergate.com. Set as type, not logos, so the row stays calm and consistent. */
 export const CUSTOMERS = [
